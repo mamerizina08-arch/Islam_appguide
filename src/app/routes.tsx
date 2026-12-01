@@ -10,12 +10,13 @@ import { ChallengesPage } from '../features/challenges/ChallengesPage';
 import { ChallengeFormPage } from '../features/challenges/ChallengeFormPage';
 import { ChallengeDetailPage } from '../features/challenges/ChallengeDetailPage';
 import { GoalsPage } from '../features/goals/GoalsPage';
+import { DhikrPage } from '../features/dhikr/DhikrPage';
+import { CounterPage } from '../features/dhikr/CounterPage';
 import { DhikrDouasPage, NotFoundPage, SectionPage } from '../pages/SectionPage';
 
 const placeholderSections = [
   sections.quran,
   sections.invocations,
-  sections.dhikr,
   sections.names,
   sections.prophets,
   sections.learn,
@@ -39,6 +40,8 @@ export const routes: RouteObject[] = [
       { path: sections.prayers.path.slice(1), element: <PrayersPage /> },
       { path: `${sections.prayers.path.slice(1)}/reglages`, element: <PrayerSettingsPage /> },
       { path: 'objectifs', element: <GoalsPage /> },
+      { path: 'dhikr', element: <DhikrPage /> },
+      { path: 'dhikr/:id', element: <CounterPage /> },
       { path: 'defis', element: <ChallengesPage /> },
       { path: 'defis/nouveau', element: <ChallengeFormPage /> },
       { path: 'defis/:id', element: <ChallengeDetailPage /> },

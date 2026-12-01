@@ -3,6 +3,7 @@ import { nowIso } from './repository';
 import { validatePrayerSettings } from '../features/prayers/prayerSettings';
 import { validateChallengeLogRecord, validateChallengeRecord } from '../features/challenges/model';
 import { validateGoalRecord } from '../features/goals/store';
+import { validateCounterRecord, validateDhikrLogRecord } from '../features/dhikr/store';
 
 /**
  * Backup file format (JSON).
@@ -100,6 +101,8 @@ const tableValidators: Partial<Record<SyncedTableName, Validator>> = {
   },
   challenges: validateChallengeRecord,
   goals: validateGoalRecord,
+  dhikrCounters: validateCounterRecord,
+  dhikrLogs: validateDhikrLogRecord,
   challengeLogs: validateChallengeLogRecord,
   prayerLogs: (record) => {
     if (typeof record.date !== 'string' || !DAY.test(record.date) || record.id !== record.date) return 'date';
