@@ -17,6 +17,7 @@ import { EntryEditorPage } from '../features/myspace/EntryEditorPage';
 import { CalendarPage } from '../features/calendar/CalendarPage';
 import { RamadanPage } from '../features/calendar/RamadanPage';
 import { ReviewPage } from '../features/review/ReviewPage';
+import { RemindersPage } from '../features/reminders/RemindersPage';
 import { DhikrDouasPage, NotFoundPage, SectionPage } from '../pages/SectionPage';
 
 const placeholderSections = [
@@ -27,7 +28,6 @@ const placeholderSections = [
   sections.learn,
   sections.pray,
   sections.arabic,
-  sections.reminders
 ];
 
 export const routes: RouteObject[] = [
@@ -42,6 +42,7 @@ export const routes: RouteObject[] = [
       { path: sections.prayers.path.slice(1), element: <PrayersPage /> },
       { path: `${sections.prayers.path.slice(1)}/reglages`, element: <PrayerSettingsPage /> },
       { path: 'objectifs', element: <GoalsPage /> },
+      { path: 'rappels', element: <RemindersPage /> },
       { path: 'bilan', element: <ReviewPage /> },
       { path: 'calendrier', element: <CalendarPage /> },
       { path: 'ramadan', element: <RamadanPage /> },

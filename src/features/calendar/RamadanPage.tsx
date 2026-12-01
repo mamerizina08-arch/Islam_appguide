@@ -8,8 +8,51 @@ import { formatDayMonth } from '../../lib/dates';
 import { daysBetween, todayIso } from '../../lib/days';
 import { currentOrNextRamadan } from '../../lib/hijri';
 import { useLanguage } from '../../lib/useLanguage';
-import { GOAL_MAX, READING_MAX, addRamadanGoal, deleteRamadanGoal, setReadingPlan, toggleRamadanGoal, updateRamadanDay, useRamadan, type RamadanDay } from './ramadanStore';
+import { useOptimisticValue } from '../../lib/useOptimistic';
+import { GOAL_MAX, READING_MAX, addRamadanGoal, deleteRamadanGoal, setReadingPlan, toggleRamadanGoal, updateRamadanDay, useRamadan, type RamadanDay, type RamadanGoal } from './ramadanStore';
 import styles from './calendar.module.css';
+
+function TickButton({ on, disabled, label, onToggle }: { on: boolean; disabled: boolean; label: string; onToggle: (next: boolean) => void }) {
+  const [shown, setShown] = useOptimisticValue(on);
+  return (
+    <button
+      type="button"
+      className={cx(styles.tick, shown && styles.tickOn)}
+      disabled={disabled}
+      aria-pressed={shown}
+      aria-label={label}
+      onClick={() => {
+        setShown(!shown);
+        onToggle(!shown);
+      }}
+    >
+      {shown ? <Icon name="check" size={15} strokeWidth={2} /> : null}
+    </button>
+  );
+}
+
+function GoalRow({ goal }: { goal: RamadanGoal }) {
+  const { t } = useTranslation();
+  const [done, setDone] = useOptimisticValue(goal.done);
+  return (
+    <div className={styles.goalRow}>
+      <label>
+        <input
+          type="checkbox"
+          checked={done}
+          onChange={(e) => {
+            setDone(e.target.checked);
+            void toggleRamadanGoal(goal, e.target.checked);
+          }}
+        />
+        <span style={done ? { textDecoration: 'line-through', color: 'var(--color-text-muted)' } : undefined}>{goal.title}</span>
+      </label>
+      <button type="button" className={styles.remove} aria-label={t('ramadan.removeGoal', { title: goal.title })} onClick={() => void deleteRamadanGoal(goal.id)}>
+        ×
+      </button>
+    </div>
+  );
+}
 
 function DayRows({ year, days, byDay, today }: { year: number; days: Array<{ index: number; date: string }>; byDay: Map<number, RamadanDay>; today: string }) {
   const { t } = useTranslation();
@@ -32,22 +75,15 @@ function DayRows({ year, days, byDay, today }: { year: number; days: Array<{ ind
               {label}
               <span className={styles.dayDate}>{formatDayMonth(date, language)}</span>
             </span>
-            {(['fasted', 'nightPrayer'] as const).map((field) => {
-              const on = record?.[field] ?? false;
-              return (
-                <button
-                  key={field}
-                  type="button"
-                  className={cx(styles.tick, on && styles.tickOn)}
-                  disabled={future}
-                  aria-pressed={on}
-                  aria-label={t(field === 'fasted' ? 'ramadan.fastAria' : 'ramadan.nightAria', { day: index })}
-                  onClick={() => void updateRamadanDay(year, index, date, { [field]: !on })}
-                >
-                  {on ? <Icon name="check" size={15} strokeWidth={2} /> : null}
-                </button>
-              );
-            })}
+            {(['fasted', 'nightPrayer'] as const).map((field) => (
+              <TickButton
+                key={field}
+                on={record?.[field] ?? false}
+                disabled={future}
+                label={t(field === 'fasted' ? 'ramadan.fastAria' : 'ramadan.nightAria', { day: index })}
+                onToggle={(next) => void updateRamadanDay(year, index, date, { [field]: next })}
+              />
+            ))}
             <input
               className={styles.reading}
               type="number"
@@ -175,15 +211,7 @@ export function RamadanPage() {
           {t('ramadan.goals')}
         </Eyebrow>
         {data.goals.map((item) => (
-          <div key={item.id} className={styles.goalRow}>
-            <label>
-              <input type="checkbox" checked={item.done} onChange={(e) => void toggleRamadanGoal(item, e.target.checked)} />
-              <span style={item.done ? { textDecoration: 'line-through', color: 'var(--color-text-muted)' } : undefined}>{item.title}</span>
-            </label>
-            <button type="button" className={styles.remove} aria-label={t('ramadan.removeGoal', { title: item.title })} onClick={() => void deleteRamadanGoal(item.id)}>
-              ×
-            </button>
-          </div>
+          <GoalRow key={item.id} goal={item} />
         ))}
         <form className={styles.addRow} onSubmit={onAddGoal}>
           <Field label={t('ramadan.newGoal')}>

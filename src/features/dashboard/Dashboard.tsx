@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../components/Icon';
-import { IconButton, LatticePattern, Note, cx } from '../../components/ui';
+import { IconButton, LatticePattern, cx } from '../../components/ui';
 import { formatGregorianDate, formatHijriDate } from '../../lib/dates';
 import { useLanguage } from '../../lib/useLanguage';
 import { useFirstName } from '../../lib/useFirstName';
@@ -65,7 +65,6 @@ function Header() {
 }
 
 export function Dashboard() {
-  const { t } = useTranslation();
   return (
     <div className={styles.page}>
       <LatticePattern />
@@ -97,9 +96,6 @@ export function Dashboard() {
           <div className={styles.quick}>
             <QuickAccess />
           </div>
-        </div>
-        <div className={styles.demoNote}>
-          <Note>{t('demo.explanation')}</Note>
         </div>
       </div>
     </div>

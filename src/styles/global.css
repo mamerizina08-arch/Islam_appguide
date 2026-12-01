@@ -18,6 +18,8 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.5;
+  /* Modern (lining) figures everywhere: the display serif's old-style figures make "15" read like "I 5". */
+  font-variant-numeric: lining-nums;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;

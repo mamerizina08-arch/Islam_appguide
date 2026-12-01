@@ -6,6 +6,7 @@ import { Button, Card, Eyebrow, Note, cx } from '../../components/ui';
 import { formatDayMonth } from '../../lib/dates';
 import { addDays } from '../../lib/days';
 import { useLanguage } from '../../lib/useLanguage';
+import { useOptimisticValue } from '../../lib/useOptimistic';
 import { sections } from '../../app/navigation';
 import { GOAL_TITLE_MAX, addGoal, carryOver, deleteGoal, updateGoal, useCurrentWeek, useGoals, usePastWeeks, type Goal } from './store';
 import styles from './goals.module.css';
@@ -21,6 +22,7 @@ function GoalItem({ goal }: { goal: Goal }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(goal.title);
   const [confirm, setConfirm] = useState(false);
+  const [done, setDone] = useOptimisticValue(goal.done);
 
   const save = () => {
     if (draft.trim()) void updateGoal(goal.id, { title: draft });
@@ -49,8 +51,15 @@ function GoalItem({ goal }: { goal: Goal }) {
         />
       ) : (
         <label className={styles.check}>
-          <input type="checkbox" checked={goal.done} onChange={(e) => void updateGoal(goal.id, { done: e.target.checked })} />
-          <span className={cx(styles.title, goal.done && styles.done)}>
+          <input
+            type="checkbox"
+            checked={done}
+            onChange={(e) => {
+              setDone(e.target.checked);
+              void updateGoal(goal.id, { done: e.target.checked });
+            }}
+          />
+          <span className={cx(styles.title, done && styles.done)}>
             {goal.title}
             {goal.carriedFrom ? <span className={styles.carried}>{t('goalsPage.carried')}</span> : null}
           </span>

@@ -154,6 +154,15 @@ export function SettingsPage() {
           </Link>
         </Card>
 
+        <Card as="section" className={styles.settingsCard} labelledBy="settings-reminders">
+          <Eyebrow as="h2" id="settings-reminders">
+            {t('nav.reminders')}
+          </Eyebrow>
+          <Link to="/rappels" className={styles.back}>
+            {t('settings.remindersOpen')}
+          </Link>
+        </Card>
+
         <DataSection />
       </div>
     </div>

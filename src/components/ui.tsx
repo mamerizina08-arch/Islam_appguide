@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Icon, type IconName } from './Icon';
+import { useOptimisticValue } from '../lib/useOptimistic';
 import styles from './ui.module.css';
 
 const cx = (...names: Array<string | false | undefined>) => names.filter(Boolean).join(' ');
@@ -195,10 +196,18 @@ interface CheckRowProps {
 }
 
 export function CheckRow({ label, checked, onChange }: CheckRowProps) {
+  const [shown, setShown] = useOptimisticValue(checked);
   return (
     <label className={styles.checkRow}>
-      <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
-      <span className={checked ? styles.checkDone : undefined}>{label}</span>
+      <input
+        type="checkbox"
+        checked={shown}
+        onChange={(event) => {
+          setShown(event.target.checked);
+          onChange(event.target.checked);
+        }}
+      />
+      <span className={shown ? styles.checkDone : undefined}>{label}</span>
     </label>
   );
 }

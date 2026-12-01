@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Icon } from './Icon';
+import { useOptimisticValue } from '../lib/useOptimistic';
 import { cx } from './ui';
 import uiStyles from './ui.module.css';
 import styles from './forms.module.css';
@@ -48,13 +49,23 @@ interface SwitchProps {
 }
 
 export function Switch({ label, hint, checked, onChange }: SwitchProps) {
+  const [shown, setShown] = useOptimisticValue(checked);
   return (
     <label className={styles.switchRow}>
       <span className={styles.switchText}>
         <span>{label}</span>
         {hint ? <span className={styles.hint}>{hint}</span> : null}
       </span>
-      <input type="checkbox" role="switch" className={styles.switch} checked={checked} onChange={(event) => onChange(event.target.checked)} />
+      <input
+        type="checkbox"
+        role="switch"
+        className={styles.switch}
+        checked={shown}
+        onChange={(event) => {
+          setShown(event.target.checked);
+          onChange(event.target.checked);
+        }}
+      />
     </label>
   );
 }

@@ -87,7 +87,9 @@
     "progress_one": "{{count}} name learned · at your own pace",
     "progress_other": "{{count}} names learned · at your own pace",
     "progressShort": "this week · at your own pace",
-    "ringLabel": "{{learned}} of {{total}} names learned"
+    "ringLabel": "{{learned}} of {{total}} names learned",
+    "upcoming": "Will start with the 99 names section (step 4)",
+    "ringUpcoming": "Upcoming challenge"
   },
   "challenges": {
     "title": "My ongoing challenges",
@@ -118,10 +120,6 @@
     "quranShort": "Quran · last verse",
     "story": "Current story · next chapter",
     "storyShort": "Current story"
-  },
-  "demo": {
-    "badge": "Sample data",
-    "explanation": "The challenges and goals shown are layout samples. Your real data will arrive in the next parts of step 3."
   },
   "prayers": {
     "fajr": "Fajr",
@@ -182,7 +180,8 @@
     "hijriDays_one": "{{sign}}{{abs}} day",
     "hijriDays_other": "{{sign}}{{abs}} days",
     "hijriHelp": "The Hijri date is calculated (Umm al-Qura calendar). Depending on moon sighting in your country, it can differ by one or two days: adjust it here.",
-    "quickHelp": "Choose up to {{max}} sections shown in the home screen quick access on iPhone."
+    "quickHelp": "Choose up to {{max}} sections shown in the home screen quick access on iPhone.",
+    "remindersOpen": "Set my reminders"
   },
   "notFound": {
     "title": "Page not found",
@@ -624,5 +623,56 @@
     "learningTitle": "Learning and reading",
     "learningNote": "Your Quran reading, the names of Allah learned and your learning will appear here with the step 4 sections.",
     "kindNote": "Only what you noted is counted. No comparison, no judgement."
+  },
+  "reminders": {
+    "statusTitle": "First of all",
+    "statusText": "Your choices are saved, but no notification is sent yet. For that, Zina will need to be online, added to the home screen, and you will need to accept notifications. Nothing will be turned on without your consent.",
+    "permission": {
+      "unsupported": "This browser does not support notifications.",
+      "default": "Notification permission: not requested yet.",
+      "granted": "Notification permission: granted in this browser.",
+      "denied": "Notification permission: refused in this browser (can be changed in its settings)."
+    },
+    "iosNote": "On iPhone and iPad, notifications from a web app only work once it is added to the home screen (iOS 16.4 or later).",
+    "suggestionsTitle": "Suggestions",
+    "suggestions": {
+      "challenges_one": "You have {{count}} challenge with a reminder wanted. Turn on challenge reminders?",
+      "challenges_other": "You have {{count}} challenges with a reminder wanted. Turn on challenge reminders?",
+      "weeklyGoals": "You have goals this week. Turn on a weekly reminder?"
+    },
+    "suggestionsNote": "These are only suggestions: you stay free to set everything.",
+    "enable": "Turn on",
+    "prayersTitle": "Prayers",
+    "prayers": "Prayer reminders",
+    "minutesBefore": "When to remind",
+    "atTime": "At prayer time",
+    "before_one": "{{count}} minute before",
+    "before_other": "{{count}} minutes before",
+    "whichPrayers": "Prayers concerned",
+    "dailyTitle": "Daily reminders",
+    "adhkarMorning": "Morning adhkar",
+    "adhkarEvening": "Evening adhkar",
+    "quran": "Quran reading",
+    "time": "Time",
+    "progressTitle": "My challenges and goals",
+    "challenges": "Challenge reminders",
+    "challengesHint": "Uses the time chosen in each challenge.",
+    "weeklyGoals": "Weekly goals",
+    "namesChallenge": "3 names of Allah challenge",
+    "weekday": "Day",
+    "personalTitle": "Personal reminders",
+    "personalLabel": "Reminder text",
+    "days": "Days",
+    "everyDay": "Every day",
+    "addPersonal": "Add reminder",
+    "weekdays": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    }
   }
 }

@@ -84,3 +84,35 @@
 - **GPS** : testé ici de façon simulée. À vérifier sur ton appareil.
 - Les horaires dépendent de la méthode choisie. Ils peuvent différer de quelques minutes de ceux de ta mosquée : les ajustements manuels sont là pour ça.
 - La date hégirienne de l'accueil suit encore le fuseau de l'appareil. L'ajustement hégirien viendra avec les paramètres (3.9).
+
+## 3.3 à 3.9 et 3.11 — terminés (travail autonome)
+
+| Partie | Ce qui fonctionne (vérifié) |
+|---|---|
+| **3.3 Mes défis** | Création, modification, pause, reprise, mise de côté, suppression ; statuts calculés automatiquement (un défi programmé passe « En cours » à sa date de lancement) ; fréquence quotidienne, hebdomadaire ou libre ; objectif saisi ou calculé ; « Fait aujourd'hui » en un geste, saisie d'un jour précédent, historique ; aucun jour manqué signalé ; accueil branché sur les vrais défis (2 premiers + « Voir tous »). |
+| **3.4 Objectifs de la semaine** | Ajout, coche, modification, suppression ; nouvelle liste chaque semaine ; historique des semaines passées ; report d'un objectif uniquement sur choix ; premier jour de la semaine réglable (lundi par défaut). |
+| **3.5 Compteurs de dhikr** | Compteurs personnels avec objectif facultatif ; comptage instantané au toucher (15 touchers rapides comptés et conservés après rechargement) ; −1, remise à zéro avec confirmation ; 7 derniers jours et statistiques. Les formules rapportées viendront à l'étape 4. |
+| **3.6 Mon espace** | Journal, gratitudes, intentions, notes, douas personnelles ; écriture libre avec enregistrement automatique (y compris en quittant la page) ; recherche, filtres ; douas personnelles toujours marquées « Personnel ». |
+| **3.7 Calendrier et Ramadan** | Mois grégorien avec jours hégiriens (Umm al-Qura, ajustement ±2 jours) ; espace Ramadan activable : jeûne, prière nocturne, lecture, objectif de lecture (pages ou juz), objectifs personnels, dix dernières nuits ; jours futurs non cochables. Événements religieux et adhkar : étape 4. |
+| **3.8 Bilan** | Prières cochées, dhikr, avancées dans les défis, objectifs, écrits, Ramadan ; navigation entre semaines ; aucune comparaison, aucun pourcentage. |
+| **3.9 Paramètres** | Langue, apparence, prénom, premier jour de la semaine, ajustement hégirien, accès rapides (8 au maximum), réglages des prières, rappels, données. |
+| **3.11 Rappels** | Chaque rappel réglable séparément (prières avec délai et choix des prières, adhkar matin et soir, Coran, défis, objectifs, challenge des noms, rappels personnels) ; suggestions non imposées ; message honnête : rien n'est envoyé avant la mise en ligne et ton autorisation. |
+
+### Vérifications
+- **122 tests automatiques réussis.**
+- **Parcours complet dans un vrai navigateur** : ville, défis, objectifs, compteur, écrits, Ramadan, bilan, rappels, puis export et import sur un appareil vierge (11 éléments retrouvés), sans aucune erreur JavaScript.
+- Toutes les nouvelles données sont incluses dans l'export et vérifiées à l'import.
+
+### Défauts trouvés et corrigés pendant les vérifications
+- Une case cochée se décochait une fraction de seconde avant de se recocher (le temps de l'enregistrement). Toutes les cases, interrupteurs et boutons à cocher réagissent maintenant immédiatement.
+- Le choix « X minutes avant » d'un rappel de prière n'était pas enregistré : la valeur était lue trop tard. Corrigé.
+- Les chiffres de la police des titres (style ancien) rendaient « 15 » peu lisible. Toute l'app utilise maintenant des chiffres modernes.
+- Accord du pluriel (« sur 1 jour »), formulations genrées remplacées par des formulations neutres (français et arabe).
+- La carte « 3 noms d'Allah » affichait une progression d'exemple. Elle est maintenant présentée honnêtement comme « à venir (étape 4) ». Plus aucune donnée d'exemple dans l'app.
+
+### Solutions provisoires
+- Les rappels sont enregistrés mais pas envoyés (attente de la mise en ligne).
+- Formules de dhikr, événements du calendrier, adhkar du Ramadan, favoris, challenge des noms : emplacements prêts, contenus à l'étape 4.
+
+## Reste de l'étape 3
+- **3.10 Comptes et synchronisation (Supabase)** : en attente de ton accord. Voir `docs/ETAPE-3-10-SUPABASE-PLAN.md`.

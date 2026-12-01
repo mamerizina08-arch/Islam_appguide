@@ -5,7 +5,10 @@ import { PRAYER_IDS, type PrayerId } from '../../data/db';
 import { setPrayerDone, usePrayersDone } from '../../data/prayerLogs';
 import { useLanguage } from '../../lib/useLanguage';
 import { formatPrayerTime, type DayTimes, type NextPrayer } from './prayerTimes';
+import { useOptimisticValue } from '../../lib/useOptimistic';
 import styles from './prayers.module.css';
+
+const EMPTY: PrayerId[] = [];
 
 interface Props {
   day: DayTimes;
@@ -17,9 +20,14 @@ interface Props {
 export function PrayerTracker({ day, timeZone, next }: Props) {
   const { t } = useTranslation();
   const language = useLanguage();
-  const done = usePrayersDone(day.date) ?? [];
+  const stored = usePrayersDone(day.date);
+  const [done, setDone] = useOptimisticValue<PrayerId[]>(stored ?? EMPTY);
 
-  const toggle = (id: PrayerId) => void setPrayerDone(day.date, id, !done.includes(id));
+  const toggle = (id: PrayerId) => {
+    const next = !done.includes(id);
+    setDone(next ? [...done, id] : done.filter((p) => p !== id));
+    void setPrayerDone(day.date, id, next);
+  };
 
   return (
     <ul className={styles.list} aria-label={t('dashboard.prayerTracking')}>

@@ -87,7 +87,9 @@
     "progress_one": "{{count}} nom appris · à ton rythme",
     "progress_other": "{{count}} noms appris · à ton rythme",
     "progressShort": "cette semaine · à ton rythme",
-    "ringLabel": "{{learned}} noms appris sur {{total}}"
+    "ringLabel": "{{learned}} noms appris sur {{total}}",
+    "upcoming": "Commencera avec la rubrique des 99 noms (étape 4)",
+    "ringUpcoming": "Challenge à venir"
   },
   "challenges": {
     "title": "Mes défis en cours",
@@ -118,10 +120,6 @@
     "quranShort": "Coran · dernier verset",
     "story": "Histoire en cours · chapitre suivant",
     "storyShort": "Histoire en cours"
-  },
-  "demo": {
-    "badge": "Données d’exemple",
-    "explanation": "Les défis et objectifs affichés sont des exemples de mise en page. Tes vraies données arriveront dans les prochaines parties de l’étape 3."
   },
   "prayers": {
     "fajr": "Fajr",
@@ -182,7 +180,8 @@
     "hijriDays_one": "{{sign}}{{abs}} jour",
     "hijriDays_other": "{{sign}}{{abs}} jours",
     "hijriHelp": "La date hégirienne est calculée (calendrier Umm al-Qura). Selon l’observation de la lune dans ton pays, elle peut différer d’un ou deux jours : ajuste-la ici.",
-    "quickHelp": "Choisis jusqu’à {{max}} rubriques affichées dans les accès rapides de l’accueil sur iPhone."
+    "quickHelp": "Choisis jusqu’à {{max}} rubriques affichées dans les accès rapides de l’accueil sur iPhone.",
+    "remindersOpen": "Régler mes rappels"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -624,5 +623,56 @@
     "learningTitle": "Apprentissages et lecture",
     "learningNote": "Ta lecture du Coran, les noms d’Allah appris et tes apprentissages apparaîtront ici avec les rubriques de l’étape 4.",
     "kindNote": "Seul ce que tu as noté est compté. Aucune comparaison, aucun jugement."
+  },
+  "reminders": {
+    "statusTitle": "Avant tout",
+    "statusText": "Tes choix sont enregistrés, mais aucune notification n’est encore envoyée. Pour cela, Zina devra être mise en ligne, ajoutée à l’écran d’accueil, et tu devras accepter les notifications. Rien ne sera activé sans ton accord.",
+    "permission": {
+      "unsupported": "Ce navigateur ne gère pas les notifications.",
+      "default": "Autorisation des notifications : pas encore demandée.",
+      "granted": "Autorisation des notifications : accordée sur ce navigateur.",
+      "denied": "Autorisation des notifications : refusée sur ce navigateur (modifiable dans ses réglages)."
+    },
+    "iosNote": "Sur iPhone et iPad, les notifications d’une application web ne fonctionnent que si elle est ajoutée à l’écran d’accueil (iOS 16.4 ou plus récent).",
+    "suggestionsTitle": "Suggestions",
+    "suggestions": {
+      "challenges_one": "Tu as {{count}} défi avec un rappel souhaité. Activer les rappels des défis ?",
+      "challenges_other": "Tu as {{count}} défis avec un rappel souhaité. Activer les rappels des défis ?",
+      "weeklyGoals": "Tu as des objectifs cette semaine. Activer un rappel hebdomadaire ?"
+    },
+    "suggestionsNote": "Ce ne sont que des suggestions : tu restes libre de tout régler.",
+    "enable": "Activer",
+    "prayersTitle": "Prières",
+    "prayers": "Rappels des prières",
+    "minutesBefore": "Moment du rappel",
+    "atTime": "À l’heure de la prière",
+    "before_one": "{{count}} minute avant",
+    "before_other": "{{count}} minutes avant",
+    "whichPrayers": "Prières concernées",
+    "dailyTitle": "Rappels quotidiens",
+    "adhkarMorning": "Adhkar du matin",
+    "adhkarEvening": "Adhkar du soir",
+    "quran": "Lecture du Coran",
+    "time": "Heure",
+    "progressTitle": "Mes défis et objectifs",
+    "challenges": "Rappels des défis",
+    "challengesHint": "Utilise l’heure choisie dans chaque défi.",
+    "weeklyGoals": "Objectifs de la semaine",
+    "namesChallenge": "Challenge des 3 noms d’Allah",
+    "weekday": "Jour",
+    "personalTitle": "Rappels personnels",
+    "personalLabel": "Texte du rappel",
+    "days": "Jours",
+    "everyDay": "Tous les jours",
+    "addPersonal": "Ajouter le rappel",
+    "weekdays": {
+      "0": "Dimanche",
+      "1": "Lundi",
+      "2": "Mardi",
+      "3": "Mercredi",
+      "4": "Jeudi",
+      "5": "Vendredi",
+      "6": "Samedi"
+    }
   }
 }

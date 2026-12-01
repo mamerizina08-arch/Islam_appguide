@@ -8,6 +8,7 @@ import { Button, Card, Eyebrow, Note, ProgressBar, cx } from '../../components/u
 import { formatCalendarDay, formatDayMonth } from '../../lib/dates';
 import { todayIso } from '../../lib/days';
 import { useLanguage } from '../../lib/useLanguage';
+import { useOptimisticValue } from '../../lib/useOptimistic';
 import { canLog, durationDays, effectiveTarget, type ManualState } from './model';
 import { deleteChallenge, setChallengeCount, updateChallenge, useChallengeView } from './store';
 import { StatusChip, useDateLine, useProgressLabel } from './ChallengeCard';
@@ -26,6 +27,8 @@ export function ChallengeDetailPage() {
   const [pending, setPending] = useState<Pending>(null);
   const [otherDay, setOtherDay] = useState('');
   const today = todayIso();
+  const storedToday = view?.logs.find((log) => log.date === today)?.count ?? 0;
+  const [todayCount, setTodayCount] = useOptimisticValue(storedToday);
 
   if (view === undefined) return null;
   if (view === null) {
@@ -39,7 +42,10 @@ export function ChallengeDetailPage() {
   const { challenge, progress, status, logs } = view;
   const target = effectiveTarget(challenge);
   const days = durationDays(challenge);
-  const todayCount = logs.find((log) => log.date === today)?.count ?? 0;
+  const logToday = (count: number) => {
+    setTodayCount(Math.max(0, count));
+    void setChallengeCount(challenge.id, today, count);
+  };
   const loggable = canLog(challenge, status, today, today);
   const setState = (state: ManualState) => void updateChallenge(challenge.id, { state });
 
@@ -66,11 +72,11 @@ export function ChallengeDetailPage() {
         {loggable ? (
           challenge.frequency === 'free' ? (
             <div className={styles.stepper}>
-              <button type="button" className={styles.stepButton} aria-label={t('challengesPage.minusToday')} disabled={todayCount === 0} onClick={() => void setChallengeCount(challenge.id, today, todayCount - 1)}>
+              <button type="button" className={styles.stepButton} aria-label={t('challengesPage.minusToday')} disabled={todayCount === 0} onClick={() => logToday(todayCount - 1)}>
                 −
               </button>
               <span>{t('challengesPage.todayCount', { count: todayCount })}</span>
-              <button type="button" className={styles.stepButton} aria-label={t('challengesPage.plusToday')} onClick={() => void setChallengeCount(challenge.id, today, todayCount + 1)}>
+              <button type="button" className={styles.stepButton} aria-label={t('challengesPage.plusToday')} onClick={() => logToday(todayCount + 1)}>
                 +
               </button>
             </div>
@@ -80,7 +86,7 @@ export function ChallengeDetailPage() {
                 type="button"
                 className={cx(styles.logButton, todayCount > 0 && styles.logButtonDone)}
                 aria-pressed={todayCount > 0}
-                onClick={() => void setChallengeCount(challenge.id, today, todayCount > 0 ? 0 : 1)}
+                onClick={() => logToday(todayCount > 0 ? 0 : 1)}
               >
                 {todayCount > 0 ? <Icon name="check" size={18} strokeWidth={2} /> : null}
                 {t(todayCount > 0 ? 'challengesPage.doneToday' : 'challengesPage.markToday')}

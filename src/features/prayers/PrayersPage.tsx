@@ -2,7 +2,8 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../components/Icon';
 import { Card, Eyebrow, Note, cx } from '../../components/ui';
-import { PRAYER_IDS } from '../../data/db';
+import { PRAYER_IDS, type PrayerId } from '../../data/db';
+import { useOptimisticValue } from '../../lib/useOptimistic';
 import { setPrayerDone, usePrayersDone } from '../../data/prayerLogs';
 import { formatCalendarDay } from '../../lib/dates';
 import { useLanguage } from '../../lib/useLanguage';
@@ -15,12 +16,15 @@ import { QiblaCompass } from './QiblaCompass';
 import uiStyles from '../../components/ui.module.css';
 import styles from './prayers.module.css';
 
+const EMPTY: PrayerId[] = [];
+
 export function PrayersPage() {
   const { t } = useTranslation();
   const language = useLanguage();
   const day = usePrayerDay();
   const placeLabel = usePlaceLabel();
-  const done = usePrayersDone(day.status === 'ready' ? day.today.date : undefined) ?? [];
+  const stored = usePrayersDone(day.status === 'ready' ? day.today.date : undefined);
+  const [done, setDone] = useOptimisticValue<PrayerId[]>(stored ?? EMPTY);
 
   return (
     <div className={styles.page}>
@@ -72,7 +76,10 @@ export function PrayersPage() {
                         className={styles.rowToggle}
                         aria-pressed={isDone}
                         aria-label={t('dashboard.markPrayer', { prayer: t(`prayers.${id}`), time })}
-                        onClick={() => void setPrayerDone(day.today.date, id, !isDone)}
+                        onClick={() => {
+                          setDone(isDone ? done.filter((p) => p !== id) : [...done, id]);
+                          void setPrayerDone(day.today.date, id, !isDone);
+                        }}
                       >
                         <span className={cx(styles.mark, isNext && !isDone && styles.markNext, isDone && styles.markDone)}>
                           {isDone ? <Icon name="check" size={15} strokeWidth={2} /> : null}

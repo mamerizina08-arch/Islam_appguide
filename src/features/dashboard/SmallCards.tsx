@@ -2,7 +2,6 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../components/Icon';
 import { Card, CardLink, CheckRow, Eyebrow, ProgressRing, SectionHeader, cx } from '../../components/ui';
-import { demoNamesChallenge } from '../../data/demo';
 import { updateGoal, useCurrentWeek, useGoals } from '../goals/store';
 import { useChallengeViews } from '../challenges/store';
 import { ChallengeCard } from '../challenges/ChallengeCard';
@@ -12,15 +11,15 @@ import styles from './Dashboard.module.css';
 
 const VISIBLE_CHALLENGES = 2;
 
+/** The 3-names-a-week challenge needs the verified 99 names (step 4): shown as upcoming, never with fake progress. */
 export function NamesChallengeCard() {
   const { t } = useTranslation();
-  const { learned, total } = demoNamesChallenge;
   return (
     <CardLink to={sections.names.path} tone="rose" className={styles.namesCard}>
-      <ProgressRing value={learned} max={total} label={t('names.ringLabel', { learned, total })} />
+      <ProgressRing value={0} max={3} label={t('names.ringUpcoming')} />
       <span className={styles.namesText}>
         <span className={styles.namesTitle}>{t('names.title')}</span>
-        <span className={styles.namesSub}>{t('names.progress', { count: learned })}</span>
+        <span className={styles.namesSub}>{t('names.upcoming')}</span>
       </span>
       <span className={styles.chevronAccent}>
         <Icon name="chevron" mirrorInRtl />
