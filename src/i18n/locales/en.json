@@ -497,5 +497,46 @@
     "privateNote": "Your counters and history stay private, on your device.",
     "chartLabel_one": "Last 7 days: {{total}} in total, over {{count}} day",
     "chartLabel_other": "Last 7 days: {{total}} in total, over {{count}} days"
+  },
+  "mySpace": {
+    "new": "New entry",
+    "privacy": "Your space is private: your writings stay on your device. Write freely, with no imposed template.",
+    "filter": "Filter by type",
+    "search": "Search my writings",
+    "kinds": {
+      "all": "All",
+      "journal": "Journal",
+      "gratitude": "Gratitude",
+      "intention": "Intentions",
+      "note": "Notes",
+      "dua": "Personal duas"
+    },
+    "emptyTitle": "No writings yet",
+    "emptyText": "Your spiritual journal, gratitude, intentions, notes and personal duas await you here.",
+    "noResult": "No writing matches your search.",
+    "untitled": "Untitled",
+    "savedTitle": "Favourites and saved content",
+    "savedNote": "Your saved verses, stories and duas will appear here as soon as this verified content is available (step 4).",
+    "historyTitle": "Reading and listening history",
+    "historyNote": "Your Quran reading and listening history will appear here with those sections (step 4).",
+    "notFound": "Entry not found",
+    "duaTitle": "Personal dua",
+    "duaTag": "Personal — in your own words",
+    "duaNote": "Your personal duas stay separate from the duas reported in the sources, and are always marked as personal.",
+    "kindLabel": "Type",
+    "dateLabel": "Date",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Title (optional)",
+    "bodyLabel": "Text",
+    "saving": "Saving…",
+    "placeholders": {
+      "journal": "Write freely…",
+      "gratitude": "What you are grateful for today…",
+      "intention": "Your intention…",
+      "note": "Your note…",
+      "dua": "Your dua, in your own words…"
+    },
+    "deleteTitle": "Delete this entry?",
+    "deleteText": "This entry will be deleted. This cannot be undone."
   }
 }

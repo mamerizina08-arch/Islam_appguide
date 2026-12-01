@@ -497,5 +497,46 @@
     "privateNote": "Tes compteurs et ton historique restent privés, sur ton appareil.",
     "chartLabel_one": "7 derniers jours : {{total}} au total, sur {{count}} jour",
     "chartLabel_other": "7 derniers jours : {{total}} au total, sur {{count}} jours"
+  },
+  "mySpace": {
+    "new": "Nouvel écrit",
+    "privacy": "Ton espace est privé : tes écrits restent sur ton appareil. Écris librement, sans modèle imposé.",
+    "filter": "Filtrer par type",
+    "search": "Rechercher dans mes écrits",
+    "kinds": {
+      "all": "Tout",
+      "journal": "Journal",
+      "gratitude": "Gratitudes",
+      "intention": "Intentions",
+      "note": "Notes",
+      "dua": "Douas personnelles"
+    },
+    "emptyTitle": "Aucun écrit pour l’instant",
+    "emptyText": "Ton journal spirituel, tes gratitudes, tes intentions, tes notes et tes douas personnelles t’attendent ici.",
+    "noResult": "Aucun écrit ne correspond à ta recherche.",
+    "untitled": "Sans titre",
+    "savedTitle": "Favoris et contenus sauvegardés",
+    "savedNote": "Tes versets, histoires et invocations sauvegardés apparaîtront ici dès que ces contenus vérifiés seront disponibles (étape 4).",
+    "historyTitle": "Historique de lecture et d’écoute",
+    "historyNote": "Ton historique de lecture du Coran et d’écoute apparaîtra ici avec ces rubriques (étape 4).",
+    "notFound": "Écrit introuvable",
+    "duaTitle": "Doua personnelle",
+    "duaTag": "Personnel — formulée par toi",
+    "duaNote": "Tes douas personnelles restent séparées des invocations rapportées dans les sources, et sont toujours marquées comme personnelles.",
+    "kindLabel": "Type",
+    "dateLabel": "Date",
+    "titleLabel": "Titre",
+    "titlePlaceholder": "Titre (facultatif)",
+    "bodyLabel": "Texte",
+    "saving": "Enregistrement…",
+    "placeholders": {
+      "journal": "Écris librement…",
+      "gratitude": "Ce qui t’inspire de la gratitude aujourd’hui…",
+      "intention": "Ton intention…",
+      "note": "Ta note…",
+      "dua": "Ta doua, avec tes propres mots…"
+    },
+    "deleteTitle": "Supprimer cet écrit ?",
+    "deleteText": "Cet écrit sera supprimé. Cette action est définitive."
   }
 }

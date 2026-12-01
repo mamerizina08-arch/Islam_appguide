@@ -12,6 +12,8 @@ import { ChallengeDetailPage } from '../features/challenges/ChallengeDetailPage'
 import { GoalsPage } from '../features/goals/GoalsPage';
 import { DhikrPage } from '../features/dhikr/DhikrPage';
 import { CounterPage } from '../features/dhikr/CounterPage';
+import { MySpacePage } from '../features/myspace/MySpacePage';
+import { EntryEditorPage } from '../features/myspace/EntryEditorPage';
 import { DhikrDouasPage, NotFoundPage, SectionPage } from '../pages/SectionPage';
 
 const placeholderSections = [
@@ -24,7 +26,6 @@ const placeholderSections = [
   sections.arabic,
   sections.calendar,
   sections.review,
-  sections.mySpace,
   sections.reminders
 ];
 
@@ -40,6 +41,9 @@ export const routes: RouteObject[] = [
       { path: sections.prayers.path.slice(1), element: <PrayersPage /> },
       { path: `${sections.prayers.path.slice(1)}/reglages`, element: <PrayerSettingsPage /> },
       { path: 'objectifs', element: <GoalsPage /> },
+      { path: 'mon-espace', element: <MySpacePage /> },
+      { path: 'mon-espace/nouveau', element: <EntryEditorPage /> },
+      { path: 'mon-espace/:id', element: <EntryEditorPage /> },
       { path: 'dhikr', element: <DhikrPage /> },
       { path: 'dhikr/:id', element: <CounterPage /> },
       { path: 'defis', element: <ChallengesPage /> },
