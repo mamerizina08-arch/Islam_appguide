@@ -1,0 +1,16 @@
+# Décisions validées
+
+_Mises à jour au fil du projet. Date de validation : 1er décembre 2026._
+
+| # | Sujet | Décision |
+|---|---|---|
+| 1 | Architecture | PWA d'abord (React + TypeScript + Vite). App iPhone avec le même code (Capacitor) éventuellement plus tard. |
+| 2 | Comptes et synchronisation | Supabase. Confidentialité absolue : toutes les données personnelles (journal, prières, objectifs, notes, favoris, statistiques) sont privées, protégées par des règles de sécurité au niveau de la base (RLS) et vérifiées par des tests. |
+| 3 | Apple Developer | Pas maintenant. Décision reportée. |
+| 4 | Narration | Voix du navigateur (gratuite), toujours étiquetée « voix de synthèse ». |
+| 5 | Journal | Pas de phrase secrète. Protection : compte sécurisé, RLS, chiffrement standard en transit et au repos côté Supabase, verrouillage de session. |
+| 6 | Relecture religieuse | Aucune personne qualifiée disponible. Règle stricte : seules les citations de sources identifiées sont présentées comme certaines. Tout texte pédagogique reste visiblement marqué « Explication pédagogique — à valider ». |
+| 7 | Traductions du Coran | Plusieurs traductions françaises (nom du traducteur affiché), choix dans les paramètres, textes jamais modifiés. |
+| 8 | Prières | Ville et méthode de calcul choisies et modifiables dans les paramètres. |
+| 9 | Social | Aucune dimension sociale, aucun classement, aucune comparaison. |
+| 10 | Parcours | Aucun parcours imposé : toutes les rubriques sont accessibles librement. |
