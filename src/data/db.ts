@@ -31,6 +31,12 @@ export interface UserSettings extends SyncedRecord {
   prayer?: import('../features/prayers/prayerSettings').PrayerSettings;
   /** 0 = Sunday, 1 = Monday (default), 6 = Saturday. */
   weekStartsOn?: number;
+  /** Days added to the calculated Hijri date (−2 … +2), to follow local moon sighting. */
+  hijriOffset?: number;
+  /** Section ids shown in the iPhone dashboard quick access (max 8). */
+  quickAccess?: string[];
+  /** Whether the Ramadan space is shown. */
+  ramadanEnabled?: boolean;
 }
 
 /** One record per day. Two states only: a prayer is in `done`, or it is not ticked. */

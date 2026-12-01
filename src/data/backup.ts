@@ -1,5 +1,6 @@
 import { db, PRAYER_IDS, SYNCED_TABLES, syncedTable, type SyncedTableName } from './db';
 import { nowIso } from './repository';
+import { validateOptionalSettings } from './settings';
 import { validatePrayerSettings } from '../features/prayers/prayerSettings';
 import { validateChallengeLogRecord, validateChallengeRecord } from '../features/challenges/model';
 import { validateGoalRecord } from '../features/goals/store';
@@ -97,6 +98,8 @@ const tableValidators: Partial<Record<SyncedTableName, Validator>> = {
     if (record.id !== 'user') return 'id';
     if (typeof record.firstName !== 'string' || record.firstName.length > 40) return 'firstName';
     if (record.weekStartsOn !== undefined && ![0, 1, 6].includes(record.weekStartsOn as number)) return 'weekStartsOn';
+    const optional = validateOptionalSettings(record);
+    if (optional) return optional;
     if (record.prayer !== undefined) return validatePrayerSettings(record.prayer);
     return null;
   },

@@ -6,6 +6,7 @@ import { IconButton, LatticePattern, Note, cx } from '../../components/ui';
 import { formatGregorianDate, formatHijriDate } from '../../lib/dates';
 import { useLanguage } from '../../lib/useLanguage';
 import { useFirstName } from '../../lib/useFirstName';
+import { useSettings } from '../../data/settings';
 import { sections } from '../../app/navigation';
 import { PrayerCard } from './PrayerCard';
 import { InspirationCard } from './InspirationCard';
@@ -17,6 +18,7 @@ function Header() {
   const { t } = useTranslation();
   const language = useLanguage();
   const firstName = useFirstName();
+  const hijriOffset = useSettings()?.hijriOffset ?? 0;
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const today = new Date();
@@ -35,7 +37,7 @@ function Header() {
           <span className={styles.dateSep} aria-hidden="true">
             ·
           </span>
-          <span>{formatHijriDate(today, language)}</span>
+          <span>{formatHijriDate(today, language, hijriOffset)}</span>
         </p>
         <h1 className={cx(uiStyles.display, styles.greeting)}>
           {firstName ? (

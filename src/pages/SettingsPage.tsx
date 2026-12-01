@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Card, Chip, Eyebrow, Note, cx } from '../components/ui';
 import { SUPPORTED_LANGUAGES, setLanguage } from '../i18n';
 import { useLanguage } from '../lib/useLanguage';
-import { WEEK_START_OPTIONS, updateSettings, useSettings } from '../data/settings';
+import { HIJRI_OFFSETS, QUICK_ACCESS_CANDIDATES, QUICK_ACCESS_MAX, WEEK_START_OPTIONS, updateSettings, useSettings } from '../data/settings';
+import { sections, type SectionId } from '../app/navigation';
 import { DataSection } from './DataSection';
 import { THEME_OPTIONS, setThemePreference, useThemePreference } from '../lib/theme';
 import uiStyles from '../components/ui.module.css';
@@ -90,6 +91,56 @@ export function SettingsPage() {
               }}
             />
             <Note>{t('settings.firstNameHelp')}</Note>
+          </div>
+        </Card>
+
+        <Card as="section" className={styles.settingsCard} labelledBy="settings-calendar">
+          <div className={styles.field}>
+            <Eyebrow as="h2" id="settings-calendar">
+              {t('settings.calendarTitle')}
+            </Eyebrow>
+            <label htmlFor="settings-hijri" className={styles.fieldLabel}>
+              {t('settings.hijriOffset')}
+            </label>
+            <select id="settings-hijri" className={styles.input} value={settings?.hijriOffset ?? 0} onChange={(event) => void updateSettings({ hijriOffset: Number(event.target.value) })}>
+              {HIJRI_OFFSETS.map((offset) => (
+                <option key={offset} value={offset}>
+                  {offset === 0 ? t('settings.hijriNone') : t('settings.hijriDays', { count: offset, sign: offset > 0 ? '+' : '−', abs: Math.abs(offset) })}
+                </option>
+              ))}
+            </select>
+            <Note>{t('settings.hijriHelp')}</Note>
+          </div>
+        </Card>
+
+        <Card as="section" className={styles.settingsCard} labelledBy="acces-rapides">
+          <div className={styles.field}>
+            <Eyebrow as="h2" id="acces-rapides">
+              {t('quick.title')}
+            </Eyebrow>
+            <Note>{t('settings.quickHelp', { max: QUICK_ACCESS_MAX })}</Note>
+            <div className={styles.fieldset}>
+              {settings && QUICK_ACCESS_CANDIDATES.map((id) => {
+                const chosen = settings?.quickAccess ?? [];
+                const checked = chosen.includes(id);
+                const full = chosen.length >= QUICK_ACCESS_MAX;
+                return (
+                  <label key={id} className={styles.radioRow}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      disabled={!checked && full}
+                      onChange={(event) => {
+                        const next = event.target.checked ? [...chosen, id] : chosen.filter((item) => item !== id);
+                        // Keep the reference order so the grid stays tidy.
+                        void updateSettings({ quickAccess: QUICK_ACCESS_CANDIDATES.filter((item) => next.includes(item)) });
+                      }}
+                    />
+                    <span>{t(sections[id as SectionId].label)}</span>
+                  </label>
+                );
+              })}
+            </div>
           </div>
         </Card>
 

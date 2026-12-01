@@ -6,7 +6,8 @@ import { demoNamesChallenge } from '../../data/demo';
 import { updateGoal, useCurrentWeek, useGoals } from '../goals/store';
 import { useChallengeViews } from '../challenges/store';
 import { ChallengeCard } from '../challenges/ChallengeCard';
-import { quickAccess, sections } from '../../app/navigation';
+import { sections, type SectionId } from '../../app/navigation';
+import { DEFAULT_QUICK_ACCESS, useSettings } from '../../data/settings';
 import styles from './Dashboard.module.css';
 
 const VISIBLE_CHALLENGES = 2;
@@ -92,13 +93,15 @@ export function WeekGoalsCard() {
 
 export function QuickAccess() {
   const { t } = useTranslation();
+  const chosen = useSettings()?.quickAccess ?? DEFAULT_QUICK_ACCESS;
+  const items = chosen.map((id) => sections[id as SectionId]).filter(Boolean);
   return (
     <section className={styles.stack} aria-labelledby="quick-title">
       <Eyebrow as="h2" id="quick-title">
         {t('quick.title')}
       </Eyebrow>
       <ul className={styles.quickGrid}>
-        {quickAccess.map((section) => (
+        {items.map((section) => (
           <li key={section.id}>
             <Link to={section.path} className={styles.quickItem}>
               <span className={styles.quickIcon}>
@@ -110,7 +113,7 @@ export function QuickAccess() {
         ))}
       </ul>
       <p className={cx(styles.meta)} style={{ whiteSpace: 'normal' }}>
-        {t('quick.note')}
+        <Link to="/parametres#acces-rapides">{t('quick.note')}</Link>
       </p>
     </section>
   );

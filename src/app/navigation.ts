@@ -88,18 +88,6 @@ export const rubriqueGroups: Array<{ title: string; items: Section[] }> = [
   { title: 'groups.daily', items: [sections.prayers, sections.challenges, sections.goals, sections.calendar, sections.review] }
 ];
 
-/** iPhone dashboard quick access (customisable in step 3). */
-export const quickAccess: Section[] = [
-  sections.quran,
-  sections.invocations,
-  sections.dhikr,
-  sections.names,
-  sections.prophets,
-  sections.pray,
-  sections.journal,
-  sections.calendar
-];
-
 export function isPathActive(pathname: string, prefixes: string[]): boolean {
   return prefixes.some((prefix) => (prefix === '/' ? pathname === '/' : pathname === prefix || pathname.startsWith(`${prefix}/`)));
 }

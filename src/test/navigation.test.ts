@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isPathActive, quickAccess, rail, rubriqueGroups, sections, sidebar, tabBar } from '../app/navigation';
+import { isPathActive, rail, rubriqueGroups, sections, sidebar, tabBar } from '../app/navigation';
 import fr from '../i18n/locales/fr.json';
 import en from '../i18n/locales/en.json';
 import ar from '../i18n/locales/ar.json';
@@ -27,7 +27,7 @@ describe('navigation', () => {
 
   it('has a translation for every navigation label in the three languages', () => {
     const keys = new Set<string>();
-    const all = [...Object.values(sections), ...rail.main, ...quickAccess];
+    const all = [...Object.values(sections), ...rail.main];
     for (const s of all) [s.label, s.shortLabel, s.sidebarLabel, s.intro].forEach((key) => key && keys.add(key));
     sidebar.forEach((group) => group.title && keys.add(group.title));
     rubriqueGroups.forEach((group) => keys.add(group.title));

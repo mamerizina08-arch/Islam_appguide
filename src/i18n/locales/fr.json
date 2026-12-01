@@ -109,7 +109,7 @@
   },
   "quick": {
     "title": "Accès rapides",
-    "note": "Accès rapides personnalisables : tu choisiras lesquels apparaissent ici."
+    "note": "Personnalise-les dans les paramètres."
   },
   "resume": {
     "title": "Reprendre là où j’en étais",
@@ -175,7 +175,14 @@
       "0": "Dimanche",
       "1": "Lundi",
       "6": "Samedi"
-    }
+    },
+    "calendarTitle": "Calendrier",
+    "hijriOffset": "Ajustement de la date hégirienne",
+    "hijriNone": "Aucun (calcul Umm al-Qura)",
+    "hijriDays_one": "{{sign}}{{abs}} jour",
+    "hijriDays_other": "{{sign}}{{abs}} jours",
+    "hijriHelp": "La date hégirienne est calculée (calendrier Umm al-Qura). Selon l’observation de la lune dans ton pays, elle peut différer d’un ou deux jours : ajuste-la ici.",
+    "quickHelp": "Choisis jusqu’à {{max}} rubriques affichées dans les accès rapides de l’accueil sur iPhone."
   },
   "notFound": {
     "title": "Page introuvable",

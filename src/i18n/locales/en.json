@@ -109,7 +109,7 @@
   },
   "quick": {
     "title": "Quick access",
-    "note": "Customisable shortcuts: you will choose which ones appear here."
+    "note": "Customise them in the settings."
   },
   "resume": {
     "title": "Pick up where I left off",
@@ -175,7 +175,14 @@
       "0": "Sunday",
       "1": "Monday",
       "6": "Saturday"
-    }
+    },
+    "calendarTitle": "Calendar",
+    "hijriOffset": "Hijri date adjustment",
+    "hijriNone": "None (Umm al-Qura calculation)",
+    "hijriDays_one": "{{sign}}{{abs}} day",
+    "hijriDays_other": "{{sign}}{{abs}} days",
+    "hijriHelp": "The Hijri date is calculated (Umm al-Qura calendar). Depending on moon sighting in your country, it can differ by one or two days: adjust it here.",
+    "quickHelp": "Choose up to {{max}} sections shown in the home screen quick access on iPhone."
   },
   "notFound": {
     "title": "Page not found",
