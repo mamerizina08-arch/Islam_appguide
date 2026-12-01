@@ -15,7 +15,7 @@ _Proposition à valider. Rien n'a été créé ni configuré._
 - **Limite honnête :** sans phrase secrète (ton choix), les données sont chiffrées sur les serveurs de Supabase, mais pas avec une clé que toi seule connais. Un administrateur de Supabase pourrait techniquement y accéder, comme pour la plupart des services en ligne.
 
 ## Les étapes, pour toi (je te guiderai écran par écran)
-1. **Créer un compte Supabase** (offre gratuite) sur supabase.com, avec ton e-mail. J'active de préférence la double authentification de ce compte.
+1. **Créer un compte Supabase** (offre gratuite) sur supabase.com, avec ton e-mail. Je te recommande d'activer la double authentification de ce compte.
 2. **Créer un projet** nommé « zina » :
    - choisir une **région en Europe** ;
    - choisir un **mot de passe de base de données** solide, à garder pour toi : je n'en ai jamais besoin.
