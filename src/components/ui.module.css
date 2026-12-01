@@ -1,0 +1,281 @@
+/* Shared reusable UI components — see tokens.css for every value. */
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+}
+
+.cardRose {
+  background: var(--color-rose);
+  border-color: var(--color-rose-line);
+}
+
+.cardBeige {
+  background: var(--color-beige-soft);
+  border-color: var(--color-beige);
+}
+
+.cardLink {
+  display: block;
+  color: var(--color-text);
+  transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.cardLink:hover {
+  color: var(--color-text);
+  border-color: var(--color-line-strong);
+}
+
+.cardLink:active {
+  transform: scale(0.99);
+}
+
+.eyebrow {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+[dir='rtl'] .eyebrow {
+  letter-spacing: 0;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.08;
+}
+
+[lang='ar'] .display {
+  font-family: var(--font-arabic-ui);
+  line-height: 1.3;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.sectionTitle {
+  font-size: var(--display-sm);
+}
+
+.textLink {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  min-height: var(--touch-target);
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Buttons */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 46px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-weight: 500;
+  font-size: var(--text-md);
+  transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out);
+}
+
+.primary {
+  background: var(--color-rose-deep);
+  color: var(--color-on-accent);
+}
+
+.primary:hover {
+  background: var(--color-rose-deeper);
+}
+
+.secondary {
+  background: transparent;
+  border-color: var(--color-line-strong);
+  color: var(--color-text);
+}
+
+.secondary:hover {
+  border-color: var(--color-text-muted);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-rose-deep);
+  padding: 0 var(--space-1);
+  min-height: var(--touch-target);
+}
+
+.ghost:hover {
+  color: var(--color-rose-deeper);
+}
+
+.iconButton {
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.iconButton:hover {
+  color: var(--color-text);
+  border-color: var(--color-line-strong);
+}
+
+/* Progress */
+.progressTrack {
+  height: 4px;
+  border-radius: 4px;
+  background: var(--color-beige);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 4px;
+  background: var(--color-gold);
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+.ring {
+  position: relative;
+  flex: none;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ringInner {
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Chips and tags */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+.chipSelected {
+  background: var(--color-rose);
+  border-color: var(--color-rose);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-xs);
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  line-height: 1.4;
+}
+
+.tag_quran,
+.tag_hadith,
+.tag_neutral {
+  background: var(--color-beige);
+  color: var(--color-text);
+}
+
+.tag_pedagogical {
+  border: 1px dashed var(--color-gold);
+  color: var(--color-gold-text);
+}
+
+.tag_toValidate {
+  border: 1px dashed var(--color-rose-deep);
+  color: var(--color-rose-deeper);
+}
+
+.tag_personal {
+  background: var(--color-rose);
+  color: var(--color-text);
+}
+
+.tagRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Check rows */
+.checkRow {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  min-height: 36px;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.checkRow input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-rose-deep);
+  flex: none;
+  cursor: pointer;
+}
+
+.checkDone {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+/* Skeleton placeholders for reserved content */
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.skeleton {
+  background: var(--color-beige);
+  border-radius: 6px;
+}
+
+.skeletonSoft {
+  background: var(--color-skeleton-soft);
+}
+
+.note {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.lattice {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  pointer-events: none;
+}

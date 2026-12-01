@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#FAF6F0"/>
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#B8955A" stroke-width="4"/>
+  <circle cx="256" cy="256" r="152" fill="#F3E1DC"/>
+  <text x="256" y="318" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="200" font-weight="500" font-style="italic" fill="#7E4547">Z</text>
+</svg>

@@ -1,0 +1,697 @@
+/* ---------- Page ---------- */
+.page {
+  position: relative;
+  padding: max(env(safe-area-inset-top), var(--space-6)) var(--space-5) var(--space-8);
+  padding-top: calc(max(env(safe-area-inset-top), 0px) + 36px);
+}
+
+.inner {
+  position: relative;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+/* ---------- Header ---------- */
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'dates actions'
+    'title title';
+  row-gap: var(--space-7);
+  column-gap: var(--space-4);
+  align-items: start;
+}
+
+.titleBlock {
+  display: contents;
+}
+
+.dates {
+  grid-area: dates;
+}
+
+.greeting {
+  grid-area: title;
+}
+
+.headerActions,
+.search {
+  grid-area: actions;
+}
+
+.dates {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.dateSep {
+  display: none;
+}
+
+.headerActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.greeting {
+  font-size: var(--display-md);
+}
+
+.greetingName {
+  font-style: italic;
+  color: var(--color-rose-deep);
+}
+
+[lang='ar'] .greetingName {
+  font-style: normal;
+}
+
+.search {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  width: 300px;
+  max-width: 100%;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  color: var(--color-text-muted);
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  outline: none;
+}
+
+.search:focus-within {
+  box-shadow: var(--focus-ring);
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+.colA,
+.colB {
+  display: contents;
+}
+
+.prayer { order: 1; }
+.inspiration { order: 2; }
+.names { order: 3; }
+.challenges { order: 4; }
+.goals { order: 5; }
+.quick { order: 6; }
+.resume { display: none; order: 7; }
+
+/* ---------- Prayer card ---------- */
+.prayerCard {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 22px;
+}
+
+.prayerTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.nextBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nextName {
+  font-size: 2.125rem;
+  line-height: 1;
+}
+
+.nextTime {
+  font-size: 1.375rem;
+  color: var(--color-text-muted);
+}
+
+.countdown {
+  font-size: var(--text-sm);
+  color: var(--color-rose-deep);
+}
+
+.qibla {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--touch-target);
+  height: var(--touch-target);
+  border-radius: var(--radius-pill);
+  background: var(--color-rose);
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+.qibla:hover {
+  color: var(--color-text);
+  background: var(--color-rose-line);
+}
+
+.qiblaLabel {
+  display: none;
+}
+
+.prayerList {
+  list-style: none;
+  margin: 0;
+  padding: 16px 0 0;
+  border-top: 1px solid var(--color-beige);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.prayerButton {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+}
+
+.prayerName {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.prayerNameNext {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.prayerTime {
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.prayerMark {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-on-accent);
+  transition: background var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.prayerButton:active .prayerMark {
+  transform: scale(0.92);
+}
+
+.prayerMarkNext {
+  border: 1.5px solid var(--color-gold);
+}
+
+.prayerMarkDone {
+  background: var(--color-rose-deep);
+  border-color: var(--color-rose-deep);
+}
+
+/* ---------- Inspiration ---------- */
+.inspirationSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.inspirationHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.counter {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.track {
+  display: flex;
+  gap: var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--space-5));
+  padding-inline: var(--space-5);
+  scroll-padding-inline: var(--space-5);
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 86%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+}
+
+.slideHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.slideTitle {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.tabs {
+  display: none;
+  gap: 4px;
+}
+
+.tabButton {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.tabButtonActive {
+  background: var(--color-rose);
+  color: var(--color-text);
+}
+
+.slideFooter {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footerSpacer {
+  flex: 1;
+}
+
+.openLink {
+  display: none;
+  font-size: var(--text-sm);
+  font-weight: 500;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--color-line-strong);
+  transition: width var(--duration-base) var(--ease-out), background var(--duration-base) var(--ease-out);
+}
+
+.dotActive {
+  width: 16px;
+  background: var(--color-rose-deep);
+}
+
+/* ---------- Names challenge ---------- */
+.namesCard {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 20px 22px;
+}
+
+.namesText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.namesTitle {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.namesSub {
+  font-size: 0.78125rem;
+  color: var(--color-text-soft);
+}
+
+.chevronAccent {
+  color: var(--color-rose-deep);
+}
+
+/* ---------- Challenges ---------- */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.challengeCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: 18px;
+}
+
+.challengeTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.challengeTitle {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.meta {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+/* ---------- Goals ---------- */
+.goalsCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px;
+}
+
+.addGoal {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-target);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* ---------- Quick access ---------- */
+.quickGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px 8px;
+}
+
+.quickItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.quickItem:hover {
+  color: var(--color-text);
+}
+
+.quickIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
+}
+
+.quickItem:hover .quickIcon {
+  border-color: var(--color-line-strong);
+}
+
+.quickItem:active .quickIcon {
+  transform: scale(0.95);
+}
+
+/* ---------- Resume ---------- */
+.resumeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 24px;
+}
+
+.resumeLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  color: var(--color-text);
+  font-size: 0.90625rem;
+}
+
+.resumeLink:hover {
+  color: var(--color-rose-deeper);
+}
+
+.resumeLabel {
+  flex: 1;
+}
+
+.chevronSoft {
+  color: var(--color-chevron);
+}
+
+.demoNote {
+  text-align: center;
+}
+
+/* ======================================================
+   iPad (768–1199px): two columns, rail on the side
+   ====================================================== */
+@media (min-width: 768px) {
+  .page {
+    padding: 48px 48px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-6);
+  }
+
+  .titleBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .dates {
+    flex-direction: row;
+    gap: 6px;
+    font-size: 0.875rem;
+  }
+
+  .dateSep {
+    display: inline;
+  }
+
+  .greeting {
+    font-size: var(--display-lg);
+    line-height: 1;
+  }
+
+  .greetingBreak {
+    display: none;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .colA,
+  .colB {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-width: 0;
+  }
+
+  .quick {
+    display: none;
+  }
+
+  .resume {
+    display: block;
+  }
+
+  .prayerCard,
+  .slide {
+    padding: 28px;
+  }
+
+  .prayerCard {
+    gap: 22px;
+  }
+
+  .nextName {
+    font-size: 2.625rem;
+  }
+
+  .nextTime {
+    font-size: 1.625rem;
+  }
+
+  .qibla {
+    padding: 0 16px;
+  }
+
+  .qiblaLabel {
+    display: inline;
+  }
+
+  .prayerList {
+    padding-top: 20px;
+    gap: 8px;
+  }
+
+  .prayerName {
+    font-size: var(--text-sm);
+  }
+
+  .prayerTime {
+    font-size: var(--text-md);
+  }
+
+  .prayerMark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .inspirationHeader,
+  .dots {
+    display: none;
+  }
+
+  .track {
+    overflow: visible;
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+
+  .slide {
+    flex: 1 1 100%;
+    gap: 16px;
+  }
+
+  .slideHidden {
+    display: none;
+  }
+
+  .tabs {
+    display: flex;
+  }
+
+  .openLink {
+    display: inline-flex;
+  }
+
+  .challengeCard {
+    padding: 18px 20px;
+  }
+
+  .goalsCard {
+    padding: 24px;
+  }
+
+  .demoNote {
+    padding-bottom: var(--space-4);
+  }
+}
+
+/* ======================================================
+   Computer (>= 1200px): validated desktop arrangement
+   ====================================================== */
+@media (min-width: 1200px) {
+  .page {
+    padding: 56px clamp(24px, 4vw, 72px) 0;
+  }
+
+  .headerActions {
+    display: none;
+  }
+
+  .search {
+    display: flex;
+  }
+
+  .greeting {
+    font-size: var(--display-xl);
+  }
+
+  .layout {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      'prayer prayer prayer inspiration inspiration inspiration'
+      'challenges challenges goals goals names names'
+      'challenges challenges goals goals resume resume';
+  }
+
+  .colA,
+  .colB {
+    display: contents;
+  }
+
+  .prayer { grid-area: prayer; }
+  .inspiration { grid-area: inspiration; }
+  .challenges { grid-area: challenges; }
+  .goals { grid-area: goals; }
+  .names { grid-area: names; }
+  .resume { grid-area: resume; }
+}

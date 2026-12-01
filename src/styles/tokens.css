@@ -1,0 +1,92 @@
+/*
+ * Zina — design tokens (validated mock-ups, step 2).
+ * Every color, size and duration used by the app comes from here.
+ * Contrast: all text tokens reach at least 4.5:1 on --color-bg and --color-surface.
+ */
+:root {
+  /* Grounds */
+  --color-bg: #faf6f0;           /* Crème — page background */
+  --color-surface: #fffdf9;      /* Blanc cassé — cards */
+  --color-beige: #efe6da;        /* Beige — quiet areas, tracks */
+  --color-beige-soft: #f6efe6;
+  --color-skeleton-soft: #f3ede4;
+
+  /* Lines */
+  --color-line: #eae0d2;
+  --color-line-soft: #f1e9de;
+  --color-line-strong: #d9cbb8;
+
+  /* Accents */
+  --color-rose: #f3e1dc;         /* Rose poudré — soft touches */
+  --color-rose-line: #f0d8d2;
+  --color-rose-deep: #9a5b5d;    /* Actions */
+  --color-rose-deeper: #7e4547;
+  --color-gold: #b8955a;         /* Fine lines and progress only, never text */
+  --color-gold-text: #6b5226;    /* Gold-toned text when needed */
+
+  /* Text */
+  --color-text: #3b2f2a;         /* Cacao */
+  --color-text-muted: #6f6056;   /* Taupe */
+  --color-text-soft: #5e4f46;
+  --color-chevron: #b9a898;
+  --color-on-accent: #ffffff;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic-ui: 'IBM Plex Sans Arabic', 'DM Sans', system-ui, sans-serif;
+  --font-quran: 'Amiri Quran', 'Amiri', serif; /* Reserved for imported Quranic text (step 4) */
+
+  --text-xs: 0.6875rem;  /* 11px */
+  --text-sm: 0.8125rem;  /* 13px */
+  --text-md: 0.9375rem;  /* 15px */
+  --text-lg: 1.0625rem;  /* 17px */
+  --display-sm: 1.625rem; /* 26px */
+  --display-md: 2.375rem; /* 38px */
+  --display-lg: 3rem;     /* 48px */
+  --display-xl: 3.25rem;  /* 52px */
+
+  /* Spacing (4px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 22px;
+  --radius-pill: 999px;
+
+  /* Sizes */
+  --touch-target: 44px;
+  --tabbar-height: 64px;
+  --rail-width: 100px;
+  --sidebar-width: 264px;
+  --content-max: 1080px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 320ms;
+
+  /* Focus */
+  --focus-ring: 0 0 0 3px rgba(154, 91, 93, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

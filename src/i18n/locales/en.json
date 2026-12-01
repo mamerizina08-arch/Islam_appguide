@@ -1,0 +1,167 @@
+{
+  "app": {
+    "name": "Zina"
+  },
+  "a11y": {
+    "skip": "Skip to content"
+  },
+  "languages": {
+    "fr": "Français",
+    "en": "English",
+    "ar": "العربية"
+  },
+  "nav": {
+    "mainLabel": "Main navigation",
+    "home": "Home",
+    "quran": "Quran",
+    "dhikrDouas": "Dhikr & duas",
+    "rubriques": "Sections",
+    "mySpace": "My space",
+    "invocations": "Duas",
+    "invocationsLong": "Duas and adhkar",
+    "dhikr": "Dhikr",
+    "dhikrLong": "Dhikr and counters",
+    "names": "99 names",
+    "namesLong": "The 99 names of Allah",
+    "namesSidebar": "99 names of Allah",
+    "prophets": "Prophets",
+    "prophetsLong": "Stories of the prophets",
+    "learn": "Learn",
+    "learnIslam": "Learn about Islam",
+    "learnIslamShort": "Islam",
+    "pray": "Learn to pray",
+    "prayShort": "Prayer",
+    "prayQuick": "Pray",
+    "arabic": "Learn Arabic",
+    "arabicShort": "Arabic",
+    "prayers": "Prayers and Qibla",
+    "challenges": "Challenges",
+    "challengesLong": "My challenges",
+    "challengesGoals": "Challenges and goals",
+    "goals": "Weekly goals",
+    "calendar": "Calendar and Ramadan",
+    "calendarShort": "Calendar",
+    "review": "Weekly review",
+    "settings": "Settings",
+    "reminders": "Reminders",
+    "journal": "Journal"
+  },
+  "groups": {
+    "readInvoke": "Read and invoke",
+    "learn": "Learn",
+    "daily": "My day",
+    "personal": "Personal"
+  },
+  "rubriques": {
+    "title": "Sections",
+    "intro": "Everything is freely available, in whatever order you like.",
+    "searchLabel": "Search sections",
+    "searchPlaceholder": "Search sections…",
+    "noResult": "No section matches your search."
+  },
+  "dashboard": {
+    "greeting": "Assalamu alaykum",
+    "nextPrayer": "Next prayer",
+    "inTime": "in {{time}}",
+    "prayerTracking": "Today’s prayer tracking",
+    "markPrayer": "{{prayer}} at {{time}}",
+    "demoTimes": "Sample times · Paris · city and method adjustable in settings (step 3)",
+    "greetingComma": ",",
+    "qibla": "Qibla"
+  },
+  "inspiration": {
+    "title": "Today’s inspiration",
+    "verse": "Verse of the day",
+    "reminder": "Reminder of the day",
+    "reference": "Reference",
+    "translator": "Translator",
+    "source": "Source",
+    "reservedVerse": "Reserved space: Arabic text (Tanzil) and chosen translation (QuranEnc), added in step 4.",
+    "reservedReminder": "Reserved space: a reminder from a verified source, with its reference, added in step 4.",
+    "openVerse": "Open the verse page",
+    "slideOf": "{{current}} / {{total}}",
+    "choose": "Choose what is shown"
+  },
+  "names": {
+    "title": "3 names of Allah this week",
+    "titleShort": "3 names of Allah",
+    "progress_one": "{{count}} name learned · at your own pace",
+    "progress_other": "{{count}} names learned · at your own pace",
+    "progressShort": "this week · at your own pace",
+    "ringLabel": "{{learned}} of {{total}} names learned"
+  },
+  "challenges": {
+    "title": "My ongoing challenges",
+    "titleShort": "My challenges",
+    "seeAll": "See all ({{count}})",
+    "days": "{{done}} / {{total}} d",
+    "endsOn": "Ends on {{date}}",
+    "startedOn": "Started on {{date}}",
+    "progressLabel": "Progress: {{done}} of {{total}} days"
+  },
+  "goals": {
+    "title": "My week",
+    "done": "{{done}} / {{total}} done",
+    "doneShort": "{{done}} / {{total}}",
+    "add": "Add a goal"
+  },
+  "quick": {
+    "title": "Quick access",
+    "note": "Customisable shortcuts: you will choose which ones appear here."
+  },
+  "resume": {
+    "title": "Pick up where I left off",
+    "titleShort": "Pick up",
+    "quran": "Quran · last verse viewed",
+    "quranShort": "Quran · last verse",
+    "story": "Current story · next chapter",
+    "storyShort": "Current story"
+  },
+  "demo": {
+    "badge": "Sample data",
+    "explanation": "The challenges, goals and times shown are layout samples. Your real data will arrive in step 3."
+  },
+  "prayers": {
+    "fajr": "Fajr",
+    "dhuhr": "Dhuhr",
+    "asr": "Asr",
+    "maghrib": "Maghrib",
+    "isha": "Isha"
+  },
+  "section": {
+    "stepNote": "This section will be built in step 3 (features), then filled with verified content in step 4.",
+    "back": "All sections",
+    "intro": {
+      "quran": "Quran reader: Arabic text, identified translations, verse pages, audio, bookmarks and notes.",
+      "dhikrDouas": "Duas reported in the sources, and dhikr counters.",
+      "invocations": "A library of duas and adhkar, sorted by time, circumstance and occasion, with their references.",
+      "dhikr": "Dhikr formulas and personal counters, with history and statistics.",
+      "names": "The beautiful names of Allah, their meaning, and the 3-names-a-week challenge.",
+      "prophets": "The stories of the 25 prophets named in the Quran, in chapters, with their sources.",
+      "learn": "Learning library: pillars, faith, life of the Prophet ﷺ, companions, values.",
+      "pray": "Ablution, conditions and steps of prayer, what is said and its translation.",
+      "arabic": "Alphabet, pronunciation, reading and Quranic vocabulary, at your own pace.",
+      "prayers": "Times of the five prayers, configurable city and calculation method, Qibla.",
+      "challenges": "Your personal challenges: create, track, pause and resume, without guilt.",
+      "challengeDetail": "Challenge details: description, dates, frequency and progress.",
+      "goals": "Your weekly goals, renewed every week with their history.",
+      "calendar": "Hijri and Gregorian calendars, sourced events and Ramadan space.",
+      "review": "Your private and kind weekly review.",
+      "mySpace": "Your private space: journal, gratitude, intentions, notes, personal duas and favourites.",
+      "reminders": "Your notifications, configurable one by one."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "App language",
+    "languageHelp": "The Arabic interface reads from right to left.",
+    "firstName": "First name",
+    "firstNameHelp": "Used for the greeting on the home screen. Stored only on this device for now.",
+    "prayerSettings": "Prayers",
+    "prayerSettingsNote": "Choosing the city and calculation method will arrive in step 3."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  }
+}
