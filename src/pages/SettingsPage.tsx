@@ -1,15 +1,23 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card, Chip, Eyebrow, Note, cx } from '../components/ui';
 import { SUPPORTED_LANGUAGES, setLanguage } from '../i18n';
 import { useLanguage } from '../lib/useLanguage';
-import { useFirstName } from '../lib/useFirstName';
+import { updateSettings, useSettings } from '../data/settings';
+import { DataSection } from './DataSection';
 import uiStyles from '../components/ui.module.css';
 import styles from './pages.module.css';
 
 export function SettingsPage() {
   const { t } = useTranslation();
   const language = useLanguage();
-  const [firstName, setFirstName] = useFirstName();
+  const settings = useSettings();
+  // Local draft keeps typing smooth; each change is saved to the device database.
+  const [draft, setDraft] = useState<string | null>(null);
+  const firstName = draft ?? settings?.firstName ?? '';
+  // While typing, the field shows exactly what is typed (never a late database value, which could
+  // drop letters). When leaving the field, it follows the database again, so an import or a
+  // deletion made afterwards shows up immediately.
 
   return (
     <div className={styles.page}>
@@ -44,7 +52,11 @@ export function SettingsPage() {
               autoComplete="given-name"
               maxLength={40}
               value={firstName}
-              onChange={(event) => setFirstName(event.target.value)}
+              onBlur={() => setDraft(null)}
+              onChange={(event) => {
+                setDraft(event.target.value);
+                void updateSettings({ firstName: event.target.value.slice(0, 40) });
+              }}
             />
             <Note>{t('settings.firstNameHelp')}</Note>
           </div>
@@ -56,6 +68,8 @@ export function SettingsPage() {
           </Eyebrow>
           <Note>{t('settings.prayerSettingsNote')}</Note>
         </Card>
+
+        <DataSection />
       </div>
     </div>
   );

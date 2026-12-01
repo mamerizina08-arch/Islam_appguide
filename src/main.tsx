@@ -17,6 +17,11 @@ import '@fontsource/ibm-plex-sans-arabic/600.css';
 import './styles/global.css';
 import './i18n';
 import { routes } from './app/routes';
+import { migrateLegacyPreferences } from './data/settings';
+
+void migrateLegacyPreferences().catch(() => {
+  // Not blocking: the old first name simply stays where it was and the next launch retries.
+});
 
 const router = createBrowserRouter(routes);
 

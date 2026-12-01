@@ -138,6 +138,24 @@
   border-color: var(--color-line-strong);
 }
 
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.danger.primary {
+  background: var(--color-danger);
+}
+
+.danger.primary:hover:not(:disabled) {
+  background: var(--color-danger-strong);
+}
+
+.danger.secondary,
+.danger.ghost {
+  color: var(--color-danger);
+}
+
 /* Progress */
 .progressTrack {
   height: 4px;

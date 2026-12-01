@@ -156,12 +156,84 @@
     "language": "App language",
     "languageHelp": "The Arabic interface reads from right to left.",
     "firstName": "First name",
-    "firstNameHelp": "Used for the greeting on the home screen. Stored only on this device for now.",
+    "firstNameHelp": "Used for the greeting on the home screen.",
     "prayerSettings": "Prayers",
     "prayerSettingsNote": "Choosing the city and calculation method will arrive in step 3."
   },
   "notFound": {
     "title": "Page not found",
     "back": "Back to home"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close"
+  },
+  "data": {
+    "title": "My data",
+    "localOnly": "Your data is stored on this device only. Nothing is sent anywhere else.",
+    "count_one": "{{count}} item saved",
+    "count_other": "{{count}} items saved",
+    "lastExport": "Last backup exported: {{date}}",
+    "neverExported": "No backup exported yet. Remember to make one from time to time.",
+    "persistence": {
+      "title": "Durable storage",
+      "granted": "Granted: the browser will not delete Zina’s data on its own.",
+      "notGranted": "Not granted: if space runs low, the browser could erase the app’s data. On iPhone, adding Zina to the home screen protects it better.",
+      "unsupported": "This browser cannot request durable storage.",
+      "request": "Request durable storage"
+    },
+    "export": "Export my data",
+    "exportHelp": "Creates a backup file you can keep wherever you like (Files, computer…).",
+    "exported": "Backup created: {{file}}",
+    "import": "Import a backup",
+    "importHelp": "The file is fully checked before anything changes.",
+    "importDialog": {
+      "title": "Import this backup?",
+      "exportedAt": "Backup from {{date}}",
+      "contains": "File contents",
+      "empty": "This file contains no data.",
+      "mode": "Import mode",
+      "merge": "Merge (recommended)",
+      "mergeHelp": "Keeps your current data and adds the file’s data. For the same item, the most recent version is kept.",
+      "replace": "Replace",
+      "replaceHelp": "The data on this device is replaced by the file’s data.",
+      "undoNote": "You will be able to undo this import right afterwards.",
+      "confirm": "Import"
+    },
+    "imported": "Import complete: {{added}} added, {{updated}} updated, {{kept}} already up to date.",
+    "undo": "Undo the last import",
+    "undoHelp": "Go back to the state before the import of {{date}}.",
+    "undone": "The import was undone: your data is back to its previous state.",
+    "delete": "Delete all my data",
+    "deleteDialog": {
+      "title": "Delete all your data?",
+      "text": "All your data saved on this device will be erased: settings, tracking, challenges, goals and writings. This cannot be undone.",
+      "advice": "Tip: export a backup first.",
+      "confirmCheck": "I understand this cannot be undone.",
+      "confirm": "Delete permanently"
+    },
+    "deleted": "All your data has been deleted from this device.",
+    "errors": {
+      "tooLarge": "This file is too large to be a Zina backup. Nothing was changed.",
+      "notJson": "This file cannot be read. Check that it is a Zina backup (.json). Nothing was changed.",
+      "notZina": "This file is not a Zina backup. Nothing was changed.",
+      "newerVersion": "This backup comes from a newer version of Zina. Update the app, then try again. Nothing was changed.",
+      "invalidStructure": "This backup is incomplete or damaged. Nothing was changed.",
+      "checksumMismatch": "This file’s contents were altered or damaged since it was created. Nothing was changed.",
+      "unknown": "An unexpected error occurred. Nothing was changed."
+    },
+    "tables": {
+      "settings": "Settings",
+      "prayerLogs": "Prayer tracking",
+      "challenges": "Challenges",
+      "challengeLogs": "Challenge tracking",
+      "goals": "Goals",
+      "dhikrCounters": "Dhikr counters",
+      "dhikrLogs": "Dhikr sessions",
+      "journal": "My space",
+      "favorites": "Favourites",
+      "ramadanDays": "Ramadan",
+      "notificationPrefs": "Notifications"
+    }
   }
 }

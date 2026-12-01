@@ -30,6 +30,9 @@
   --color-text-soft: #5e4f46;
   --color-chevron: #b9a898;
   --color-on-accent: #ffffff;
+  --color-danger: #9b4a3c;       /* Irreversible actions only (e.g. delete all data) */
+  --color-danger-strong: #813a2e;
+  --color-success: #4f6b4a;
 
   /* Typography */
   --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;

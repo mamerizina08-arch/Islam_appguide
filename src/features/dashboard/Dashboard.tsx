@@ -16,7 +16,7 @@ import styles from './Dashboard.module.css';
 function Header() {
   const { t } = useTranslation();
   const language = useLanguage();
-  const firstName = useFirstName()[0].trim();
+  const firstName = useFirstName();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const today = new Date();

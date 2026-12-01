@@ -84,11 +84,13 @@ interface ButtonProps {
   icon?: IconName;
   onClick?: () => void;
   type?: 'button' | 'submit';
+  disabled?: boolean;
+  tone?: 'default' | 'danger';
 }
 
-export function Button({ children, variant = 'primary', icon, onClick, type = 'button' }: ButtonProps) {
+export function Button({ children, variant = 'primary', icon, onClick, type = 'button', disabled = false, tone = 'default' }: ButtonProps) {
   return (
-    <button type={type} className={cx(styles.button, styles[variant])} onClick={onClick}>
+    <button type={type} className={cx(styles.button, styles[variant], tone === 'danger' && styles.danger)} onClick={onClick} disabled={disabled}>
       {icon ? <Icon name={icon} size={18} strokeWidth={1.6} /> : null}
       {children}
     </button>

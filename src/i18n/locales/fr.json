@@ -76,8 +76,8 @@
     "reference": "Référence",
     "translator": "Traducteur",
     "source": "Source",
-    "reservedVerse": "Emplacement réservé : texte arabe (Tanzil) et traduction choisie (QuranEnc), ajoutés à l’étape 4.",
-    "reservedReminder": "Emplacement réservé : rappel tiré d’une source vérifiée, avec sa référence, ajouté à l’étape 4.",
+    "reservedVerse": "Emplacement réservé : texte arabe (Tanzil) et traduction choisie (QuranEnc), ajoutés à l’étape 4.",
+    "reservedReminder": "Emplacement réservé : rappel tiré d’une source vérifiée, avec sa référence, ajouté à l’étape 4.",
     "openVerse": "Ouvrir la fiche du verset",
     "slideOf": "{{current}} / {{total}}",
     "choose": "Choisir le contenu affiché"
@@ -97,7 +97,7 @@
     "days": "{{done}} / {{total}} j",
     "endsOn": "Fin le {{date}}",
     "startedOn": "Lancé le {{date}}",
-    "progressLabel": "Progression : {{done}} jours sur {{total}}"
+    "progressLabel": "Progression : {{done}} jours sur {{total}}"
   },
   "goals": {
     "title": "Ma semaine",
@@ -107,7 +107,7 @@
   },
   "quick": {
     "title": "Accès rapides",
-    "note": "Accès rapides personnalisables : tu choisiras lesquels apparaissent ici."
+    "note": "Accès rapides personnalisables : tu choisiras lesquels apparaissent ici."
   },
   "resume": {
     "title": "Reprendre là où j’en étais",
@@ -132,22 +132,22 @@
     "stepNote": "Cette rubrique sera construite à l’étape 3 (fonctionnalités), puis enrichie de contenus vérifiés à l’étape 4.",
     "back": "Toutes les rubriques",
     "intro": {
-      "quran": "Lecteur du Coran : texte arabe, traductions identifiées, fiches de versets, audio, signets et notes.",
+      "quran": "Lecteur du Coran : texte arabe, traductions identifiées, fiches de versets, audio, signets et notes.",
       "dhikrDouas": "Les invocations rapportées dans les sources et les compteurs de dhikr.",
       "invocations": "Bibliothèque d’invocations et d’adhkar, classée par moment, circonstance et occasion, avec leurs références.",
       "dhikr": "Formules de dhikr et compteurs personnels, avec historique et statistiques.",
       "names": "Les beaux noms d’Allah, leur sens et le challenge de 3 noms par semaine.",
       "prophets": "Les histoires des 25 prophètes nommés dans le Coran, en chapitres, avec leurs sources.",
-      "learn": "Bibliothèque pédagogique : piliers, foi, vie du Prophète ﷺ, compagnons, valeurs.",
+      "learn": "Bibliothèque pédagogique : piliers, foi, vie du Prophète ﷺ, compagnons, valeurs.",
       "pray": "Ablutions, conditions et étapes de la prière, paroles et leur traduction.",
       "arabic": "Alphabet, prononciation, lecture et vocabulaire coranique, à ton rythme.",
       "prayers": "Horaires des cinq prières, ville et méthode de calcul configurables, Qibla.",
-      "challenges": "Tes défis personnels : création, suivi, pause et reprise, sans culpabilité.",
-      "challengeDetail": "Fiche détaillée du défi : description, dates, fréquence et progression.",
+      "challenges": "Tes défis personnels : création, suivi, pause et reprise, sans culpabilité.",
+      "challengeDetail": "Fiche détaillée du défi : description, dates, fréquence et progression.",
       "goals": "Tes objectifs de la semaine, renouvelés chaque semaine avec leur historique.",
       "calendar": "Calendriers hégirien et grégorien, événements sourcés et espace Ramadan.",
       "review": "Ton bilan privé et bienveillant de la semaine.",
-      "mySpace": "Ton espace privé : journal, gratitudes, intentions, notes, douas personnelles et favoris.",
+      "mySpace": "Ton espace privé : journal, gratitudes, intentions, notes, douas personnelles et favoris.",
       "reminders": "Tes notifications, configurables une par une."
     }
   },
@@ -156,12 +156,84 @@
     "language": "Langue de l’application",
     "languageHelp": "L’interface en arabe se lit de droite à gauche.",
     "firstName": "Prénom",
-    "firstNameHelp": "Utilisé pour la salutation de l’accueil. Enregistré uniquement sur cet appareil pour l’instant.",
+    "firstNameHelp": "Utilisé pour la salutation de l’accueil.",
     "prayerSettings": "Prières",
     "prayerSettingsNote": "Le choix de la ville et de la méthode de calcul arrivera à l’étape 3."
   },
   "notFound": {
     "title": "Page introuvable",
     "back": "Retour à l’accueil"
+  },
+  "common": {
+    "cancel": "Annuler",
+    "close": "Fermer"
+  },
+  "data": {
+    "title": "Mes données",
+    "localOnly": "Tes données sont enregistrées uniquement sur cet appareil. Rien n’est envoyé ailleurs.",
+    "count_one": "{{count}} élément enregistré",
+    "count_other": "{{count}} éléments enregistrés",
+    "lastExport": "Dernière sauvegarde exportée : {{date}}",
+    "neverExported": "Aucune sauvegarde exportée pour l’instant. Pense à en faire une de temps en temps.",
+    "persistence": {
+      "title": "Conservation durable",
+      "granted": "Accordée : le navigateur ne supprimera pas les données de Zina de lui-même.",
+      "notGranted": "Non accordée : en cas de manque d’espace, le navigateur pourrait effacer les données de l’app. Sur iPhone, ajouter Zina à l’écran d’accueil les protège davantage.",
+      "unsupported": "Ce navigateur ne permet pas de demander une conservation durable.",
+      "request": "Demander la conservation durable"
+    },
+    "export": "Exporter mes données",
+    "exportHelp": "Crée un fichier de sauvegarde que tu peux garder où tu veux (Fichiers, ordinateur…).",
+    "exported": "Sauvegarde créée : {{file}}",
+    "import": "Importer une sauvegarde",
+    "importHelp": "Le fichier est entièrement vérifié avant toute modification.",
+    "importDialog": {
+      "title": "Importer cette sauvegarde ?",
+      "exportedAt": "Sauvegarde du {{date}}",
+      "contains": "Contenu du fichier",
+      "empty": "Ce fichier ne contient aucune donnée.",
+      "mode": "Mode d’importation",
+      "merge": "Fusionner (recommandé)",
+      "mergeHelp": "Garde tes données actuelles et ajoute celles du fichier. Pour un même élément, la version la plus récente est conservée.",
+      "replace": "Remplacer",
+      "replaceHelp": "Les données actuelles de cet appareil sont remplacées par celles du fichier.",
+      "undoNote": "Tu pourras annuler cette importation juste après.",
+      "confirm": "Importer"
+    },
+    "imported": "Importation réussie : {{added}} ajoutés, {{updated}} mis à jour, {{kept}} déjà à jour.",
+    "undo": "Annuler la dernière importation",
+    "undoHelp": "Revenir à l’état d’avant l’importation du {{date}}.",
+    "undone": "L’importation a été annulée : tes données sont revenues à leur état précédent.",
+    "delete": "Supprimer toutes mes données",
+    "deleteDialog": {
+      "title": "Supprimer toutes tes données ?",
+      "text": "Toutes tes données enregistrées sur cet appareil seront effacées : réglages, suivis, défis, objectifs et écrits. Cette action est définitive.",
+      "advice": "Conseil : exporte d’abord une sauvegarde.",
+      "confirmCheck": "Je comprends que cette action est définitive.",
+      "confirm": "Supprimer définitivement"
+    },
+    "deleted": "Toutes tes données ont été supprimées de cet appareil.",
+    "errors": {
+      "tooLarge": "Ce fichier est trop volumineux pour être une sauvegarde Zina. Rien n’a été modifié.",
+      "notJson": "Ce fichier n’est pas lisible. Vérifie qu’il s’agit bien d’une sauvegarde Zina (.json). Rien n’a été modifié.",
+      "notZina": "Ce fichier n’est pas une sauvegarde Zina. Rien n’a été modifié.",
+      "newerVersion": "Cette sauvegarde vient d’une version plus récente de Zina. Mets l’application à jour, puis réessaie. Rien n’a été modifié.",
+      "invalidStructure": "Cette sauvegarde est incomplète ou abîmée. Rien n’a été modifié.",
+      "checksumMismatch": "Le contenu de ce fichier a été modifié ou abîmé depuis sa création. Rien n’a été modifié.",
+      "unknown": "Une erreur inattendue est survenue. Rien n’a été modifié."
+    },
+    "tables": {
+      "settings": "Réglages",
+      "prayerLogs": "Suivi des prières",
+      "challenges": "Défis",
+      "challengeLogs": "Suivi des défis",
+      "goals": "Objectifs",
+      "dhikrCounters": "Compteurs de dhikr",
+      "dhikrLogs": "Séances de dhikr",
+      "journal": "Mon espace",
+      "favorites": "Favoris",
+      "ramadanDays": "Ramadan",
+      "notificationPrefs": "Notifications"
+    }
   }
 }

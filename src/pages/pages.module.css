@@ -208,3 +208,87 @@
     font-size: var(--display-lg);
   }
 }
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.fieldset legend {
+  padding: 0;
+  margin-bottom: var(--space-2);
+}
+
+.radioRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.radioRow input {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  flex: none;
+  accent-color: var(--color-rose-deep);
+}
+
+.radioTitle {
+  display: block;
+  font-weight: 600;
+}
+
+.radioHelp {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+.summaryList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.875rem;
+}
+
+.summaryList li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--color-line-soft);
+}
+
+.messageSuccess,
+.messageError {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+.messageSuccess {
+  background: var(--color-beige-soft);
+  color: var(--color-success);
+}
+
+.messageError {
+  background: var(--color-rose);
+  color: var(--color-danger);
+}

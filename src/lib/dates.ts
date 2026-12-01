@@ -53,3 +53,7 @@ export function formatDuration(totalMinutes: number, language: Language): string
   if (language === 'ar') return hours > 0 ? `${hours} س ${mm} د` : `${minutes} د`;
   return hours > 0 ? `${hours} h ${minutes} min` : `${minutes} min`;
 }
+
+export function formatDateTime(iso: string, language: Language): string {
+  return new Intl.DateTimeFormat(LOCALES[language], { dateStyle: 'long', timeStyle: 'short' }).format(new Date(iso));
+}

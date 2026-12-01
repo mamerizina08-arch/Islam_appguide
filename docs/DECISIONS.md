@@ -18,3 +18,8 @@ _Mises à jour au fil du projet. Date de validation : 1er décembre 2026._
 | 12 | Supabase | Confirmé. Chaque étape (création de compte, configuration) est expliquée et confirmée avant d'être faite. |
 | 13 | Icône | Validée : Z italique rose profond, cercle rose poudré, filet doré. |
 | 14 | Chiffres en arabe | Chiffres latins (14:10). |
+| 15 | Lieu des prières | Liste de villes intégrée (hors connexion). GPS uniquement sur autorisation. Aucune localisation envoyée à un service extérieur sans accord. |
+| 16 | Connexion (future) | E-mail et mot de passe. |
+| 17 | Tables Supabase | Scripts préparés par Claude, exécutés par l'utilisatrice dans l'éditeur Supabase. Aucune clé secrète ni mot de passe transmis. |
+| 18 | Mode sombre | Ajouté pendant l'étape 3 : élégant, doux, cohérent avec l'identité de Zina. |
+| 19 | Suivi des prières | Deux états seulement : effectuée / non cochée. |
