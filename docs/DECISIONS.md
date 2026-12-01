@@ -14,3 +14,7 @@ _Mises à jour au fil du projet. Date de validation : 1er décembre 2026._
 | 8 | Prières | Ville et méthode de calcul choisies et modifiables dans les paramètres. |
 | 9 | Social | Aucune dimension sociale, aucun classement, aucune comparaison. |
 | 10 | Parcours | Aucun parcours imposé : toutes les rubriques sont accessibles librement. |
+| 11 | Mise en ligne | Reportée. Aucune mise en ligne sans autorisation explicite. |
+| 12 | Supabase | Confirmé. Chaque étape (création de compte, configuration) est expliquée et confirmée avant d'être faite. |
+| 13 | Icône | Validée : Z italique rose profond, cercle rose poudré, filet doré. |
+| 14 | Chiffres en arabe | Chiffres latins (14:10). |
