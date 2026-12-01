@@ -1,5 +1,6 @@
 import { db, PRAYER_IDS, SYNCED_TABLES, syncedTable, type SyncedTableName } from './db';
 import { nowIso } from './repository';
+import { validatePrayerSettings } from '../features/prayers/prayerSettings';
 
 /**
  * Backup file format (JSON).
@@ -91,6 +92,7 @@ const tableValidators: Partial<Record<SyncedTableName, Validator>> = {
   settings: (record) => {
     if (record.id !== 'user') return 'id';
     if (typeof record.firstName !== 'string' || record.firstName.length > 40) return 'firstName';
+    if (record.prayer !== undefined) return validatePrayerSettings(record.prayer);
     return null;
   },
   prayerLogs: (record) => {

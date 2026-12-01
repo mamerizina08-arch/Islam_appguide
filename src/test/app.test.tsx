@@ -29,15 +29,10 @@ describe('Dashboard', () => {
     expect(screen.getByText(/Emplacement réservé : rappel tiré d’une source vérifiée/)).toBeInTheDocument();
   });
 
-  it('lets the user tick a prayer and a weekly goal', async () => {
+  it('lets the user tick a weekly goal', async () => {
     const user = userEvent.setup();
     renderApp('/');
-    const asr = await screen.findByRole('button', { name: /^Asr à/ });
-    expect(asr).toHaveAttribute('aria-pressed', 'false');
-    await user.click(asr);
-    expect(asr).toHaveAttribute('aria-pressed', 'true');
-
-    const goal = screen.getByRole('checkbox', { name: 'Apprendre une invocation' });
+    const goal = await screen.findByRole('checkbox', { name: 'Apprendre une invocation' });
     await user.click(goal);
     expect(goal).toBeChecked();
     expect(screen.getByText('2 / 3 accompli')).toBeInTheDocument();

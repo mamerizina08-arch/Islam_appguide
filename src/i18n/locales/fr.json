@@ -65,7 +65,6 @@
     "inTime": "dans {{time}}",
     "prayerTracking": "Suivi des prières du jour",
     "markPrayer": "{{prayer}} à {{time}}",
-    "demoTimes": "Horaires d’exemple · Paris · ville et méthode modifiables dans les paramètres (étape 3)",
     "greetingComma": ",",
     "qibla": "Qibla"
   },
@@ -119,7 +118,7 @@
   },
   "demo": {
     "badge": "Données d’exemple",
-    "explanation": "Les défis, objectifs et horaires affichés sont des exemples de mise en page. Tes vraies données arriveront à l’étape 3."
+    "explanation": "Les défis et objectifs affichés sont des exemples de mise en page. Tes vraies données arriveront dans les prochaines parties de l’étape 3."
   },
   "prayers": {
     "fajr": "Fajr",
@@ -158,14 +157,15 @@
     "firstName": "Prénom",
     "firstNameHelp": "Utilisé pour la salutation de l’accueil.",
     "prayerSettings": "Prières",
-    "prayerSettingsNote": "Le choix de la ville et de la méthode de calcul arrivera à l’étape 3.",
+    "prayerSettingsNote": "Ville, méthode de calcul, Asr et ajustements.",
     "appearance": "Apparence",
     "appearanceHelp": "« Automatique » suit le réglage clair ou sombre de ton appareil.",
     "theme": {
       "auto": "Automatique",
       "light": "Clair",
       "dark": "Sombre"
-    }
+    },
+    "prayerSettingsOpen": "Modifier les réglages des prières"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -241,6 +241,93 @@
       "favorites": "Favoris",
       "ramadanDays": "Ramadan",
       "notificationPrefs": "Notifications"
+    }
+  },
+  "prayer": {
+    "sunrise": "Lever du soleil",
+    "noLocationTitle": "Choisis ta ville",
+    "noLocationText": "Pour afficher les horaires des prières, indique ta ville et ta méthode de calcul. Tout est calculé sur ton appareil.",
+    "chooseCity": "Choisir ma ville",
+    "tomorrow": "demain",
+    "summary": "{{city}} · {{method}}",
+    "settingsLink": "Réglages des prières",
+    "errorText": "Les horaires n’ont pas pu être calculés avec ces réglages. Vérifie la ville et la méthode.",
+    "today": "Aujourd’hui",
+    "trackingHelp": "Touche une prière pour la marquer comme effectuée, ou pour la décocher.",
+    "settings": {
+      "title": "Réglages des prières",
+      "location": "Lieu",
+      "searchLabel": "Rechercher une ville",
+      "searchPlaceholder": "Rechercher une ville…",
+      "loadingCities": "Chargement de la liste des villes…",
+      "citiesError": "La liste des villes n’a pas pu être chargée. Vérifie ta connexion, puis réessaie.",
+      "retry": "Réessayer",
+      "noCity": "Aucune ville trouvée. Essaie une autre orthographe, ou utilise ta position.",
+      "current": "Lieu actuel : {{place}}",
+      "none": "Aucun lieu choisi pour l’instant.",
+      "useGps": "Utiliser ma position",
+      "gpsHelp": "Ta position n’est utilisée que sur cet appareil, pour le calcul, et arrondie à environ 1 km. Elle n’est envoyée à aucun service.",
+      "gpsLocating": "Localisation en cours…",
+      "gpsDenied": "La localisation a été refusée. Tu peux l’autoriser dans les réglages de ton appareil, ou chercher ta ville.",
+      "gpsUnavailable": "Ta position n’a pas pu être déterminée. Cherche plutôt ta ville.",
+      "gpsUnsupported": "Cet appareil ne permet pas la localisation. Cherche ta ville dans la liste.",
+      "gpsPlace": "Ma position (près de {{city}})",
+      "method": "Méthode de calcul",
+      "methodHelp": "Choisis la méthode suivie par la mosquée ou l’organisme de ton choix.",
+      "angles": "Fajr {{fajr}}° · Isha {{isha}}°",
+      "anglesInterval": "Fajr {{fajr}}° · Isha {{interval}} min après le Maghrib",
+      "customFajr": "Angle du Fajr (°)",
+      "customIsha": "Angle de l’Isha (°)",
+      "asr": "Calcul de l’Asr",
+      "asrHelp": "Deux avis reconnus existent sur le début de l’Asr.",
+      "madhab": {
+        "shafi": "Avis majoritaire : l’ombre d’un objet égale sa hauteur",
+        "hanafi": "Avis hanafite : l’ombre égale deux fois la hauteur (horaire plus tardif)"
+      },
+      "highLatitude": "Hautes latitudes",
+      "highLatitudeHelp": "Règle utilisée quand le Fajr ou l’Isha sont difficiles à calculer, par exemple l’été dans les pays du Nord.",
+      "hlr": {
+        "recommended": "Automatique (selon la latitude)",
+        "middleOfTheNight": "Milieu de la nuit",
+        "seventhOfTheNight": "Septième de la nuit",
+        "twilightAngle": "Angle du crépuscule"
+      },
+      "adjustments": "Ajustements manuels",
+      "adjustmentsHelp": "Pour aligner un horaire sur celui de ta mosquée, en minutes (de −30 à +30).",
+      "adjustmentLabel": "Ajustement de {{prayer}} en minutes",
+      "attribution": "Données des villes : GeoNames (licence CC BY 4.0), version du {{date}}.",
+      "results": "Résultats de la recherche"
+    },
+    "methods": {
+      "MuslimWorldLeague": "Ligue islamique mondiale",
+      "Egyptian": "Autorité générale égyptienne d’arpentage",
+      "Karachi": "Université des sciences islamiques de Karachi",
+      "UmmAlQura": "Umm al-Qura (La Mecque)",
+      "Dubai": "Dubaï",
+      "MoonsightingCommittee": "Moonsighting Committee",
+      "NorthAmerica": "ISNA (Amérique du Nord)",
+      "Kuwait": "Koweït",
+      "Qatar": "Qatar",
+      "Singapore": "Singapour",
+      "Tehran": "Institut de géophysique de l’Université de Téhéran",
+      "Turkey": "Présidence des affaires religieuses (Turquie)",
+      "Other": "Angles personnalisés"
+    },
+    "qibla": {
+      "title": "Qibla",
+      "bearing": "{{deg}}° depuis le nord",
+      "explanation": "Angle mesuré dans le sens des aiguilles d’une montre, depuis le nord géographique, pour {{place}}.",
+      "enableCompass": "Activer la boussole",
+      "stopCompass": "Arrêter la boussole",
+      "compassHelp": "La boussole utilise les capteurs de ton appareil. Sa précision dépend de l’appareil et des objets métalliques ou aimantés proches : utilise-la comme un repère.",
+      "compassDenied": "L’accès aux capteurs d’orientation a été refusé.",
+      "compassUnsupported": "Cet appareil ne fournit pas d’orientation. Utilise l’angle ci-dessus avec une boussole.",
+      "compassWaiting": "En attente des capteurs… Tiens ton appareil à plat.",
+      "compassActive": "Tiens ton appareil à plat. La flèche indique la direction de la Qibla.",
+      "aligned": "Tu fais face à la Qibla.",
+      "noLocation": "Choisis ta ville pour calculer la direction de la Qibla.",
+      "dialLabel": "Direction de la Qibla : {{deg}} degrés depuis le nord",
+      "north": "N"
     }
   }
 }

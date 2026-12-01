@@ -3,30 +3,9 @@
  *
  * Nothing here is religious content. These are examples of the user's own data
  * (challenges, goals, prayer tracking) and sample prayer times, displayed with
- * a visible "sample data" notice. They are replaced by real, saved data and
- * calculated prayer times in step 3.
+ * a visible "sample data" notice. They are replaced by real, saved data in step 3.
+ * (Prayer times are now calculated for real: see features/prayers.)
  */
-
-export type PrayerId = 'fajr' | 'dhuhr' | 'asr' | 'maghrib' | 'isha';
-
-export interface DemoPrayer {
-  id: PrayerId;
-  hours: number;
-  minutes: number;
-}
-
-/** Sample times, roughly plausible for Paris in early December. Not calculated. */
-export const demoPrayers: DemoPrayer[] = [
-  { id: 'fajr', hours: 6, minutes: 52 },
-  { id: 'dhuhr', hours: 12, minutes: 0 },
-  { id: 'asr', hours: 14, minutes: 10 },
-  { id: 'maghrib', hours: 16, minutes: 55 },
-  { id: 'isha', hours: 18, minutes: 35 }
-];
-
-export const demoNextPrayer: { id: PrayerId; minutesLeft: number } = { id: 'asr', minutesLeft: 72 };
-
-export const demoPrayersDone: PrayerId[] = ['fajr', 'dhuhr'];
 
 export interface DemoChallenge {
   id: string;

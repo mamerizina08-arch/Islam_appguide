@@ -27,6 +27,8 @@ export const PRAYER_IDS: readonly PrayerId[] = ['fajr', 'dhuhr', 'asr', 'maghrib
 export interface UserSettings extends SyncedRecord {
   id: 'user';
   firstName: string;
+  /** Absent in records saved before step 3.2: defaults apply. */
+  prayer?: import('../features/prayers/prayerSettings').PrayerSettings;
 }
 
 /** One record per day. Two states only: a prayer is in `done`, or it is not ticked. */

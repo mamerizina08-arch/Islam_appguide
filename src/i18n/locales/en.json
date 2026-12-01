@@ -65,7 +65,6 @@
     "inTime": "in {{time}}",
     "prayerTracking": "Today’s prayer tracking",
     "markPrayer": "{{prayer}} at {{time}}",
-    "demoTimes": "Sample times · Paris · city and method adjustable in settings (step 3)",
     "greetingComma": ",",
     "qibla": "Qibla"
   },
@@ -119,7 +118,7 @@
   },
   "demo": {
     "badge": "Sample data",
-    "explanation": "The challenges, goals and times shown are layout samples. Your real data will arrive in step 3."
+    "explanation": "The challenges and goals shown are layout samples. Your real data will arrive in the next parts of step 3."
   },
   "prayers": {
     "fajr": "Fajr",
@@ -158,14 +157,15 @@
     "firstName": "First name",
     "firstNameHelp": "Used for the greeting on the home screen.",
     "prayerSettings": "Prayers",
-    "prayerSettingsNote": "Choosing the city and calculation method will arrive in step 3.",
+    "prayerSettingsNote": "City, calculation method, Asr and adjustments.",
     "appearance": "Appearance",
     "appearanceHelp": "“Automatic” follows your device’s light or dark setting.",
     "theme": {
       "auto": "Automatic",
       "light": "Light",
       "dark": "Dark"
-    }
+    },
+    "prayerSettingsOpen": "Edit prayer settings"
   },
   "notFound": {
     "title": "Page not found",
@@ -241,6 +241,93 @@
       "favorites": "Favourites",
       "ramadanDays": "Ramadan",
       "notificationPrefs": "Notifications"
+    }
+  },
+  "prayer": {
+    "sunrise": "Sunrise",
+    "noLocationTitle": "Choose your city",
+    "noLocationText": "To show prayer times, set your city and calculation method. Everything is calculated on your device.",
+    "chooseCity": "Choose my city",
+    "tomorrow": "tomorrow",
+    "summary": "{{city}} · {{method}}",
+    "settingsLink": "Prayer settings",
+    "errorText": "Prayer times could not be calculated with these settings. Check the city and the method.",
+    "today": "Today",
+    "trackingHelp": "Tap a prayer to mark it as done, or to untick it.",
+    "settings": {
+      "title": "Prayer settings",
+      "location": "Location",
+      "searchLabel": "Search for a city",
+      "searchPlaceholder": "Search for a city…",
+      "loadingCities": "Loading the list of cities…",
+      "citiesError": "The list of cities could not be loaded. Check your connection, then try again.",
+      "retry": "Try again",
+      "noCity": "No city found. Try another spelling, or use your position.",
+      "current": "Current location: {{place}}",
+      "none": "No location chosen yet.",
+      "useGps": "Use my position",
+      "gpsHelp": "Your position is only used on this device, for the calculation, rounded to about 1 km. It is not sent to any service.",
+      "gpsLocating": "Locating…",
+      "gpsDenied": "Location access was refused. You can allow it in your device settings, or search for your city.",
+      "gpsUnavailable": "Your position could not be determined. Search for your city instead.",
+      "gpsUnsupported": "This device does not support location. Search for your city in the list.",
+      "gpsPlace": "My position (near {{city}})",
+      "method": "Calculation method",
+      "methodHelp": "Choose the method followed by the mosque or organisation of your choice.",
+      "angles": "Fajr {{fajr}}° · Isha {{isha}}°",
+      "anglesInterval": "Fajr {{fajr}}° · Isha {{interval}} min after Maghrib",
+      "customFajr": "Fajr angle (°)",
+      "customIsha": "Isha angle (°)",
+      "asr": "Asr calculation",
+      "asrHelp": "There are two recognised opinions on the start of Asr.",
+      "madhab": {
+        "shafi": "Majority opinion: an object’s shadow equals its height",
+        "hanafi": "Hanafi opinion: the shadow equals twice the height (later time)"
+      },
+      "highLatitude": "High latitudes",
+      "highLatitudeHelp": "Rule used when Fajr or Isha are hard to calculate, for example in summer in northern countries.",
+      "hlr": {
+        "recommended": "Automatic (based on latitude)",
+        "middleOfTheNight": "Middle of the night",
+        "seventhOfTheNight": "Seventh of the night",
+        "twilightAngle": "Twilight angle"
+      },
+      "adjustments": "Manual adjustments",
+      "adjustmentsHelp": "To align a time with your mosque’s, in minutes (from −30 to +30).",
+      "adjustmentLabel": "{{prayer}} adjustment in minutes",
+      "attribution": "City data: GeoNames (CC BY 4.0 licence), version of {{date}}.",
+      "results": "Search results"
+    },
+    "methods": {
+      "MuslimWorldLeague": "Muslim World League",
+      "Egyptian": "Egyptian General Authority of Survey",
+      "Karachi": "University of Islamic Sciences, Karachi",
+      "UmmAlQura": "Umm al-Qura (Makkah)",
+      "Dubai": "Dubai",
+      "MoonsightingCommittee": "Moonsighting Committee",
+      "NorthAmerica": "ISNA (North America)",
+      "Kuwait": "Kuwait",
+      "Qatar": "Qatar",
+      "Singapore": "Singapore",
+      "Tehran": "Institute of Geophysics, University of Tehran",
+      "Turkey": "Presidency of Religious Affairs (Turkey)",
+      "Other": "Custom angles"
+    },
+    "qibla": {
+      "title": "Qibla",
+      "bearing": "{{deg}}° from north",
+      "explanation": "Angle measured clockwise from true north, for {{place}}.",
+      "enableCompass": "Turn on the compass",
+      "stopCompass": "Turn off the compass",
+      "compassHelp": "The compass uses your device’s sensors. Its accuracy depends on the device and on nearby metal or magnetic objects: use it as a guide.",
+      "compassDenied": "Access to orientation sensors was refused.",
+      "compassUnsupported": "This device does not provide orientation. Use the angle above with a compass.",
+      "compassWaiting": "Waiting for the sensors… Hold your device flat.",
+      "compassActive": "Hold your device flat. The arrow points towards the Qibla.",
+      "aligned": "You are facing the Qibla.",
+      "noLocation": "Choose your city to calculate the Qibla direction.",
+      "dialLabel": "Qibla direction: {{deg}} degrees from north",
+      "north": "N"
     }
   }
 }

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Card, Chip, Eyebrow, Note, cx } from '../components/ui';
 import { SUPPORTED_LANGUAGES, setLanguage } from '../i18n';
@@ -83,6 +84,9 @@ export function SettingsPage() {
             {t('settings.prayerSettings')}
           </Eyebrow>
           <Note>{t('settings.prayerSettingsNote')}</Note>
+          <Link to="/prieres/reglages" className={styles.back}>
+            {t('settings.prayerSettingsOpen')}
+          </Link>
         </Card>
 
         <DataSection />

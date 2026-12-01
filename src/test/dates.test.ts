@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatDuration, formatGregorianDate, formatHijriDate, formatTime } from '../lib/dates';
+import { formatCalendarDay, formatDuration, formatGregorianDate, formatHijriDate, formatTime } from '../lib/dates';
 
 const date = new Date(2026, 11, 1, 12);
 
@@ -29,5 +29,14 @@ describe('dates', () => {
     expect(formatDuration(72, 'fr')).toBe('1 h 12');
     expect(formatDuration(45, 'fr')).toBe('45 min');
     expect(formatDuration(72, 'en')).toBe('1 h 12 min');
+  });
+
+  it('formats a calendar day independently of the device time zone', () => {
+    const original = process.env.TZ;
+    for (const tz of ['Pacific/Auckland', 'America/Los_Angeles']) {
+      process.env.TZ = tz;
+      expect(formatCalendarDay('2026-12-01', 'fr')).toBe('Mardi 1 décembre 2026');
+    }
+    process.env.TZ = original;
   });
 });

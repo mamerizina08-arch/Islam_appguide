@@ -41,3 +41,9 @@ src/
   data/demo.ts             Données d'exemple de l'étape 2 (aucun contenu religieux)
   test/                    Tests automatiques
 ```
+
+## Crédits et licences des données
+
+- **Horaires de prière et Qibla :** bibliothèque [adhan](https://github.com/batoulapps/adhan-js) (licence MIT), calcul sur l'appareil.
+- **Villes :** [GeoNames](https://www.geonames.org) (licence CC BY 4.0), voir `public/data/ATTRIBUTION.md`.
+- **Polices :** Cormorant Garamond, DM Sans, IBM Plex Sans Arabic (licence SIL Open Font License), via Fontsource.

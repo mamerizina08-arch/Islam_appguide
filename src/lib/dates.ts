@@ -57,3 +57,12 @@ export function formatDuration(totalMinutes: number, language: Language): string
 export function formatDateTime(iso: string, language: Language): string {
   return new Intl.DateTimeFormat(LOCALES[language], { dateStyle: 'long', timeStyle: 'short' }).format(new Date(iso));
 }
+
+/** Long date for a calendar day given as YYYY-MM-DD (e.g. the day in the prayer city's time zone). */
+export function formatCalendarDay(isoDate: string, language: Language): string {
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const noonUtc = new Date(Date.UTC(y ?? 1970, (m ?? 1) - 1, d ?? 1, 12));
+  return capitalize(
+    new Intl.DateTimeFormat(LOCALES[language], { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(noonUtc)
+  );
+}

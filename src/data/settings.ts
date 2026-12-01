@@ -2,19 +2,35 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type UserSettings } from './db';
 import { saveRecord } from './repository';
 import { readPreference, writePreference } from '../lib/preferences';
+import { DEFAULT_PRAYER_SETTINGS, type PrayerSettings } from '../features/prayers/prayerSettings';
 
-export const DEFAULT_SETTINGS: Omit<UserSettings, 'createdAt' | 'updatedAt' | 'deletedAt'> = {
+export type Settings = Omit<UserSettings, 'createdAt' | 'updatedAt' | 'deletedAt' | 'prayer'> & { prayer: PrayerSettings };
+
+export const DEFAULT_SETTINGS: Settings = {
   id: 'user',
-  firstName: ''
+  firstName: '',
+  prayer: DEFAULT_PRAYER_SETTINGS
 };
 
-export async function getSettings(): Promise<Omit<UserSettings, 'createdAt' | 'updatedAt' | 'deletedAt'>> {
+/** Stored settings completed with defaults, field by field (older records lack newer fields). */
+export async function getSettings(): Promise<Settings> {
   const stored = await db.settings.get('user');
-  return stored && !stored.deletedAt ? { ...DEFAULT_SETTINGS, ...stored } : DEFAULT_SETTINGS;
+  if (!stored || stored.deletedAt) return DEFAULT_SETTINGS;
+  const prayer = stored.prayer ?? DEFAULT_PRAYER_SETTINGS;
+  return {
+    id: 'user',
+    firstName: stored.firstName ?? '',
+    prayer: {
+      ...DEFAULT_PRAYER_SETTINGS,
+      ...prayer,
+      customAngles: { ...DEFAULT_PRAYER_SETTINGS.customAngles, ...prayer.customAngles },
+      adjustments: { ...DEFAULT_PRAYER_SETTINGS.adjustments, ...prayer.adjustments }
+    }
+  };
 }
 
 /** Read and write happen in one transaction, so the change is committed as quickly as possible. */
-export async function updateSettings(changes: Partial<Omit<UserSettings, 'id' | 'createdAt' | 'updatedAt' | 'deletedAt'>>) {
+export async function updateSettings(changes: Partial<Omit<Settings, 'id'>>) {
   return db.transaction('rw', db.settings, async () => {
     const current = await getSettings();
     return saveRecord<UserSettings>('settings', { ...current, ...changes, id: 'user' });
@@ -35,4 +51,11 @@ export async function migrateLegacyPreferences() {
   const existing = await db.settings.get('user');
   if (!existing) await updateSettings({ firstName: legacyName.slice(0, 40) });
   writePreference('firstName', '');
+}
+
+export async function updatePrayerSettings(changes: Partial<PrayerSettings>) {
+  return db.transaction('rw', db.settings, async () => {
+    const current = await getSettings();
+    return updateSettings({ prayer: { ...current.prayer, ...changes } });
+  });
 }

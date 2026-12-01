@@ -25,7 +25,10 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // data/cities.json (≈5 MB, ≈2 MB compressed) is kept on the device so that the
+        // city search works offline, as required.
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'data/cities.json'],
+        maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: '/index.html'
       }
     })

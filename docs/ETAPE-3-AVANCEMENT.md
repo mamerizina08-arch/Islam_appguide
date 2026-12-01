@@ -49,3 +49,38 @@
 ### Tests
 - 44 tests automatiques réussis. Ils vérifient en particulier que chaque couleur du thème clair a son équivalent sombre, et que les modes « Automatique » et « Sombre » utilisent exactement la même palette.
 - Captures en sombre : accueil (iPhone, iPad, ordinateur), Rubriques, Paramètres, accueil en arabe.
+
+## 3.2 Prières et Qibla — terminé
+
+### Ce qui fonctionne (vérifié)
+- **Horaires réels**, calculés sur l'appareil par la bibliothèque adhan (MIT). Aucune donnée envoyée.
+- Les horaires sont calculés **dans le fuseau horaire de la ville**. Vérifié avec un appareil réglé sur New York et la ville de Paris : ce sont bien les horaires de Paris qui s'affichent.
+- **Recherche de ville hors connexion** : 70 147 villes de plus de 5 000 habitants (GeoNames, CC BY 4.0, mention affichée dans l'app). La recherche reconnaît les noms français et arabes (« Londres », « Le Caire », « القاهرة »), sans tenir compte des accents ni des majuscules. Vérifié Internet coupé.
+- **GPS facultatif** : uniquement sur appui du bouton, position arrondie à environ 1 km, utilisée sur l'appareil seulement. Vérifié : aucune requête ne part vers l'extérieur.
+- **Réglages** : 12 méthodes de calcul et des angles personnalisés (les angles affichés sont lus dans la bibliothèque elle-même), calcul de l'Asr (avis majoritaire ou avis hanafite), règle des hautes latitudes, ajustements de −30 à +30 minutes par prière.
+- **Accueil** : prochaine prière et compte à rebours réels (après l'Isha : le Fajr du lendemain), invitation à choisir sa ville si aucune n'est choisie.
+- **Suivi des prières** enregistré jour par jour, avec deux états seulement (effectuée / non cochée).
+- **Page Prières et Qibla** : horaires du jour avec le lever du soleil (affiché à titre indicatif, il ne se coche pas), suivi, direction de la Qibla en degrés, boussole facultative (sur demande, présentée comme un repère).
+- Les réglages des prières sont inclus dans l'export et vérifiés à l'import.
+- Fonctionne en français, en anglais et en arabe, en clair et en sombre.
+
+### Tests
+- 72 tests automatiques réussis, dont :
+  - horaires de Paris identiques aux valeurs de référence de la bibliothèque ;
+  - mêmes horaires quel que soit le fuseau de l'appareil (New York, Tokyo, Auckland, UTC) ;
+  - avis hanafite, ajustements, angles personnalisés, prochaine prière, date selon le fuseau ;
+  - recherche de ville (accents, noms français et arabes), ville la plus proche ;
+  - suivi enregistré, validation des réglages dans les sauvegardes ;
+  - GPS demandé seulement sur appui, refus expliqué, aucune coordonnée envoyée.
+- Vérification dans un vrai navigateur : liste des villes disponible hors connexion, recherche et choix Internet coupé, horaires corrects, aucune requête extérieure.
+
+### Défauts trouvés et corrigés pendant les vérifications
+- La liste des villes n'était pas conservée pour le mode hors connexion. Elle l'est maintenant (environ 2 Mo compressés, téléchargés avec l'app).
+- La liste des résultats avait le même nom que le champ de recherche pour les lecteurs d'écran. Corrigé.
+- La page Prières affichait la date de l'appareil au lieu de celle de la ville. Corrigé.
+
+### Limites connues
+- **Boussole** : elle n'a pas pu être testée ici, faute de capteurs. Elle devra être vérifiée sur ton iPhone. Sur iPhone, Safari demandera l'autorisation d'accéder aux capteurs de mouvement.
+- **GPS** : testé ici de façon simulée. À vérifier sur ton appareil.
+- Les horaires dépendent de la méthode choisie. Ils peuvent différer de quelques minutes de ceux de ta mosquée : les ajustements manuels sont là pour ça.
+- La date hégirienne de l'accueil suit encore le fuseau de l'appareil. L'ajustement hégirien viendra avec les paramètres (3.9).

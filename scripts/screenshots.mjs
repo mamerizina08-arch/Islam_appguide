@@ -32,8 +32,21 @@ const shots = [
   { name: 'parametres-iphone-sombre', viewport: 'iphone', path: '/parametres', colorScheme: 'dark' },
   { name: 'accueil-iphone-arabe-sombre', viewport: 'iphone', path: '/', language: 'ar', colorScheme: 'dark' },
   { name: 'accueil-ipad-sombre', viewport: 'ipad', path: '/', colorScheme: 'dark' },
-  { name: 'accueil-ordinateur-sombre', viewport: 'desktop', path: '/', colorScheme: 'dark' }
+  { name: 'accueil-ordinateur-sombre', viewport: 'desktop', path: '/', colorScheme: 'dark' },
+  { name: 'prieres-iphone', viewport: 'iphone', path: '/prieres' },
+  { name: 'prieres-reglages-iphone', viewport: 'iphone', path: '/prieres/reglages' },
+  { name: 'prieres-iphone-sombre', viewport: 'iphone', path: '/prieres', colorScheme: 'dark' },
+  { name: 'prieres-iphone-arabe', viewport: 'iphone', path: '/prieres', language: 'ar' },
+  { name: 'prieres-ordinateur', viewport: 'desktop', path: '/prieres' }
 ];
+
+/** Chooses Paris through the real settings screen, so captures show real prayer times. */
+async function choosePrayerCity(page) {
+  await page.goto(`${base}/prieres/reglages`, { waitUntil: 'networkidle' });
+  await page.locator('#city-search').fill('Paris');
+  await page.locator('[class*="results"] button').first().click();
+  await page.waitForFunction(() => !document.querySelector('[class*="results"]'));
+}
 
 const server = spawn(process.execPath, [path.join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(PORT), '--strictPort'], { cwd: root, stdio: 'pipe' });
 await new Promise((resolve, reject) => {
@@ -52,6 +65,7 @@ try {
       if (language) localStorage.setItem('zina.language', language);
     }, { language: shot.language ?? null, firstName: shot.language === 'ar' ? 'أمينة' : 'Amina' });
     const page = await context.newPage();
+    await choosePrayerCity(page);
     await page.goto(base + shot.path, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     // Full-page captures would freeze the fixed tab bar mid-page: pin it to the bottom of the page instead.
