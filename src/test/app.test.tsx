@@ -22,15 +22,6 @@ describe('Dashboard', () => {
     expect(screen.getByText(/Emplacement réservé : rappel tiré d’une source vérifiée/)).toBeInTheDocument();
   });
 
-  it('lets the user tick a weekly goal', async () => {
-    const user = userEvent.setup();
-    renderApp('/');
-    const goal = await screen.findByRole('checkbox', { name: 'Apprendre une invocation' });
-    await user.click(goal);
-    expect(goal).toBeChecked();
-    expect(screen.getByText('2 / 3 accompli')).toBeInTheDocument();
-  });
-
   it('greets by first name once it is set in the settings', async () => {
     const user = userEvent.setup();
     const { router } = renderApp('/parametres');

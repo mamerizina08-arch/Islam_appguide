@@ -168,7 +168,14 @@
       "light": "Light",
       "dark": "Dark"
     },
-    "prayerSettingsOpen": "Edit prayer settings"
+    "prayerSettingsOpen": "Edit prayer settings",
+    "weekStart": "First day of the week",
+    "weekStartHelp": "Used for weekly goals and the weekly review.",
+    "weekdays": {
+      "0": "Sunday",
+      "1": "Monday",
+      "6": "Saturday"
+    }
   },
   "notFound": {
     "title": "Page not found",
@@ -436,5 +443,24 @@
     "deleteTitle": "Delete this challenge?",
     "deleteText": "The challenge and its tracking will be deleted. This cannot be undone.",
     "kindNote": "Go at your own pace: only the days accomplished count, nothing is held against you."
+  },
+  "goalsPage": {
+    "weekRange": "{{from}} to {{to}}",
+    "thisWeek": "This week",
+    "emptyTitle": "No goals this week",
+    "emptyText": "Freely add what you would like to accomplish: learn a dua, read a surah, review the names of Allah…",
+    "newLabel": "New goal",
+    "placeholder": "For example: read a surah",
+    "renewNote": "Each week starts with an empty list. Past weeks stay in the history.",
+    "history": "Previous weeks",
+    "accomplished": "{{done}} / {{total}} accomplished",
+    "carry": "Carry over to this week",
+    "carriedDone": "Carried over",
+    "carried": "carried over",
+    "editLabel": "Edit the goal",
+    "editGoal": "Edit “{{title}}”",
+    "deleteGoal": "Delete “{{title}}”",
+    "deleteTitle": "Delete this goal?",
+    "dashboardEmpty": "No goals for this week. Add what matters to you."
   }
 }

@@ -168,7 +168,14 @@
       "light": "Clair",
       "dark": "Sombre"
     },
-    "prayerSettingsOpen": "Modifier les réglages des prières"
+    "prayerSettingsOpen": "Modifier les réglages des prières",
+    "weekStart": "Premier jour de la semaine",
+    "weekStartHelp": "Utilisé pour les objectifs de la semaine et le bilan.",
+    "weekdays": {
+      "0": "Dimanche",
+      "1": "Lundi",
+      "6": "Samedi"
+    }
   },
   "notFound": {
     "title": "Page introuvable",
@@ -436,5 +443,24 @@
     "deleteTitle": "Supprimer ce défi ?",
     "deleteText": "Le défi et son suivi seront supprimés. Cette action est définitive.",
     "kindNote": "Avance à ton rythme : seuls les jours accomplis sont comptés, rien n’est retenu contre toi."
+  },
+  "goalsPage": {
+    "weekRange": "Du {{from}} au {{to}}",
+    "thisWeek": "Cette semaine",
+    "emptyTitle": "Aucun objectif cette semaine",
+    "emptyText": "Ajoute librement ce que tu souhaites accomplir : apprendre une invocation, lire une sourate, réviser les noms d’Allah…",
+    "newLabel": "Nouvel objectif",
+    "placeholder": "Par exemple : lire une sourate",
+    "renewNote": "Chaque semaine commence avec une liste vide. Les semaines passées restent dans l’historique.",
+    "history": "Semaines précédentes",
+    "accomplished": "{{done}} / {{total}} accomplis",
+    "carry": "Reporter à cette semaine",
+    "carriedDone": "Reporté",
+    "carried": "reporté",
+    "editLabel": "Modifier l’objectif",
+    "editGoal": "Modifier « {{title}} »",
+    "deleteGoal": "Supprimer « {{title}} »",
+    "deleteTitle": "Supprimer cet objectif ?",
+    "dashboardEmpty": "Aucun objectif pour cette semaine. Ajoute ce qui te tient à cœur."
   }
 }

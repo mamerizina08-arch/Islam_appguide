@@ -7,16 +7,4 @@
  * (Prayer times are now calculated for real: see features/prayers.)
  */
 
-export interface DemoGoal {
-  id: string;
-  title: string;
-  done: boolean;
-}
-
-export const demoGoals: DemoGoal[] = [
-  { id: 'sourate', title: 'Lire une sourate', done: true },
-  { id: 'invocation', title: 'Apprendre une invocation', done: false },
-  { id: 'prophete', title: 'Étudier l’histoire d’un prophète', done: false }
-];
-
 export const demoNamesChallenge = { learned: 1, total: 3 };

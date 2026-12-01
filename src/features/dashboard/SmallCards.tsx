@@ -1,9 +1,9 @@
-import { useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../components/Icon';
 import { Card, CardLink, CheckRow, Eyebrow, ProgressRing, SectionHeader, cx } from '../../components/ui';
-import { demoGoals, demoNamesChallenge } from '../../data/demo';
+import { demoNamesChallenge } from '../../data/demo';
+import { updateGoal, useCurrentWeek, useGoals } from '../goals/store';
 import { useChallengeViews } from '../challenges/store';
 import { ChallengeCard } from '../challenges/ChallengeCard';
 import { quickAccess, sections } from '../../app/navigation';
@@ -64,23 +64,23 @@ export function ChallengesSection() {
 
 export function WeekGoalsCard() {
   const { t } = useTranslation();
-  // Step 2: in-memory only. Saving and weekly renewal with history arrive in step 3.
-  const [goals, setGoals] = useState(demoGoals);
-  const doneCount = goals.filter((goal) => goal.done).length;
+  const week = useCurrentWeek();
+  const goals = useGoals(week);
+  const doneCount = (goals ?? []).filter((goal) => goal.done).length;
   return (
     <Card as="section" className={styles.goalsCard} labelledBy="goals-title">
       <SectionHeader
         id="goals-title"
         title={t('goals.title')}
-        aside={<span className={styles.meta}>{t('goals.done', { done: doneCount, total: goals.length })}</span>}
+        aside={goals && goals.length > 0 ? <span className={styles.meta}>{t('goals.done', { done: doneCount, total: goals.length })}</span> : undefined}
       />
-      {goals.map((goal) => (
-        <CheckRow
-          key={goal.id}
-          label={goal.title}
-          checked={goal.done}
-          onChange={(checked) => setGoals((current) => current.map((item) => (item.id === goal.id ? { ...item, done: checked } : item)))}
-        />
+      {goals && goals.length === 0 ? (
+        <p className={styles.meta} style={{ whiteSpace: 'normal' }}>
+          {t('goalsPage.dashboardEmpty')}
+        </p>
+      ) : null}
+      {(goals ?? []).map((goal) => (
+        <CheckRow key={goal.id} label={goal.title} checked={goal.done} onChange={(checked) => void updateGoal(goal.id, { done: checked })} />
       ))}
       <Link to={sections.goals.path} className={styles.addGoal}>
         <Icon name="plus" size={18} strokeWidth={1.6} />

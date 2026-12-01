@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Card, Chip, Eyebrow, Note, cx } from '../components/ui';
 import { SUPPORTED_LANGUAGES, setLanguage } from '../i18n';
 import { useLanguage } from '../lib/useLanguage';
-import { updateSettings, useSettings } from '../data/settings';
+import { WEEK_START_OPTIONS, updateSettings, useSettings } from '../data/settings';
 import { DataSection } from './DataSection';
 import { THEME_OPTIONS, setThemePreference, useThemePreference } from '../lib/theme';
 import uiStyles from '../components/ui.module.css';
@@ -56,6 +56,20 @@ export function SettingsPage() {
               ))}
             </div>
             <Note>{t('settings.appearanceHelp')}</Note>
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor="settings-week-start" className={styles.fieldLabel}>
+              {t('settings.weekStart')}
+            </label>
+            <select id="settings-week-start" className={styles.input} value={settings?.weekStartsOn ?? 1} onChange={(event) => void updateSettings({ weekStartsOn: Number(event.target.value) })}>
+              {WEEK_START_OPTIONS.map((day) => (
+                <option key={day} value={day}>
+                  {t(`settings.weekdays.${day}`)}
+                </option>
+              ))}
+            </select>
+            <Note>{t('settings.weekStartHelp')}</Note>
           </div>
 
           <div className={styles.field}>

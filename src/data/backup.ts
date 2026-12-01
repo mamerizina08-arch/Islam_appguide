@@ -2,6 +2,7 @@ import { db, PRAYER_IDS, SYNCED_TABLES, syncedTable, type SyncedTableName } from
 import { nowIso } from './repository';
 import { validatePrayerSettings } from '../features/prayers/prayerSettings';
 import { validateChallengeLogRecord, validateChallengeRecord } from '../features/challenges/model';
+import { validateGoalRecord } from '../features/goals/store';
 
 /**
  * Backup file format (JSON).
@@ -93,10 +94,12 @@ const tableValidators: Partial<Record<SyncedTableName, Validator>> = {
   settings: (record) => {
     if (record.id !== 'user') return 'id';
     if (typeof record.firstName !== 'string' || record.firstName.length > 40) return 'firstName';
+    if (record.weekStartsOn !== undefined && ![0, 1, 6].includes(record.weekStartsOn as number)) return 'weekStartsOn';
     if (record.prayer !== undefined) return validatePrayerSettings(record.prayer);
     return null;
   },
   challenges: validateChallengeRecord,
+  goals: validateGoalRecord,
   challengeLogs: validateChallengeLogRecord,
   prayerLogs: (record) => {
     if (typeof record.date !== 'string' || !DAY.test(record.date) || record.id !== record.date) return 'date';

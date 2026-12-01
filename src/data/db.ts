@@ -29,6 +29,8 @@ export interface UserSettings extends SyncedRecord {
   firstName: string;
   /** Absent in records saved before step 3.2: defaults apply. */
   prayer?: import('../features/prayers/prayerSettings').PrayerSettings;
+  /** 0 = Sunday, 1 = Monday (default), 6 = Saturday. */
+  weekStartsOn?: number;
 }
 
 /** One record per day. Two states only: a prayer is in `done`, or it is not ticked. */

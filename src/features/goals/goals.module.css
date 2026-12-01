@@ -1,0 +1,141 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  border-top: 1px solid var(--color-line-soft);
+}
+
+.item:first-child {
+  border-top: none;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  min-height: var(--touch-target);
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--color-rose-deep);
+}
+
+.title {
+  overflow-wrap: anywhere;
+}
+
+.done {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.carried {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  margin-inline-start: var(--space-2);
+}
+
+.iconButton {
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  padding: 0;
+  font-size: 1.1rem;
+}
+
+.iconButton:hover {
+  color: var(--color-text);
+  background: var(--color-beige-soft);
+}
+
+.addForm {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.addForm > :first-child {
+  flex: 1 1 220px;
+}
+
+.editInput {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.editInput:focus {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.weekHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.weekTitle {
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.meta {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.carry {
+  border: none;
+  background: transparent;
+  color: var(--color-rose-deep);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  flex: none;
+}
+
+.carry:disabled {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}

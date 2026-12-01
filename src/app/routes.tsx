@@ -9,6 +9,7 @@ import { PrayerSettingsPage } from '../features/prayers/PrayerSettingsPage';
 import { ChallengesPage } from '../features/challenges/ChallengesPage';
 import { ChallengeFormPage } from '../features/challenges/ChallengeFormPage';
 import { ChallengeDetailPage } from '../features/challenges/ChallengeDetailPage';
+import { GoalsPage } from '../features/goals/GoalsPage';
 import { DhikrDouasPage, NotFoundPage, SectionPage } from '../pages/SectionPage';
 
 const placeholderSections = [
@@ -20,7 +21,6 @@ const placeholderSections = [
   sections.learn,
   sections.pray,
   sections.arabic,
-  sections.goals,
   sections.calendar,
   sections.review,
   sections.mySpace,
@@ -38,6 +38,7 @@ export const routes: RouteObject[] = [
       { path: sections.settings.path.slice(1), element: <SettingsPage /> },
       { path: sections.prayers.path.slice(1), element: <PrayersPage /> },
       { path: `${sections.prayers.path.slice(1)}/reglages`, element: <PrayerSettingsPage /> },
+      { path: 'objectifs', element: <GoalsPage /> },
       { path: 'defis', element: <ChallengesPage /> },
       { path: 'defis/nouveau', element: <ChallengeFormPage /> },
       { path: 'defis/:id', element: <ChallengeDetailPage /> },
