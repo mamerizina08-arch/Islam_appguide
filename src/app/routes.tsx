@@ -14,6 +14,8 @@ import { DhikrPage } from '../features/dhikr/DhikrPage';
 import { CounterPage } from '../features/dhikr/CounterPage';
 import { MySpacePage } from '../features/myspace/MySpacePage';
 import { EntryEditorPage } from '../features/myspace/EntryEditorPage';
+import { CalendarPage } from '../features/calendar/CalendarPage';
+import { RamadanPage } from '../features/calendar/RamadanPage';
 import { DhikrDouasPage, NotFoundPage, SectionPage } from '../pages/SectionPage';
 
 const placeholderSections = [
@@ -24,7 +26,6 @@ const placeholderSections = [
   sections.learn,
   sections.pray,
   sections.arabic,
-  sections.calendar,
   sections.review,
   sections.reminders
 ];
@@ -41,6 +42,8 @@ export const routes: RouteObject[] = [
       { path: sections.prayers.path.slice(1), element: <PrayersPage /> },
       { path: `${sections.prayers.path.slice(1)}/reglages`, element: <PrayerSettingsPage /> },
       { path: 'objectifs', element: <GoalsPage /> },
+      { path: 'calendrier', element: <CalendarPage /> },
+      { path: 'ramadan', element: <RamadanPage /> },
       { path: 'mon-espace', element: <MySpacePage /> },
       { path: 'mon-espace/nouveau', element: <EntryEditorPage /> },
       { path: 'mon-espace/:id', element: <EntryEditorPage /> },

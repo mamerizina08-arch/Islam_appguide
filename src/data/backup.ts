@@ -4,6 +4,7 @@ import { validateOptionalSettings } from './settings';
 import { validatePrayerSettings } from '../features/prayers/prayerSettings';
 import { validateChallengeLogRecord, validateChallengeRecord } from '../features/challenges/model';
 import { validateGoalRecord } from '../features/goals/store';
+import { validateRamadanDay, validateRamadanGoal, validateRamadanPlan } from '../features/calendar/ramadanStore';
 import { validateEntryRecord } from '../features/myspace/store';
 import { validateCounterRecord, validateDhikrLogRecord } from '../features/dhikr/store';
 
@@ -105,6 +106,9 @@ const tableValidators: Partial<Record<SyncedTableName, Validator>> = {
   },
   challenges: validateChallengeRecord,
   goals: validateGoalRecord,
+  ramadanDays: validateRamadanDay,
+  ramadanPlans: validateRamadanPlan,
+  ramadanGoals: validateRamadanGoal,
   journal: validateEntryRecord,
   dhikrCounters: validateCounterRecord,
   dhikrLogs: validateDhikrLogRecord,

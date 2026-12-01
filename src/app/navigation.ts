@@ -52,7 +52,7 @@ export const tabBar: Array<{ section: Section; matches: string[] }> = [
   { section: sections.dhikrDouas, matches: ['/dhikr-douas', '/invocations', '/dhikr'] },
   {
     section: sections.rubriques,
-    matches: ['/rubriques', '/noms-d-allah', '/prophetes', '/apprendre', '/prier', '/arabe', '/prieres', '/defis', '/objectifs', '/calendrier', '/bilan']
+    matches: ['/rubriques', '/noms-d-allah', '/prophetes', '/apprendre', '/prier', '/arabe', '/prieres', '/defis', '/objectifs', '/calendrier', '/ramadan', '/bilan']
   },
   { section: sections.mySpace, matches: ['/mon-espace'] }
 ];
