@@ -600,5 +600,29 @@
     "contentNote": "Adhkar and duas related to Ramadan, breaking the fast and the last nights will be added in step 4, only from verified sources.",
     "disabledTitle": "The Ramadan space is turned off",
     "disabledText": "Turn it on from the Calendar page."
+  },
+  "reviewPage": {
+    "private": "Your review is private and compares nothing: it simply gathers what you accomplished.",
+    "previous": "Previous week",
+    "next": "Next week",
+    "messageActive": "Every step counts. Here is what you accomplished this week.",
+    "messageQuiet": "A new page opens, at your own pace. There is no rush.",
+    "prayers_one": "prayer ticked",
+    "prayers_other": "prayers ticked",
+    "dhikr_one": "dhikr counted",
+    "dhikr_other": "dhikr counted",
+    "challenges_one": "step in your challenges",
+    "challenges_other": "steps in your challenges",
+    "goals_one": "weekly goal accomplished",
+    "goals_other": "weekly goals accomplished",
+    "writings_one": "writing in your space",
+    "writings_other": "writings in your space",
+    "overDays_one": "over {{count}} day",
+    "overDays_other": "over {{count}} days",
+    "nights_one": "{{count}} night of prayer",
+    "nights_other": "{{count}} nights of prayer",
+    "learningTitle": "Learning and reading",
+    "learningNote": "Your Quran reading, the names of Allah learned and your learning will appear here with the step 4 sections.",
+    "kindNote": "Only what you noted is counted. No comparison, no judgement."
   }
 }

@@ -600,5 +600,29 @@
     "contentNote": "Les adhkar et invocations liés au Ramadan, à la rupture du jeûne et aux dernières nuits seront ajoutés à l’étape 4, uniquement à partir de sources vérifiées.",
     "disabledTitle": "L’espace Ramadan est désactivé",
     "disabledText": "Active-le depuis la page Calendrier."
+  },
+  "reviewPage": {
+    "private": "Ton bilan est privé et ne compare rien : il rassemble simplement ce que tu as accompli.",
+    "previous": "Semaine précédente",
+    "next": "Semaine suivante",
+    "messageActive": "Chaque pas compte. Voici ce que tu as accompli cette semaine.",
+    "messageQuiet": "Une nouvelle page s’ouvre, à ton rythme. Rien ne presse.",
+    "prayers_one": "prière cochée",
+    "prayers_other": "prières cochées",
+    "dhikr_one": "dhikr compté",
+    "dhikr_other": "dhikr comptés",
+    "challenges_one": "avancée dans tes défis",
+    "challenges_other": "avancées dans tes défis",
+    "goals_one": "objectif de la semaine accompli",
+    "goals_other": "objectifs de la semaine accomplis",
+    "writings_one": "écrit dans ton espace",
+    "writings_other": "écrits dans ton espace",
+    "overDays_one": "sur {{count}} jour",
+    "overDays_other": "sur {{count}} jours",
+    "nights_one": "{{count}} nuit de prière",
+    "nights_other": "{{count}} nuits de prière",
+    "learningTitle": "Apprentissages et lecture",
+    "learningNote": "Ta lecture du Coran, les noms d’Allah appris et tes apprentissages apparaîtront ici avec les rubriques de l’étape 4.",
+    "kindNote": "Seul ce que tu as noté est compté. Aucune comparaison, aucun jugement."
   }
 }
