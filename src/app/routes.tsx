@@ -6,7 +6,10 @@ import { RubriquesPage } from '../pages/RubriquesPage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { PrayersPage } from '../features/prayers/PrayersPage';
 import { PrayerSettingsPage } from '../features/prayers/PrayerSettingsPage';
-import { ChallengeDetailPage, DhikrDouasPage, NotFoundPage, SectionPage } from '../pages/SectionPage';
+import { ChallengesPage } from '../features/challenges/ChallengesPage';
+import { ChallengeFormPage } from '../features/challenges/ChallengeFormPage';
+import { ChallengeDetailPage } from '../features/challenges/ChallengeDetailPage';
+import { DhikrDouasPage, NotFoundPage, SectionPage } from '../pages/SectionPage';
 
 const placeholderSections = [
   sections.quran,
@@ -17,7 +20,6 @@ const placeholderSections = [
   sections.learn,
   sections.pray,
   sections.arabic,
-  sections.challenges,
   sections.goals,
   sections.calendar,
   sections.review,
@@ -36,7 +38,10 @@ export const routes: RouteObject[] = [
       { path: sections.settings.path.slice(1), element: <SettingsPage /> },
       { path: sections.prayers.path.slice(1), element: <PrayersPage /> },
       { path: `${sections.prayers.path.slice(1)}/reglages`, element: <PrayerSettingsPage /> },
-      { path: `${sections.challenges.path.slice(1)}/:id`, element: <ChallengeDetailPage /> },
+      { path: 'defis', element: <ChallengesPage /> },
+      { path: 'defis/nouveau', element: <ChallengeFormPage /> },
+      { path: 'defis/:id', element: <ChallengeDetailPage /> },
+      { path: 'defis/:id/modifier', element: <ChallengeFormPage /> },
       ...placeholderSections.map((section) => ({ path: section.path.slice(1), element: <SectionPage section={section} /> })),
       { path: '*', element: <NotFoundPage /> }
     ]

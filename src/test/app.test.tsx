@@ -16,13 +16,6 @@ describe('Dashboard', () => {
     expect(screen.getByRole('heading', { name: 'Reprendre là où j’en étais' })).toBeInTheDocument();
   });
 
-  it('shows only the first two challenges with a "see all" link', async () => {
-    renderApp('/');
-    const section = (await screen.findByRole('heading', { name: 'Mes défis en cours' })).closest('section')!;
-    expect(within(section).getAllByRole('progressbar')).toHaveLength(2);
-    expect(within(section).getByRole('link', { name: 'Voir tous (3)' })).toHaveAttribute('href', '/defis');
-  });
-
   it('never shows invented religious text: verse and reminder are reserved placeholders', async () => {
     renderApp('/');
     expect(await screen.findByText(/Emplacement réservé : texte arabe \(Tanzil\)/)).toBeInTheDocument();
@@ -48,13 +41,6 @@ describe('Dashboard', () => {
 });
 
 describe('Navigation', () => {
-  it('opens a challenge detail page from its card', async () => {
-    const user = userEvent.setup();
-    renderApp('/');
-    await user.click(await screen.findByRole('link', { name: /Lire le Coran chaque jour/ }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Lire le Coran chaque jour' })).toBeInTheDocument();
-  });
-
   it('filters sections on the Rubriques page, ignoring accents', async () => {
     const user = userEvent.setup();
     renderApp('/rubriques');

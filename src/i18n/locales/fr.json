@@ -96,7 +96,10 @@
     "days": "{{done}} / {{total}} j",
     "endsOn": "Fin le {{date}}",
     "startedOn": "Lancé le {{date}}",
-    "progressLabel": "Progression : {{done}} jours sur {{total}}"
+    "progressLabel": "Progression : {{done}} jours sur {{total}}",
+    "empty": "Aucun défi en cours pour l’instant.",
+    "create": "Créer un défi",
+    "seeAllMine": "Voir mes défis"
   },
   "goals": {
     "title": "Ma semaine",
@@ -173,7 +176,15 @@
   },
   "common": {
     "cancel": "Annuler",
-    "close": "Fermer"
+    "close": "Fermer",
+    "save": "Enregistrer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "add": "Ajouter",
+    "back": "Retour",
+    "saved": "Enregistré",
+    "optional": "facultatif",
+    "confirmDelete": "Supprimer définitivement ?"
   },
   "data": {
     "title": "Mes données",
@@ -240,7 +251,9 @@
       "journal": "Mon espace",
       "favorites": "Favoris",
       "ramadanDays": "Ramadan",
-      "notificationPrefs": "Notifications"
+      "notificationPrefs": "Notifications",
+      "ramadanPlans": "Plans de lecture du Ramadan",
+      "ramadanGoals": "Objectifs du Ramadan"
     }
   },
   "prayer": {
@@ -329,5 +342,99 @@
       "dialLabel": "Direction de la Qibla : {{deg}} degrés depuis le nord",
       "north": "N"
     }
+  },
+  "challengesPage": {
+    "new": "Nouveau défi",
+    "create": "Créer le défi",
+    "editTitle": "Modifier le défi",
+    "notFound": "Défi introuvable",
+    "backToList": "Voir mes défis",
+    "emptyTitle": "Aucun défi pour l’instant",
+    "emptyText": "Crée ton premier défi, à ton rythme : lire le Coran chaque jour, faire les adhkar du matin pendant 7 jours…",
+    "groups": {
+      "ongoing": "En cours",
+      "upcoming": "À venir",
+      "paused": "En pause",
+      "completed": "Terminés",
+      "abandoned": "Abandonnés"
+    },
+    "status": {
+      "ongoing": "En cours",
+      "upcoming": "À venir",
+      "paused": "En pause",
+      "completed": "Terminé",
+      "abandoned": "Abandonné"
+    },
+    "progressFree_one": "{{count}} fois",
+    "progressFree_other": "{{count}} fois",
+    "progressOf": "{{done}} / {{total}}",
+    "progressAria": "Progression : {{label}}",
+    "startsOn": "Commence le {{date}}",
+    "fields": {
+      "title": "Titre",
+      "description": "Description personnelle",
+      "startDate": "Date de lancement",
+      "endDate": "Date de fin",
+      "duration": "Durée",
+      "frequency": "Fréquence",
+      "timesPerWeek": "Nombre de fois par semaine",
+      "target": "Objectif (nombre de fois)",
+      "reminder": "Rappel",
+      "reminderTime": "Heure du rappel"
+    },
+    "duration_one": "{{count}} jour",
+    "duration_other": "{{count}} jours",
+    "noEnd": "Sans date de fin",
+    "noEndShort": "Sans fin",
+    "frequency": {
+      "daily": "Chaque jour",
+      "weekly": "Plusieurs fois par semaine",
+      "free": "Libre",
+      "weeklyCount_one": "{{count}} fois par semaine",
+      "weeklyCount_other": "{{count}} fois par semaine"
+    },
+    "targetDerived_one": "Sans objectif saisi : {{count}} fois, calculé à partir des dates.",
+    "targetDerived_other": "Sans objectif saisi : {{count}} fois, calculé à partir des dates.",
+    "targetHint": "Par exemple 25 pour « découvrir les 25 prophètes ». Laisse vide pour suivre librement.",
+    "reminderHint": "Ton choix est enregistré. Les rappels seront envoyés quand les notifications seront actives (après la mise en ligne de Zina).",
+    "reminderOff": "Aucun",
+    "errors": {
+      "titleRequired": "Donne un titre à ton défi.",
+      "titleTooLong": "Le titre est trop long (120 caractères au maximum).",
+      "date": "Cette date n’est pas valide.",
+      "endBeforeStart": "La date de fin doit être après la date de lancement.",
+      "timesPerWeek": "Choisis un nombre entre 1 et 7.",
+      "target": "Choisis un nombre entre 1 et 10 000.",
+      "time": "Cette heure n’est pas valide."
+    },
+    "progress": "Progression",
+    "minusToday": "Retirer une fois aujourd’hui",
+    "plusToday": "Ajouter une fois aujourd’hui",
+    "todayCount_one": "{{count}} fois aujourd’hui",
+    "todayCount_other": "{{count}} fois aujourd’hui",
+    "doneToday": "Fait aujourd’hui",
+    "markToday": "Marquer comme fait aujourd’hui",
+    "notLoggable": {
+      "upcoming": "Ce défi n’a pas encore commencé.",
+      "paused": "Ce défi est en pause. Reprends-le quand tu le souhaites.",
+      "completed": "Ce défi est terminé. Bravo pour le chemin parcouru.",
+      "abandoned": "Ce défi est mis de côté. Tu peux le reprendre à tout moment.",
+      "ongoing": ""
+    },
+    "otherDay": "Noter un autre jour",
+    "markThatDay": "Marquer ce jour",
+    "details": "Détails",
+    "history": "Jours accomplis",
+    "removeDay": "Retirer le {{date}}",
+    "actions": "Actions",
+    "pause": "Mettre en pause",
+    "resume": "Reprendre",
+    "markCompleted": "Marquer comme terminé",
+    "abandon": "Mettre de côté",
+    "abandonTitle": "Mettre ce défi de côté ?",
+    "abandonText": "Il sera classé dans « Abandonnés ». Ta progression est conservée et tu pourras le reprendre à tout moment.",
+    "deleteTitle": "Supprimer ce défi ?",
+    "deleteText": "Le défi et son suivi seront supprimés. Cette action est définitive.",
+    "kindNote": "Avance à ton rythme : seuls les jours accomplis sont comptés, rien n’est retenu contre toi."
   }
 }

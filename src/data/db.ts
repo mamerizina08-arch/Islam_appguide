@@ -59,6 +59,8 @@ export class ZinaDatabase extends Dexie {
   favorites!: EntityTable<FeatureRecord, 'id'>;
   ramadanDays!: EntityTable<FeatureRecord, 'id'>;
   notificationPrefs!: EntityTable<FeatureRecord, 'id'>;
+  ramadanPlans!: EntityTable<FeatureRecord, 'id'>;
+  ramadanGoals!: EntityTable<FeatureRecord, 'id'>;
   importSnapshots!: EntityTable<ImportSnapshot, 'id'>;
 
   constructor(name = 'zina') {
@@ -77,6 +79,11 @@ export class ZinaDatabase extends Dexie {
       notificationPrefs: '&id, updatedAt',
       importSnapshots: '&id'
     });
+    // Version 2 (step 3.7): Ramadan reading plan and personal Ramadan goals.
+    this.version(2).stores({
+      ramadanPlans: '&id, updatedAt',
+      ramadanGoals: '&id, updatedAt, hijriYear'
+    });
   }
 }
 
@@ -92,7 +99,9 @@ export const SYNCED_TABLES = [
   'journal',
   'favorites',
   'ramadanDays',
-  'notificationPrefs'
+  'notificationPrefs',
+  'ramadanPlans',
+  'ramadanGoals'
 ] as const;
 
 export type SyncedTableName = (typeof SYNCED_TABLES)[number];

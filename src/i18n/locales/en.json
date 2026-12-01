@@ -96,7 +96,10 @@
     "days": "{{done}} / {{total}} d",
     "endsOn": "Ends on {{date}}",
     "startedOn": "Started on {{date}}",
-    "progressLabel": "Progress: {{done}} of {{total}} days"
+    "progressLabel": "Progress: {{done}} of {{total}} days",
+    "empty": "No ongoing challenge for now.",
+    "create": "Create a challenge",
+    "seeAllMine": "See my challenges"
   },
   "goals": {
     "title": "My week",
@@ -173,7 +176,15 @@
   },
   "common": {
     "cancel": "Cancel",
-    "close": "Close"
+    "close": "Close",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "add": "Add",
+    "back": "Back",
+    "saved": "Saved",
+    "optional": "optional",
+    "confirmDelete": "Delete permanently?"
   },
   "data": {
     "title": "My data",
@@ -240,7 +251,9 @@
       "journal": "My space",
       "favorites": "Favourites",
       "ramadanDays": "Ramadan",
-      "notificationPrefs": "Notifications"
+      "notificationPrefs": "Notifications",
+      "ramadanPlans": "Ramadan reading plans",
+      "ramadanGoals": "Ramadan goals"
     }
   },
   "prayer": {
@@ -329,5 +342,99 @@
       "dialLabel": "Qibla direction: {{deg}} degrees from north",
       "north": "N"
     }
+  },
+  "challengesPage": {
+    "new": "New challenge",
+    "create": "Create challenge",
+    "editTitle": "Edit challenge",
+    "notFound": "Challenge not found",
+    "backToList": "See my challenges",
+    "emptyTitle": "No challenges yet",
+    "emptyText": "Create your first challenge, at your own pace: read the Quran every day, do the morning adhkar for 7 days…",
+    "groups": {
+      "ongoing": "Ongoing",
+      "upcoming": "Upcoming",
+      "paused": "Paused",
+      "completed": "Completed",
+      "abandoned": "Set aside"
+    },
+    "status": {
+      "ongoing": "Ongoing",
+      "upcoming": "Upcoming",
+      "paused": "Paused",
+      "completed": "Completed",
+      "abandoned": "Set aside"
+    },
+    "progressFree_one": "{{count}} time",
+    "progressFree_other": "{{count}} times",
+    "progressOf": "{{done}} / {{total}}",
+    "progressAria": "Progress: {{label}}",
+    "startsOn": "Starts on {{date}}",
+    "fields": {
+      "title": "Title",
+      "description": "Personal description",
+      "startDate": "Start date",
+      "endDate": "End date",
+      "duration": "Duration",
+      "frequency": "Frequency",
+      "timesPerWeek": "Times per week",
+      "target": "Goal (number of times)",
+      "reminder": "Reminder",
+      "reminderTime": "Reminder time"
+    },
+    "duration_one": "{{count}} day",
+    "duration_other": "{{count}} days",
+    "noEnd": "No end date",
+    "noEndShort": "No end",
+    "frequency": {
+      "daily": "Every day",
+      "weekly": "Several times a week",
+      "free": "Free",
+      "weeklyCount_one": "{{count}} time a week",
+      "weeklyCount_other": "{{count}} times a week"
+    },
+    "targetDerived_one": "With no goal entered: {{count}} time, calculated from the dates.",
+    "targetDerived_other": "With no goal entered: {{count}} times, calculated from the dates.",
+    "targetHint": "For example 25 for “discover the 25 prophets”. Leave empty to track freely.",
+    "reminderHint": "Your choice is saved. Reminders will be sent once notifications are active (after Zina goes online).",
+    "reminderOff": "None",
+    "errors": {
+      "titleRequired": "Give your challenge a title.",
+      "titleTooLong": "The title is too long (120 characters maximum).",
+      "date": "This date is not valid.",
+      "endBeforeStart": "The end date must be after the start date.",
+      "timesPerWeek": "Choose a number between 1 and 7.",
+      "target": "Choose a number between 1 and 10,000.",
+      "time": "This time is not valid."
+    },
+    "progress": "Progress",
+    "minusToday": "Remove one time today",
+    "plusToday": "Add one time today",
+    "todayCount_one": "{{count}} time today",
+    "todayCount_other": "{{count}} times today",
+    "doneToday": "Done today",
+    "markToday": "Mark as done today",
+    "notLoggable": {
+      "upcoming": "This challenge has not started yet.",
+      "paused": "This challenge is paused. Resume it whenever you wish.",
+      "completed": "This challenge is complete. Well done on the path travelled.",
+      "abandoned": "This challenge is set aside. You can resume it at any time.",
+      "ongoing": ""
+    },
+    "otherDay": "Log another day",
+    "markThatDay": "Mark this day",
+    "details": "Details",
+    "history": "Days accomplished",
+    "removeDay": "Remove {{date}}",
+    "actions": "Actions",
+    "pause": "Pause",
+    "resume": "Resume",
+    "markCompleted": "Mark as completed",
+    "abandon": "Set aside",
+    "abandonTitle": "Set this challenge aside?",
+    "abandonText": "It will move to “Set aside”. Your progress is kept and you can resume it at any time.",
+    "deleteTitle": "Delete this challenge?",
+    "deleteText": "The challenge and its tracking will be deleted. This cannot be undone.",
+    "kindNote": "Go at your own pace: only the days accomplished count, nothing is held against you."
   }
 }

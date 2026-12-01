@@ -100,7 +100,10 @@
     "days": "{{done}} / {{total}} يوم",
     "endsOn": "ينتهي في {{date}}",
     "startedOn": "بدأ في {{date}}",
-    "progressLabel": "التقدّم: {{done}} من {{total}} يومًا"
+    "progressLabel": "التقدّم: {{done}} من {{total}} يومًا",
+    "empty": "لا يوجد تحدٍّ جارٍ حاليًا.",
+    "create": "إنشاء تحدٍّ",
+    "seeAllMine": "عرض تحدياتي"
   },
   "goals": {
     "title": "أسبوعي",
@@ -177,7 +180,15 @@
   },
   "common": {
     "cancel": "إلغاء",
-    "close": "إغلاق"
+    "close": "إغلاق",
+    "save": "حفظ",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "add": "إضافة",
+    "back": "رجوع",
+    "saved": "تم الحفظ",
+    "optional": "اختياري",
+    "confirmDelete": "حذف نهائي؟"
   },
   "data": {
     "title": "بياناتي",
@@ -248,7 +259,9 @@
       "journal": "مساحتي",
       "favorites": "المفضلة",
       "ramadanDays": "رمضان",
-      "notificationPrefs": "الإشعارات"
+      "notificationPrefs": "الإشعارات",
+      "ramadanPlans": "خطط القراءة في رمضان",
+      "ramadanGoals": "أهداف رمضان"
     }
   },
   "prayer": {
@@ -337,5 +350,119 @@
       "dialLabel": "اتجاه القبلة: {{deg}} درجة من الشمال",
       "north": "ش"
     }
+  },
+  "challengesPage": {
+    "new": "تحدٍّ جديد",
+    "create": "إنشاء التحدي",
+    "editTitle": "تعديل التحدي",
+    "notFound": "التحدي غير موجود",
+    "backToList": "عرض تحدياتي",
+    "emptyTitle": "لا توجد تحديات بعد",
+    "emptyText": "يمكن إنشاء أول تحدٍّ على مهلك: قراءة القرآن كل يوم، أذكار الصباح لمدة 7 أيام…",
+    "groups": {
+      "ongoing": "جارية",
+      "upcoming": "قادمة",
+      "paused": "موقوفة مؤقتًا",
+      "completed": "منتهية",
+      "abandoned": "مؤجَّلة"
+    },
+    "status": {
+      "ongoing": "جارٍ",
+      "upcoming": "قادم",
+      "paused": "موقوف مؤقتًا",
+      "completed": "منتهٍ",
+      "abandoned": "مؤجَّل"
+    },
+    "progressFree_zero": "{{count}} مرة",
+    "progressFree_one": "مرة واحدة",
+    "progressFree_two": "مرتان",
+    "progressFree_few": "{{count}} مرات",
+    "progressFree_many": "{{count}} مرة",
+    "progressFree_other": "{{count}} مرة",
+    "progressOf": "{{done}} / {{total}}",
+    "progressAria": "التقدّم: {{label}}",
+    "startsOn": "يبدأ في {{date}}",
+    "fields": {
+      "title": "العنوان",
+      "description": "وصف شخصي",
+      "startDate": "تاريخ البدء",
+      "endDate": "تاريخ الانتهاء",
+      "duration": "المدة",
+      "frequency": "التكرار",
+      "timesPerWeek": "عدد المرات في الأسبوع",
+      "target": "الهدف (عدد المرات)",
+      "reminder": "تذكير",
+      "reminderTime": "وقت التذكير"
+    },
+    "duration_zero": "{{count}} يوم",
+    "duration_one": "يوم واحد",
+    "duration_two": "يومان",
+    "duration_few": "{{count}} أيام",
+    "duration_many": "{{count}} يومًا",
+    "duration_other": "{{count}} يوم",
+    "noEnd": "بدون تاريخ انتهاء",
+    "noEndShort": "بلا نهاية",
+    "frequency": {
+      "daily": "كل يوم",
+      "weekly": "عدة مرات في الأسبوع",
+      "free": "حر",
+      "weeklyCount_zero": "{{count}} مرة في الأسبوع",
+      "weeklyCount_one": "مرة في الأسبوع",
+      "weeklyCount_two": "مرتان في الأسبوع",
+      "weeklyCount_few": "{{count}} مرات في الأسبوع",
+      "weeklyCount_many": "{{count}} مرة في الأسبوع",
+      "weeklyCount_other": "{{count}} مرة في الأسبوع"
+    },
+    "targetDerived_zero": "بدون هدف مُدخل: {{count}} مرة، محسوبة من التواريخ.",
+    "targetDerived_one": "بدون هدف مُدخل: مرة واحدة، محسوبة من التواريخ.",
+    "targetDerived_two": "بدون هدف مُدخل: مرتان، محسوبتان من التواريخ.",
+    "targetDerived_few": "بدون هدف مُدخل: {{count}} مرات، محسوبة من التواريخ.",
+    "targetDerived_many": "بدون هدف مُدخل: {{count}} مرة، محسوبة من التواريخ.",
+    "targetDerived_other": "بدون هدف مُدخل: {{count}} مرة، محسوبة من التواريخ.",
+    "targetHint": "مثلًا 25 لـ «التعرّف على الأنبياء الخمسة والعشرين». يُترك فارغًا للمتابعة الحرة.",
+    "reminderHint": "اختيارك محفوظ. ستُرسل التذكيرات عند تفعيل الإشعارات (بعد نشر زينة على الإنترنت).",
+    "reminderOff": "لا يوجد",
+    "errors": {
+      "titleRequired": "يلزم عنوان للتحدي.",
+      "titleTooLong": "العنوان طويل جدًا (120 حرفًا كحد أقصى).",
+      "date": "هذا التاريخ غير صالح.",
+      "endBeforeStart": "يجب أن يكون تاريخ الانتهاء بعد تاريخ البدء.",
+      "timesPerWeek": "يلزم رقم بين 1 و7.",
+      "target": "يلزم رقم بين 1 و10000.",
+      "time": "هذا الوقت غير صالح."
+    },
+    "progress": "التقدّم",
+    "minusToday": "إنقاص مرة اليوم",
+    "plusToday": "إضافة مرة اليوم",
+    "todayCount_zero": "{{count}} مرة اليوم",
+    "todayCount_one": "مرة واحدة اليوم",
+    "todayCount_two": "مرتان اليوم",
+    "todayCount_few": "{{count}} مرات اليوم",
+    "todayCount_many": "{{count}} مرة اليوم",
+    "todayCount_other": "{{count}} مرة اليوم",
+    "doneToday": "أُنجز اليوم",
+    "markToday": "تعليم كمُنجز اليوم",
+    "notLoggable": {
+      "upcoming": "لم يبدأ هذا التحدي بعد.",
+      "paused": "هذا التحدي موقوف مؤقتًا، ويمكن استئنافه في أي وقت.",
+      "completed": "انتهى هذا التحدي. كل خطوة قُطعت لها قيمتها.",
+      "abandoned": "هذا التحدي مؤجَّل، ويمكن استئنافه في أي وقت.",
+      "ongoing": ""
+    },
+    "otherDay": "تسجيل يوم آخر",
+    "markThatDay": "تعليم هذا اليوم",
+    "details": "التفاصيل",
+    "history": "الأيام المُنجزة",
+    "removeDay": "إزالة {{date}}",
+    "actions": "إجراءات",
+    "pause": "إيقاف مؤقت",
+    "resume": "استئناف",
+    "markCompleted": "تعليم كمنتهٍ",
+    "abandon": "تأجيل",
+    "abandonTitle": "تأجيل هذا التحدي؟",
+    "abandonText": "سيُنقل إلى «مؤجَّلة». يُحفظ تقدّمك ويمكن استئنافه في أي وقت.",
+    "deleteTitle": "حذف هذا التحدي؟",
+    "deleteText": "سيُحذف التحدي ومتابعته. هذا الإجراء نهائي.",
+    "kindNote": "على مهلك: تُحسب الأيام المُنجزة فقط، ولا يُحتسب شيء ضدك."
   }
 }

@@ -1,9 +1,8 @@
-import { Link, useParams } from 'react-router';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../components/Icon';
 import { Card, CardLink, Note, cx } from '../components/ui';
 import { sections, type Section } from '../app/navigation';
-import { demoChallenges } from '../data/demo';
 import uiStyles from '../components/ui.module.css';
 import styles from './pages.module.css';
 
@@ -40,12 +39,6 @@ export function SectionPage({ section, title }: { section: Section; title?: stri
       </div>
     </div>
   );
-}
-
-export function ChallengeDetailPage() {
-  const { id } = useParams();
-  const challenge = demoChallenges.find((item) => item.id === id);
-  return <SectionPage section={{ ...sections.challenges, intro: 'section.intro.challengeDetail' }} title={challenge?.title} />;
 }
 
 export function DhikrDouasPage() {

@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Icon } from '../../components/Icon';
-import { Card, CardLink, CheckRow, Eyebrow, ProgressBar, ProgressRing, SectionHeader, cx } from '../../components/ui';
-import { formatDayMonth } from '../../lib/dates';
-import { useLanguage } from '../../lib/useLanguage';
-import { demoChallenges, demoGoals, demoNamesChallenge } from '../../data/demo';
+import { Card, CardLink, CheckRow, Eyebrow, ProgressRing, SectionHeader, cx } from '../../components/ui';
+import { demoGoals, demoNamesChallenge } from '../../data/demo';
+import { useChallengeViews } from '../challenges/store';
+import { ChallengeCard } from '../challenges/ChallengeCard';
 import { quickAccess, sections } from '../../app/navigation';
 import styles from './Dashboard.module.css';
 
@@ -30,26 +30,33 @@ export function NamesChallengeCard() {
 
 export function ChallengesSection() {
   const { t } = useTranslation();
-  const language = useLanguage();
-  const visible = demoChallenges.slice(0, VISIBLE_CHALLENGES);
+  const views = useChallengeViews();
+  const ongoing = (views ?? []).filter((view) => view.status === 'ongoing');
+  const visible = ongoing.slice(0, VISIBLE_CHALLENGES);
   return (
     <section className={styles.stack} aria-labelledby="challenges-title">
       <SectionHeader
         id="challenges-title"
         title={t('challenges.title')}
-        action={demoChallenges.length > VISIBLE_CHALLENGES ? { label: t('challenges.seeAll', { count: demoChallenges.length }), to: sections.challenges.path } : undefined}
+        action={
+          views && views.length > 0
+            ? { label: ongoing.length > VISIBLE_CHALLENGES ? t('challenges.seeAll', { count: ongoing.length }) : t('challenges.seeAllMine'), to: sections.challenges.path }
+            : undefined
+        }
       />
-      {visible.map((challenge) => (
-        <CardLink key={challenge.id} to={`${sections.challenges.path}/${challenge.id}`} className={styles.challengeCard}>
-          <span className={styles.challengeTop}>
-            <span className={styles.challengeTitle}>{challenge.title}</span>
-            <span className={styles.meta}>{t('challenges.days', { done: challenge.done, total: challenge.total })}</span>
-          </span>
-          <ProgressBar value={challenge.done} max={challenge.total} label={t('challenges.progressLabel', { done: challenge.done, total: challenge.total })} />
-          <span className={styles.meta}>
-            {t(challenge.show.kind === 'end' ? 'challenges.endsOn' : 'challenges.startedOn', { date: formatDayMonth(challenge.show.date, language) })}
-          </span>
-        </CardLink>
+      {views && ongoing.length === 0 ? (
+        <Card className={styles.challengeCard}>
+          <p className={styles.meta} style={{ whiteSpace: 'normal' }}>
+            {t('challenges.empty')}
+          </p>
+          <Link to="/defis/nouveau" className={styles.addGoal}>
+            <Icon name="plus" size={18} strokeWidth={1.6} />
+            {t('challenges.create')}
+          </Link>
+        </Card>
+      ) : null}
+      {visible.map((view) => (
+        <ChallengeCard key={view.challenge.id} view={view} />
       ))}
     </section>
   );

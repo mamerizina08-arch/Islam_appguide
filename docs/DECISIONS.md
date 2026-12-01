@@ -23,3 +23,5 @@ _Mises à jour au fil du projet. Date de validation : 1er décembre 2026._
 | 17 | Tables Supabase | Scripts préparés par Claude, exécutés par l'utilisatrice dans l'éditeur Supabase. Aucune clé secrète ni mot de passe transmis. |
 | 18 | Mode sombre | Ajouté pendant l'étape 3 : élégant, doux, cohérent avec l'identité de Zina. |
 | 19 | Suivi des prières | Deux états seulement : effectuée / non cochée. |
+| 20 | Façon de travailler | À partir de l'étape 3.3 : Claude avance de façon autonome sur ce qui est validé, prend les décisions techniques courantes et fait des points réguliers. Accord obligatoire avant : nouvelle fonctionnalité ou changement important du cahier des charges, paiement, création de compte ou autorisation externe, mise en ligne, confidentialité/sécurité/partage des données, changement significatif du fonctionnement ou de l'apparence. |
+| 21 | Défis | La progression ne montre que ce qui a été accompli : aucun jour manqué signalé, aucune série interrompue. |
