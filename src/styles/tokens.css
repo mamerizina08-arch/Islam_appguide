@@ -82,8 +82,85 @@
   --duration-base: 240ms;
   --duration-slow: 320ms;
 
+  /* Overlays and effects */
+  --color-tabbar: rgba(255, 253, 249, 0.94);
+  --color-backdrop: rgba(59, 47, 42, 0.32);
+  --shadow-dialog: 0 24px 60px rgba(59, 47, 42, 0.18);
+  --lattice-opacity: 0.28;
+
   /* Focus */
   --focus-ring: 0 0 0 3px rgba(154, 91, 93, 0.35);
+
+  color-scheme: light;
+}
+
+/*
+ * Dark theme — warm, soft browns (never pure black), same rose and gold touches.
+ * Applied when the device is in dark mode and the user chose "Automatic",
+ * or when the user chose "Dark". All text tokens keep a contrast of at least 4.5:1.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-bg: #1f1915;
+    --color-surface: #2a221d;
+    --color-beige: #3a302a;
+    --color-beige-soft: #322923;
+    --color-skeleton-soft: #352c26;
+    --color-line: #3d332c;
+    --color-line-soft: #352c26;
+    --color-line-strong: #54473e;
+    --color-rose: #43302f;
+    --color-rose-line: #553b39;
+    --color-rose-deep: #d99a98;
+    --color-rose-deeper: #e8b4b1;
+    --color-gold: #c9a66b;
+    --color-gold-text: #d8b97f;
+    --color-text: #f1e7dc;
+    --color-text-muted: #bfae9f;
+    --color-text-soft: #cdbdaf;
+    --color-chevron: #7d6c60;
+    --color-on-accent: #2a1d1c;
+    --color-danger: #e39383;
+    --color-danger-strong: #eda898;
+    --color-success: #a9c3a0;
+    --color-tabbar: rgba(42, 34, 29, 0.92);
+    --color-backdrop: rgba(12, 9, 7, 0.6);
+    --shadow-dialog: 0 24px 60px rgba(0, 0, 0, 0.45);
+    --lattice-opacity: 0.16;
+    --focus-ring: 0 0 0 3px rgba(217, 154, 152, 0.45);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --color-bg: #1f1915;
+  --color-surface: #2a221d;
+  --color-beige: #3a302a;
+  --color-beige-soft: #322923;
+  --color-skeleton-soft: #352c26;
+  --color-line: #3d332c;
+  --color-line-soft: #352c26;
+  --color-line-strong: #54473e;
+  --color-rose: #43302f;
+  --color-rose-line: #553b39;
+  --color-rose-deep: #d99a98;
+  --color-rose-deeper: #e8b4b1;
+  --color-gold: #c9a66b;
+  --color-gold-text: #d8b97f;
+  --color-text: #f1e7dc;
+  --color-text-muted: #bfae9f;
+  --color-text-soft: #cdbdaf;
+  --color-chevron: #7d6c60;
+  --color-on-accent: #2a1d1c;
+  --color-danger: #e39383;
+  --color-danger-strong: #eda898;
+  --color-success: #a9c3a0;
+  --color-tabbar: rgba(42, 34, 29, 0.92);
+  --color-backdrop: rgba(12, 9, 7, 0.6);
+  --shadow-dialog: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --lattice-opacity: 0.16;
+  --focus-ring: 0 0 0 3px rgba(217, 154, 152, 0.45);
+  color-scheme: dark;
 }
 
 @media (prefers-reduced-motion: reduce) {

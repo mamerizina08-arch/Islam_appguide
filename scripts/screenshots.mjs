@@ -26,7 +26,13 @@ const shots = [
   { name: 'accueil-ipad', viewport: 'ipad', path: '/' },
   { name: 'accueil-ordinateur', viewport: 'desktop', path: '/' },
   { name: 'accueil-ordinateur-arabe', viewport: 'desktop', path: '/', language: 'ar' },
-  { name: 'parametres-iphone', viewport: 'iphone', path: '/parametres' }
+  { name: 'parametres-iphone', viewport: 'iphone', path: '/parametres' },
+  { name: 'accueil-iphone-sombre', viewport: 'iphone', path: '/', colorScheme: 'dark' },
+  { name: 'rubriques-iphone-sombre', viewport: 'iphone', path: '/rubriques', colorScheme: 'dark' },
+  { name: 'parametres-iphone-sombre', viewport: 'iphone', path: '/parametres', colorScheme: 'dark' },
+  { name: 'accueil-iphone-arabe-sombre', viewport: 'iphone', path: '/', language: 'ar', colorScheme: 'dark' },
+  { name: 'accueil-ipad-sombre', viewport: 'ipad', path: '/', colorScheme: 'dark' },
+  { name: 'accueil-ordinateur-sombre', viewport: 'desktop', path: '/', colorScheme: 'dark' }
 ];
 
 const server = spawn(process.execPath, [path.join(root, 'node_modules/vite/bin/vite.js'), 'preview', '--port', String(PORT), '--strictPort'], { cwd: root, stdio: 'pipe' });
@@ -40,7 +46,7 @@ const browser = await chromium.launch();
 const scale = Number(process.env.SCALE ?? 2);
 try {
   for (const shot of shots) {
-    const context = await browser.newContext({ ...viewports[shot.viewport], deviceScaleFactor: scale, locale: 'fr-FR', timezoneId: 'Europe/Paris' });
+    const context = await browser.newContext({ ...viewports[shot.viewport], deviceScaleFactor: scale, colorScheme: shot.colorScheme ?? 'light', locale: 'fr-FR', timezoneId: 'Europe/Paris' });
     await context.addInitScript(({ language, firstName }) => {
       localStorage.setItem('zina.firstName', firstName);
       if (language) localStorage.setItem('zina.language', language);

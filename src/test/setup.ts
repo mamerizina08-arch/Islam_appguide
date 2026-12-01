@@ -8,6 +8,7 @@ import { deleteAllLocalData } from '../data/backup';
 afterEach(async () => {
   cleanup();
   window.localStorage.clear();
+  delete document.documentElement.dataset.theme;
   await deleteAllLocalData();
   await i18n.changeLanguage('fr');
 });

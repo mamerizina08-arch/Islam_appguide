@@ -5,6 +5,7 @@ import { SUPPORTED_LANGUAGES, setLanguage } from '../i18n';
 import { useLanguage } from '../lib/useLanguage';
 import { updateSettings, useSettings } from '../data/settings';
 import { DataSection } from './DataSection';
+import { THEME_OPTIONS, setThemePreference, useThemePreference } from '../lib/theme';
 import uiStyles from '../components/ui.module.css';
 import styles from './pages.module.css';
 
@@ -12,6 +13,7 @@ export function SettingsPage() {
   const { t } = useTranslation();
   const language = useLanguage();
   const settings = useSettings();
+  const theme = useThemePreference();
   // Local draft keeps typing smooth; each change is saved to the device database.
   const [draft, setDraft] = useState<string | null>(null);
   const firstName = draft ?? settings?.firstName ?? '';
@@ -39,6 +41,20 @@ export function SettingsPage() {
               ))}
             </div>
             <Note>{t('settings.languageHelp')}</Note>
+          </div>
+
+          <div className={styles.field}>
+            <h3 id="settings-appearance" className={styles.fieldLabel}>
+              {t('settings.appearance')}
+            </h3>
+            <div className={styles.languageOptions} role="group" aria-labelledby="settings-appearance">
+              {THEME_OPTIONS.map((option) => (
+                <Chip key={option} selected={option === theme} onClick={() => setThemePreference(option)}>
+                  {t(`settings.theme.${option}`)}
+                </Chip>
+              ))}
+            </div>
+            <Note>{t('settings.appearanceHelp')}</Note>
           </div>
 
           <div className={styles.field}>

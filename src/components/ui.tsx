@@ -242,7 +242,7 @@ export function LatticePattern({ height = 300, id = 'zina-lattice' }: { height?:
           <rect width="100%" height="100%" fill={`url(#${id}-fade)`} />
         </mask>
       </defs>
-      <rect width="100%" height="100%" fill={`url(#${id})`} opacity="0.28" mask={`url(#${id}-mask)`} />
+      <rect width="100%" height="100%" fill={`url(#${id})`} style={{ opacity: 'var(--lattice-opacity)' }} mask={`url(#${id}-mask)`} />
     </svg>
   );
 }

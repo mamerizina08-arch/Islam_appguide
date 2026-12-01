@@ -158,7 +158,14 @@
     "firstName": "First name",
     "firstNameHelp": "Used for the greeting on the home screen.",
     "prayerSettings": "Prayers",
-    "prayerSettingsNote": "Choosing the city and calculation method will arrive in step 3."
+    "prayerSettingsNote": "Choosing the city and calculation method will arrive in step 3.",
+    "appearance": "Appearance",
+    "appearanceHelp": "“Automatic” follows your device’s light or dark setting.",
+    "theme": {
+      "auto": "Automatic",
+      "light": "Light",
+      "dark": "Dark"
+    }
   },
   "notFound": {
     "title": "Page not found",

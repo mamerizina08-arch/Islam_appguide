@@ -158,7 +158,14 @@
     "firstName": "Prénom",
     "firstNameHelp": "Utilisé pour la salutation de l’accueil.",
     "prayerSettings": "Prières",
-    "prayerSettingsNote": "Le choix de la ville et de la méthode de calcul arrivera à l’étape 3."
+    "prayerSettingsNote": "Le choix de la ville et de la méthode de calcul arrivera à l’étape 3.",
+    "appearance": "Apparence",
+    "appearanceHelp": "« Automatique » suit le réglage clair ou sombre de ton appareil.",
+    "theme": {
+      "auto": "Automatique",
+      "light": "Clair",
+      "dark": "Sombre"
+    }
   },
   "notFound": {
     "title": "Page introuvable",

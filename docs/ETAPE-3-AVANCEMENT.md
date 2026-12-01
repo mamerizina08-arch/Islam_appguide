@@ -36,3 +36,16 @@
 ### Limites connues
 - Sur iPhone, le fichier exporté passe par la fenêtre de téléchargement de Safari (« Enregistrer dans Fichiers »). À vérifier sur ton appareil quand l'app sera installable.
 - Les données de l'étape 2 encore affichées sur l'accueil (horaires, défis, objectifs) restent des exemples jusqu'aux parties 3.2 à 3.4.
+
+## Mode sombre — terminé
+
+### Ce qui fonctionne (vérifié)
+- Paramètres › Apparence : **Automatique** (par défaut, suit le réglage de l'appareil), **Clair**, **Sombre**.
+- Palette sombre de bruns chauds (jamais de noir pur), avec les mêmes touches de rose et de doré. Tous les textes gardent un contraste d'au moins 4,5:1.
+- Le thème choisi s'applique dès l'ouverture, sans flash de l'autre thème. La couleur de la barre du navigateur suit le thème.
+- Les commandes natives (cases à cocher, champs, barres de défilement) passent aussi en sombre.
+- Le choix est propre à chaque appareil, comme la langue.
+
+### Tests
+- 44 tests automatiques réussis. Ils vérifient en particulier que chaque couleur du thème clair a son équivalent sombre, et que les modes « Automatique » et « Sombre » utilisent exactement la même palette.
+- Captures en sombre : accueil (iPhone, iPad, ordinateur), Rubriques, Paramètres, accueil en arabe.
