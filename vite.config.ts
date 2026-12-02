@@ -25,9 +25,9 @@ export default defineConfig({
         ]
       },
       workbox: {
-        // data/cities.json (≈5 MB, ≈2 MB compressed) is kept on the device so that the
-        // city search works offline, as required.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'data/cities.json'],
+        // data/cities.json (≈5 MB) and the verified religious content (≈8 MB) are kept on the
+        // device so that city search, the Quran and the duas work offline, as required.
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'data/cities.json', 'content/**/*.json'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: '/index.html'
       }

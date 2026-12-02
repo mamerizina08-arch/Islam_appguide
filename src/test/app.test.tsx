@@ -16,10 +16,11 @@ describe('Dashboard', () => {
     expect(screen.getByRole('heading', { name: 'Reprendre là où j’en étais' })).toBeInTheDocument();
   });
 
-  it('never shows invented religious text: verse and reminder are reserved placeholders', async () => {
+  it('shows the verse of the day from Tanzil with its reference and credits', async () => {
     renderApp('/');
-    expect(await screen.findByText(/Emplacement réservé : texte arabe \(Tanzil\)/)).toBeInTheDocument();
-    expect(screen.getByText(/Emplacement réservé : rappel tiré d’une source vérifiée/)).toBeInTheDocument();
+    expect(await screen.findByText(/Texte coranique\s*: Tanzil Project/)).toBeInTheDocument();
+    expect(screen.getByText(/Traduction de Rachid Maach/)).toBeInTheDocument();
+    expect(await screen.findByText(/Degré|Authentique|Bon/)).toBeInTheDocument();
   });
 
   it('greets by first name once it is set in the settings', async () => {
@@ -42,8 +43,8 @@ describe('Navigation', () => {
   });
 
   it('shows an honest placeholder for sections not built yet', async () => {
-    renderApp('/coran');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Coran' })).toBeInTheDocument();
+    renderApp('/prophetes');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Histoires des prophètes' })).toBeInTheDocument();
     expect(screen.getByText(/sera construite à l’étape 3/)).toBeInTheDocument();
   });
 });

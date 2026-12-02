@@ -37,6 +37,8 @@ export interface UserSettings extends SyncedRecord {
   quickAccess?: string[];
   /** Whether the Ramadan space is shown. */
   ramadanEnabled?: boolean;
+  /** Quran translation shown under the Arabic text ('none' = Arabic only). */
+  quranTranslation?: string;
 }
 
 /** One record per day. Two states only: a prayer is in `done`, or it is not ticked. */

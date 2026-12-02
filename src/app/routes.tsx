@@ -18,11 +18,15 @@ import { CalendarPage } from '../features/calendar/CalendarPage';
 import { RamadanPage } from '../features/calendar/RamadanPage';
 import { ReviewPage } from '../features/review/ReviewPage';
 import { RemindersPage } from '../features/reminders/RemindersPage';
+import { QuranPage } from '../features/quran/QuranPage';
+import { SurahPage } from '../features/quran/SurahPage';
+import { VersePage } from '../features/quran/VersePage';
+import { SourcesPage } from '../features/quran/SourcesPage';
+import { CategoryPage, InvocationsPage } from '../features/invocations/InvocationsPage';
+import { HadithPage } from '../features/invocations/HadithPage';
 import { DhikrDouasPage, NotFoundPage, SectionPage } from '../pages/SectionPage';
 
 const placeholderSections = [
-  sections.quran,
-  sections.invocations,
   sections.names,
   sections.prophets,
   sections.learn,
@@ -42,6 +46,13 @@ export const routes: RouteObject[] = [
       { path: sections.prayers.path.slice(1), element: <PrayersPage /> },
       { path: `${sections.prayers.path.slice(1)}/reglages`, element: <PrayerSettingsPage /> },
       { path: 'objectifs', element: <GoalsPage /> },
+      { path: 'coran', element: <QuranPage /> },
+      { path: 'coran/:sura', element: <SurahPage /> },
+      { path: 'coran/:sura/:aya', element: <VersePage /> },
+      { path: 'sources', element: <SourcesPage /> },
+      { path: 'invocations', element: <InvocationsPage /> },
+      { path: 'invocations/categorie/:id', element: <CategoryPage /> },
+      { path: 'invocations/hadith/:id', element: <HadithPage /> },
       // Loaded on demand: the Supabase library is only downloaded when this screen is opened.
       { path: 'compte', lazy: () => import('../features/account/AccountPage').then((m) => ({ Component: m.AccountPage })) },
       { path: 'rappels', element: <RemindersPage /> },

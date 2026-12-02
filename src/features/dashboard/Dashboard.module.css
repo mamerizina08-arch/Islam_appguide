@@ -695,3 +695,24 @@
   .names { grid-area: names; }
   .resume { grid-area: resume; }
 }
+
+/* Inspiration du jour: real content */
+.dailyQuran {
+  font-size: 1.5rem;
+  line-height: 2.1;
+}
+
+.dailyText {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.openLinkAlways {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  font-size: var(--text-sm);
+  font-weight: 500;
+}

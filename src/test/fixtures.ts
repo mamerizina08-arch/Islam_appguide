@@ -1,4 +1,5 @@
 import { vi } from 'vitest';
+import { servePublicFiles } from './setup';
 import type { PrayerLocation } from '../features/prayers/prayerSettings';
 
 export const PARIS: PrayerLocation = {
@@ -31,5 +32,9 @@ export const CITIES_FIXTURE = {
 };
 
 export function mockCitiesFetch() {
-  return vi.fn(async () => new Response(JSON.stringify(CITIES_FIXTURE), { status: 200, headers: { 'Content-Type': 'application/json' } }));
+  return vi.fn(async (input: unknown) =>
+    String(input).includes('/data/cities.json')
+      ? new Response(JSON.stringify(CITIES_FIXTURE), { status: 200, headers: { 'Content-Type': 'application/json' } })
+      : (servePublicFiles(String(input)) ?? new Response('', { status: 404 }))
+  );
 }

@@ -2,24 +2,40 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Card, Eyebrow, Note, SkeletonLines, SourceTag, TagRow, cx } from '../../components/ui';
-import { sections } from '../../app/navigation';
+import { completeSentenceVerses, dailyIndex, loadTranslation } from '../../content/quran';
+import { loadHadiths } from '../../content/hadith';
+import { todayIso } from '../../lib/days';
+import { useAsync } from '../../lib/useAsync';
+import { useLanguage } from '../../lib/useLanguage';
+import { useQuran } from '../quran/useQuran';
+import quranStyles from '../quran/quran.module.css';
 import styles from './Dashboard.module.css';
 
 type SlideId = 'verse' | 'reminder';
 const SLIDES: SlideId[] = ['verse', 'reminder'];
 
 /**
- * "Inspiration du jour": verse and reminder share one card.
- * iPhone: swipe between the two. iPad / computer: tabs.
- *
- * Step 2 shows reserved, empty placeholders on purpose. Real content will only
- * come from verified sources in step 4 (Tanzil + identified translation for the
- * verse; a sourced reminder with its reference). No text is invented here.
+ * "Inspiration du jour": a verse (Tanzil + chosen QuranEnc translation) and a
+ * reminder (a hadith from HadeethEnc, with its grade and source). Both chosen
+ * by date, displayed exactly as published, with their references.
  */
 export function InspirationCard() {
   const { t } = useTranslation();
+  const language = useLanguage();
   const [active, setActive] = useState<SlideId>('verse');
   const trackRef = useRef<HTMLDivElement>(null);
+  const today = todayIso();
+  const quran = useQuran().data;
+  const reminder = useAsync(async () => {
+    const file = await loadHadiths(language);
+    const ids = Object.keys(file.hadiths).sort((a, b) => Number(a) - Number(b));
+    const id = ids[dailyIndex(today, ids.length, 7)]!;
+    return { hadith: file.hadiths[id]!, file };
+  }, [language, today]).data;
+
+  // The reference translation for "complete sentence" is always the same, whatever is displayed.
+  const candidates = useAsync(() => loadTranslation('french_rashid').then(completeSentenceVerses), []).data;
+  const verse = quran && candidates?.length ? candidates[dailyIndex(today, candidates.length)]! : null;
 
   const onScroll = () => {
     const track = trackRef.current;
@@ -27,8 +43,17 @@ export function InspirationCard() {
     const progress = Math.abs(track.scrollLeft) / (track.scrollWidth - track.clientWidth);
     setActive(progress > 0.5 ? 'reminder' : 'verse');
   };
-
   const activeIndex = SLIDES.indexOf(active);
+
+  const tabs = (
+    <div className={styles.tabs} role="group" aria-label={t('inspiration.choose')}>
+      {SLIDES.map((option) => (
+        <button key={option} type="button" className={cx(styles.tabButton, option === active && styles.tabButtonActive)} aria-pressed={option === active} onClick={() => setActive(option)}>
+          {t(option === 'verse' ? 'inspiration.verse' : 'inspiration.reminder')}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <section className={styles.inspirationSection} aria-labelledby="inspiration-title">
@@ -42,58 +67,59 @@ export function InspirationCard() {
       </div>
 
       <div ref={trackRef} className={styles.track} onScroll={onScroll}>
-        {SLIDES.map((slide) => (
-          <Card as="article" key={slide} className={cx(styles.slide, slide !== active && styles.slideHidden)} labelledBy={`slide-${slide}`}>
-            <div className={styles.slideHeader}>
-              <h3 id={`slide-${slide}`} className={styles.slideTitle}>
-                {t(`inspiration.${slide}`)}
-              </h3>
-              <div className={styles.tabs} role="group" aria-label={t('inspiration.choose')}>
-                {SLIDES.map((option) => (
-                  <button
-                    key={option}
-                    type="button"
-                    className={cx(styles.tabButton, option === active && styles.tabButtonActive)}
-                    aria-pressed={option === active}
-                    onClick={() => setActive(option)}
-                  >
-                    {t(option === 'verse' ? 'inspiration.verse' : 'inspiration.reminder')}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {slide === 'verse' ? (
-              <div dir="rtl">
-                <SkeletonLines widths={[94, 66]} height={16} />
-              </div>
-            ) : null}
-            <SkeletonLines widths={slide === 'verse' ? [100, 86, 52] : [100, 92, 78, 40]} height={10} soft />
-
-            <div className={styles.slideFooter}>
+        <Card as="article" className={cx(styles.slide, active !== 'verse' && styles.slideHidden)} labelledBy="slide-verse">
+          <div className={styles.slideHeader}>
+            <h3 id="slide-verse" className={styles.slideTitle}>
+              {t('inspiration.verseOfDay')}
+            </h3>
+            {tabs}
+          </div>
+          {quran && verse ? (
+            <>
+              <p className={cx(quranStyles.quran, styles.dailyQuran)} lang="ar" dir="rtl">
+                {quran.text.suras[verse.sura - 1]![verse.aya - 1]}
+              </p>
+              {quran.translation ? <p className={styles.dailyText}>{quran.translation.suras[verse.sura - 1]![verse.aya - 1]![0]}</p> : null}
               <TagRow>
-                {slide === 'verse' ? (
-                  <>
-                    <SourceTag kind="neutral">{t('inspiration.reference')}</SourceTag>
-                    <SourceTag kind="neutral">{t('inspiration.translator')}</SourceTag>
-                  </>
-                ) : (
-                  <>
-                    <SourceTag kind="neutral">{t('inspiration.source')}</SourceTag>
-                    <SourceTag kind="neutral">{t('inspiration.reference')}</SourceTag>
-                  </>
-                )}
+                <SourceTag kind="quran">{t('quran.refLong', { surah: quran.surahs[verse.sura - 1]!.name[language], sura: verse.sura, aya: verse.aya })}</SourceTag>
               </TagRow>
-              <span className={styles.footerSpacer} />
-              {slide === 'verse' ? (
-                <Link to={sections.quran.path} className={styles.openLink}>
-                  {t('inspiration.openVerse')}
-                </Link>
-              ) : null}
-            </div>
-            <Note>{t(slide === 'verse' ? 'inspiration.reservedVerse' : 'inspiration.reservedReminder')}</Note>
-          </Card>
-        ))}
+              <Note>
+                {quran.translation ? `${t('quran.credit', { credit: quran.translation.credit, publisher: quran.translation.publisher, version: quran.translation.version })} ` : ''}
+                {t('quran.tanzilCredit')}
+              </Note>
+              <Link to={`/coran/${verse.sura}/${verse.aya}`} className={styles.openLinkAlways}>
+                {t('inspiration.openVerse')}
+              </Link>
+            </>
+          ) : (
+            <SkeletonLines widths={[94, 66, 100, 80]} height={12} soft />
+          )}
+        </Card>
+
+        <Card as="article" className={cx(styles.slide, active !== 'reminder' && styles.slideHidden)} labelledBy="slide-reminder">
+          <div className={styles.slideHeader}>
+            <h3 id="slide-reminder" className={styles.slideTitle}>
+              {t('inspiration.reminderOfDay')}
+            </h3>
+            {tabs}
+          </div>
+          {reminder ? (
+            <>
+              <p className={styles.dailyText} dir={reminder.file.language === 'ar' ? 'rtl' : undefined}>
+                {reminder.hadith.hadith_text}
+              </p>
+              <TagRow>
+                <SourceTag kind="hadith">{t('invocations.tag')}</SourceTag>
+              </TagRow>
+              <Note>{t('inspiration.hadithSource', { grade: reminder.hadith.grade, takhrij: reminder.hadith.takhrij })}</Note>
+              <Link to={`/invocations/hadith/${reminder.hadith.id}`} className={styles.openLinkAlways}>
+                {t('inspiration.openHadith')}
+              </Link>
+            </>
+          ) : (
+            <SkeletonLines widths={[100, 92, 78, 40]} height={10} soft />
+          )}
+        </Card>
       </div>
 
       <div className={styles.dots} aria-hidden="true">

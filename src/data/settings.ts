@@ -4,13 +4,17 @@ import { saveRecord } from './repository';
 import { readPreference, writePreference } from '../lib/preferences';
 import { DEFAULT_PRAYER_SETTINGS, type PrayerSettings } from '../features/prayers/prayerSettings';
 
-export type Settings = Omit<UserSettings, 'createdAt' | 'updatedAt' | 'deletedAt' | 'prayer' | 'weekStartsOn' | 'hijriOffset' | 'quickAccess' | 'ramadanEnabled'> & {
+export type Settings = Omit<UserSettings, 'createdAt' | 'updatedAt' | 'deletedAt' | 'prayer' | 'weekStartsOn' | 'hijriOffset' | 'quickAccess' | 'ramadanEnabled' | 'quranTranslation'> & {
   prayer: PrayerSettings;
   weekStartsOn: number;
   hijriOffset: number;
   quickAccess: string[];
   ramadanEnabled: boolean;
+  quranTranslation: QuranTranslationChoice;
 };
+
+export const QURAN_TRANSLATION_CHOICES = ['french_rashid', 'french_montada', 'english_saheeh', 'none'] as const;
+export type QuranTranslationChoice = (typeof QURAN_TRANSLATION_CHOICES)[number];
 
 export const QUICK_ACCESS_MAX = 8;
 export const QUICK_ACCESS_CANDIDATES = ['quran', 'invocations', 'dhikr', 'names', 'prophets', 'learn', 'pray', 'arabic', 'prayers', 'challenges', 'goals', 'journal', 'calendar', 'review'] as const;
@@ -29,7 +33,8 @@ export const DEFAULT_SETTINGS: Settings = {
   weekStartsOn: 1,
   hijriOffset: 0,
   quickAccess: DEFAULT_QUICK_ACCESS,
-  ramadanEnabled: false
+  ramadanEnabled: false,
+  quranTranslation: 'french_rashid'
 };
 
 /** Stored settings completed with defaults, field by field (older records lack newer fields). */
@@ -44,6 +49,7 @@ export async function getSettings(): Promise<Settings> {
     hijriOffset: (HIJRI_OFFSETS as readonly number[]).includes(stored.hijriOffset ?? 99) ? (stored.hijriOffset as number) : 0,
     quickAccess: isQuickAccess(stored.quickAccess) ? stored.quickAccess : DEFAULT_QUICK_ACCESS,
     ramadanEnabled: stored.ramadanEnabled === true,
+    quranTranslation: (QURAN_TRANSLATION_CHOICES as readonly string[]).includes(stored.quranTranslation ?? '') ? (stored.quranTranslation as QuranTranslationChoice) : 'french_rashid',
     prayer: {
       ...DEFAULT_PRAYER_SETTINGS,
       ...prayer,
@@ -89,5 +95,6 @@ export function validateOptionalSettings(record: Record<string, unknown>): strin
   if (record.hijriOffset !== undefined && !(HIJRI_OFFSETS as readonly unknown[]).includes(record.hijriOffset)) return 'hijriOffset';
   if (record.quickAccess !== undefined && !isQuickAccess(record.quickAccess)) return 'quickAccess';
   if (record.ramadanEnabled !== undefined && typeof record.ramadanEnabled !== 'boolean') return 'ramadanEnabled';
+  if (record.quranTranslation !== undefined && !(QURAN_TRANSLATION_CHOICES as readonly unknown[]).includes(record.quranTranslation)) return 'quranTranslation';
   return null;
 }

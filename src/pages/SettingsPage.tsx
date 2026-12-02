@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Card, Chip, Eyebrow, Note, cx } from '../components/ui';
 import { SUPPORTED_LANGUAGES, setLanguage } from '../i18n';
 import { useLanguage } from '../lib/useLanguage';
-import { HIJRI_OFFSETS, QUICK_ACCESS_CANDIDATES, QUICK_ACCESS_MAX, WEEK_START_OPTIONS, updateSettings, useSettings } from '../data/settings';
+import { HIJRI_OFFSETS, QURAN_TRANSLATION_CHOICES, QUICK_ACCESS_CANDIDATES, QUICK_ACCESS_MAX, WEEK_START_OPTIONS, updateSettings, useSettings } from '../data/settings';
 import { sections, type SectionId } from '../app/navigation';
 import { DataSection } from './DataSection';
 import { THEME_OPTIONS, setThemePreference, useThemePreference } from '../lib/theme';
@@ -91,6 +91,27 @@ export function SettingsPage() {
               }}
             />
             <Note>{t('settings.firstNameHelp')}</Note>
+          </div>
+        </Card>
+
+        <Card as="section" className={styles.settingsCard} labelledBy="settings-quran">
+          <div className={styles.field}>
+            <Eyebrow as="h2" id="settings-quran">
+              {t('nav.quran')}
+            </Eyebrow>
+            <label htmlFor="settings-translation" className={styles.fieldLabel}>
+              {t('quran.translationSetting')}
+            </label>
+            <select id="settings-translation" className={styles.input} value={settings?.quranTranslation ?? 'french_rashid'} onChange={(event) => void updateSettings({ quranTranslation: event.target.value as (typeof QURAN_TRANSLATION_CHOICES)[number] })}>
+              <option value="french_rashid">Français — Rachid Maach (QuranEnc)</option>
+              <option value="french_montada">Français — Noor International (QuranEnc)</option>
+              <option value="english_saheeh">English — Saheeh International (QuranEnc)</option>
+              <option value="none">{t('quran.none')}</option>
+            </select>
+            <Note>{t('quran.translationSettingHelp')}</Note>
+            <Link to="/sources" className={styles.back}>
+              {t('sources.link')}
+            </Link>
           </div>
         </Card>
 

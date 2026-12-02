@@ -67,7 +67,7 @@ describe('Prayer settings', () => {
 
     await waitFor(async () => expect((await getSettings()).prayer.location).toMatchObject({ lat: 48.86, lon: 2.35, source: 'gps', name: 'Paris' }));
     // The only network request is the app's own city list: no coordinates are sent.
-    for (const call of fetchSpy.mock.calls as unknown as Array<[string]>) expect(call[0]).toBe('/data/cities.json');
+    for (const call of fetchSpy.mock.calls as unknown as Array<[string]>) expect(String(call[0])).toMatch(/^\/(data|content)\//);
     expect(await screen.findByText('Lieu actuel : Ma position (près de Paris)')).toBeInTheDocument();
   });
 

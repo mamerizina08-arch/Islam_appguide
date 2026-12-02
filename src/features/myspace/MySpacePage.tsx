@@ -2,10 +2,11 @@ import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { EmptyState, LinkButton, Page } from '../../components/forms';
 import { Icon } from '../../components/Icon';
-import { Card, CardLink, Chip, Eyebrow, Note, SourceTag } from '../../components/ui';
+import { Card, CardLink, Chip, SourceTag } from '../../components/ui';
 import { formatCalendarDay } from '../../lib/dates';
 import { useLanguage } from '../../lib/useLanguage';
 import { ENTRY_KINDS, useEntries, type EntryKind } from './store';
+import { MarksSections } from './MarksSections';
 import pageStyles from '../../pages/pages.module.css';
 import styles from './myspace.module.css';
 
@@ -85,18 +86,7 @@ export function MySpacePage() {
         })}
       </div>
 
-      <Card as="section" className={styles.section} labelledBy="myspace-saved">
-        <Eyebrow as="h2" id="myspace-saved">
-          {t('mySpace.savedTitle')}
-        </Eyebrow>
-        <Note>{t('mySpace.savedNote')}</Note>
-      </Card>
-      <Card as="section" className={styles.section} labelledBy="myspace-history">
-        <Eyebrow as="h2" id="myspace-history">
-          {t('mySpace.historyTitle')}
-        </Eyebrow>
-        <Note>{t('mySpace.historyNote')}</Note>
-      </Card>
+      <MarksSections />
     </Page>
   );
 }

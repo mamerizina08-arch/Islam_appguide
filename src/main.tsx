@@ -13,6 +13,8 @@ import '@fontsource/dm-sans/600.css';
 import '@fontsource/ibm-plex-sans-arabic/400.css';
 import '@fontsource/ibm-plex-sans-arabic/500.css';
 import '@fontsource/ibm-plex-sans-arabic/600.css';
+// Quran text only (Tanzil Uthmani). SIL Open Font License.
+import '@fontsource/amiri-quran/400.css';
 
 import './styles/global.css';
 import './i18n';
