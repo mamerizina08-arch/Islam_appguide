@@ -29,3 +29,11 @@ Hamidullah et Quran Foundation : non intégrés (décision du 2 décembre 2026).
 - Les numéros de hadiths dans les recueils ne sont pas fournis par HadeethEnc : Zina n'en affiche aucun.
 - Pas encore de tafsir, de contexte de révélation, de récitation audio, de translittération des invocations (aucune source autorisée).
 - 99 noms d'Allah, histoires des prophètes, apprendre l'islam / la prière / l'arabe : aucune source vérifiée intégrée pour l'instant.
+
+## Rubriques d'apprentissage (HadeethEnc)
+
+- **Apprendre l'islam** (`/apprendre`), **Apprendre à prier** (`/prier`) et **Histoires des prophètes** (`/prophetes`) affichent les hadiths que HadeethEnc classe dans ses propres catégories (voir `src/features/learn/topics.ts`). Chaque hadith garde son degré, ses sources, l'explication HadeethEnc et le lien vers sa page.
+- Aucun classement par mot-clé ni texte rédigé par Zina. *La patience* et *la gratitude* n'ont pas de catégorie HadeethEnc : « Non disponible pour l'instant ».
+- Les récits détaillés des prophètes, le guide pas à pas de la prière, les explications par thème et les quiz attendent une source autorisée.
+- Contenu HadeethEnc : fr v1.17.0 (1 148 hadiths), en v1.25.0 (1 498), ar v1.8.0 (2 285).
+- Hors connexion : le français et l'arabe sont disponibles dès la première visite (précache de 25 Mo). L'anglais est conservé après sa première utilisation.

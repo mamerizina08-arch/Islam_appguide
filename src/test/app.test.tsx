@@ -43,8 +43,8 @@ describe('Navigation', () => {
   });
 
   it('shows an honest placeholder for sections not built yet', async () => {
-    renderApp('/prophetes');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Histoires des prophètes' })).toBeInTheDocument();
+    renderApp('/noms-d-allah');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Les 99 noms d’Allah' })).toBeInTheDocument();
     expect(screen.getByText(/sera construite à l’étape 3/)).toBeInTheDocument();
   });
 });

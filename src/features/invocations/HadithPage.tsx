@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useParams } from 'react-router';
+import { useParams, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { LinkButton, Page } from '../../components/forms';
 import { Icon } from '../../components/Icon';
@@ -36,17 +36,21 @@ export function HadithPage() {
   const { t } = useTranslation();
   const language = useLanguage();
   const { id = '' } = useParams();
+  const [params] = useSearchParams();
+  const fromParam = params.get('from');
+  // Only internal paths are accepted as a return target.
+  const back = fromParam && /^\/[a-z0-9/_-]*$/i.test(fromParam) ? { to: fromParam, label: t('common.back') } : { to: '/invocations', label: t('nav.invocationsLong') };
   const { data, error } = useAsync(() => hadithFor(id, language), [id, language]);
 
   useEffect(() => {
     if (data) void recordHistory(`hadith:${id}`);
   }, [data, id]);
 
-  if (error) return <Page title={t('nav.invocationsLong')} back={{ to: '/invocations', label: t('nav.invocationsLong') }}><Note>{t('quran.loadError')}</Note></Page>;
+  if (error) return <Page title={t('nav.invocationsLong')} back={back}><Note>{t('quran.loadError')}</Note></Page>;
   if (data === undefined) return null;
   if (data === null) {
     return (
-      <Page title={t('invocations.notFound')} back={{ to: '/invocations', label: t('nav.invocationsLong') }}>
+      <Page title={t('invocations.notFound')} back={back}>
         <LinkButton to="/invocations">{t('nav.invocationsLong')}</LinkButton>
       </Page>
     );
@@ -57,7 +61,7 @@ export function HadithPage() {
   const arabic = arabicText(hadith, file);
 
   return (
-    <Page title={hadith.title} back={{ to: '/invocations', label: t('nav.invocationsLong') }}>
+    <Page title={hadith.title} back={back}>
       <TagRow>
         <SourceTag kind="hadith">{t('invocations.tag')}</SourceTag>
       </TagRow>

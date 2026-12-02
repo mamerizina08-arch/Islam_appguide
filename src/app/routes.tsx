@@ -24,13 +24,12 @@ import { VersePage } from '../features/quran/VersePage';
 import { SourcesPage } from '../features/quran/SourcesPage';
 import { CategoryPage, InvocationsPage } from '../features/invocations/InvocationsPage';
 import { HadithPage } from '../features/invocations/HadithPage';
+import { LearnPage, PrayPage, ProphetsPage, TopicPage } from '../features/learn/LearnPages';
+import { LEARN_TOPICS, PRAYER_TOPICS } from '../features/learn/topics';
 import { DhikrDouasPage, NotFoundPage, SectionPage } from '../pages/SectionPage';
 
 const placeholderSections = [
   sections.names,
-  sections.prophets,
-  sections.learn,
-  sections.pray,
   sections.arabic,
 ];
 
@@ -46,6 +45,11 @@ export const routes: RouteObject[] = [
       { path: sections.prayers.path.slice(1), element: <PrayersPage /> },
       { path: `${sections.prayers.path.slice(1)}/reglages`, element: <PrayerSettingsPage /> },
       { path: 'objectifs', element: <GoalsPage /> },
+      { path: 'apprendre', element: <LearnPage /> },
+      { path: 'apprendre/:topic', element: <TopicPage topics={LEARN_TOPICS} base="/apprendre" backKey="nav.learnIslam" /> },
+      { path: 'prier', element: <PrayPage /> },
+      { path: 'prier/:topic', element: <TopicPage topics={PRAYER_TOPICS} base="/prier" backKey="nav.pray" /> },
+      { path: 'prophetes', element: <ProphetsPage /> },
       { path: 'coran', element: <QuranPage /> },
       { path: 'coran/:sura', element: <SurahPage /> },
       { path: 'coran/:sura/:aya', element: <VersePage /> },

@@ -28,6 +28,16 @@ export default defineConfig({
         // data/cities.json (≈5 MB) and the verified religious content (≈8 MB) are kept on the
         // device so that city search, the Quran and the duas work offline, as required.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}', 'data/cities.json', 'content/**/*.json'],
+        // The English hadith file is only fetched (then kept) when English is used;
+        // French and Arabic (the fallback for untranslated hadiths) work offline from the first visit.
+        globIgnores: ['content/hadith/en.json'],
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.startsWith('/content/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'zina-content', expiration: { maxEntries: 20 } }
+          }
+        ],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         navigateFallback: '/index.html'
       }
