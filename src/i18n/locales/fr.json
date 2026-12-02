@@ -891,5 +891,28 @@
       "invalidators": "Ce qui annule la prière et les erreurs fréquentes"
     },
     "backToPray": "Apprendre à prier"
+  },
+  "arabic": {
+    "intro": "L’alphabet, ses lettres et leurs formes, à ton rythme.",
+    "alphabet": "Les 28 lettres",
+    "special": "Signes particuliers",
+    "next": "La lecture des voyelles, puis la lecture de mots, viendront ensuite. Le vocabulaire du Coran ne sera ajouté qu’avec une source autorisée.",
+    "notFound": "Lettre introuvable",
+    "nameAr": "Nom :",
+    "translit": "Transcription :",
+    "sound": "Son :",
+    "listen": "Écouter son nom",
+    "forms": "Formes selon la position",
+    "joins": "Cette lettre s’attache à la lettre qui la précède et à celle qui la suit.",
+    "noJoin": "Cette lettre ne s’attache jamais à la lettre qui la suit : le mot continue avec une lettre en forme initiale ou isolée.",
+    "pager": "Lettre précédente et suivante",
+    "voiceNote": "La prononciation est celle de la voix arabe de ton appareil : c’est une aide, pas une référence de récitation.",
+    "noVoice": "Aucune voix arabe n’est installée sur cet appareil : l’écoute n’est pas disponible.",
+    "position": {
+      "isolated": "Isolée",
+      "initial": "Début",
+      "medial": "Milieu",
+      "final": "Fin"
+    }
   }
 }

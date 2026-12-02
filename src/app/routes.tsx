@@ -24,13 +24,13 @@ import { VersePage } from '../features/quran/VersePage';
 import { SourcesPage } from '../features/quran/SourcesPage';
 import { CategoryPage, InvocationsPage } from '../features/invocations/InvocationsPage';
 import { HadithPage } from '../features/invocations/HadithPage';
+import { ArabicPage, LetterPage } from '../features/arabic/ArabicPages';
 import { LearnPage, PrayPage, ProphetsPage, TopicPage } from '../features/learn/LearnPages';
 import { LEARN_TOPICS, PRAYER_TOPICS } from '../features/learn/topics';
 import { DhikrDouasPage, NotFoundPage, SectionPage } from '../pages/SectionPage';
 
 const placeholderSections = [
   sections.names,
-  sections.arabic,
 ];
 
 export const routes: RouteObject[] = [
@@ -50,6 +50,8 @@ export const routes: RouteObject[] = [
       { path: 'prier', element: <PrayPage /> },
       { path: 'prier/:topic', element: <TopicPage topics={PRAYER_TOPICS} base="/prier" backKey="nav.pray" /> },
       { path: 'prophetes', element: <ProphetsPage /> },
+      { path: 'arabe', element: <ArabicPage /> },
+      { path: 'arabe/lettre/:id', element: <LetterPage /> },
       { path: 'coran', element: <QuranPage /> },
       { path: 'coran/:sura', element: <SurahPage /> },
       { path: 'coran/:sura/:aya', element: <VersePage /> },

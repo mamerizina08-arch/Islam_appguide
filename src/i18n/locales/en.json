@@ -891,5 +891,28 @@
       "invalidators": "What invalidates prayer and common mistakes"
     },
     "backToPray": "Learn to pray"
+  },
+  "arabic": {
+    "intro": "The alphabet, its letters and their forms, at your own pace.",
+    "alphabet": "The 28 letters",
+    "special": "Special signs",
+    "next": "Reading vowels, then reading words, will come next. Quranic vocabulary will only be added with an authorised source.",
+    "notFound": "Letter not found",
+    "nameAr": "Name:",
+    "translit": "Transliteration:",
+    "sound": "Sound:",
+    "listen": "Listen to its name",
+    "forms": "Forms by position",
+    "joins": "This letter connects to the letter before it and to the one after it.",
+    "noJoin": "This letter never connects to the following letter: the word continues with a letter in its initial or isolated form.",
+    "pager": "Previous and next letter",
+    "voiceNote": "Pronunciation comes from your device’s Arabic voice: a help, not a recitation reference.",
+    "noVoice": "No Arabic voice is installed on this device: listening is not available.",
+    "position": {
+      "isolated": "Isolated",
+      "initial": "Start",
+      "medial": "Middle",
+      "final": "End"
+    }
   }
 }
