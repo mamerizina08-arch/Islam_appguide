@@ -25,3 +25,10 @@ _Mises à jour au fil du projet. Date de validation : 1er décembre 2026._
 | 19 | Suivi des prières | Deux états seulement : effectuée / non cochée. |
 | 20 | Façon de travailler | À partir de l'étape 3.3 : Claude avance de façon autonome sur ce qui est validé, prend les décisions techniques courantes et fait des points réguliers. Accord obligatoire avant : nouvelle fonctionnalité ou changement important du cahier des charges, paiement, création de compte ou autorisation externe, mise en ligne, confidentialité/sécurité/partage des données, changement significatif du fonctionnement ou de l'apparence. |
 | 21 | Défis | La progression ne montre que ce qui a été accompli : aucun jour manqué signalé, aucune série interrompue. |
+
+## 22. Version personnelle sur iPhone (2 décembre 2026)
+
+- Hébergement : Cloudflare Pages, depuis la branche `zina-perso`, qui ne reçoit que des versions testées.
+- Protection : mot de passe vérifié par une fonction Cloudflare, sans carte bancaire (choix de l'utilisatrice, qui écarte Cloudflare Access). Le mot de passe est un secret Cloudflare saisi par elle seule. La protection est fermée par défaut.
+- Dépôt GitHub : à rendre privé par l'utilisatrice (réglage réservé à la propriétaire).
+- 99 noms d'Allah : la liste IslamHouse (Ibn Othaymine) a été examinée mais n'est pas intégrée (voir `99-NOMS-EXAMEN-ISLAMHOUSE.md`).
