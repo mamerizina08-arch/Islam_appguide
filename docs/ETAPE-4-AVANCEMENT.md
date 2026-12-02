@@ -37,3 +37,13 @@ Hamidullah et Quran Foundation : non intégrés (décision du 2 décembre 2026).
 - Les récits détaillés des prophètes, le guide pas à pas de la prière, les explications par thème et les quiz attendent une source autorisée.
 - Contenu HadeethEnc : fr v1.17.0 (1 148 hadiths), en v1.25.0 (1 498), ar v1.8.0 (2 285).
 - Hors connexion : le français et l'arabe sont disponibles dès la première visite (précache de 25 Mo). L'anglais est conservé après sa première utilisation.
+
+## 99 noms d'Allah — IslamHouse (vérification du 2 décembre 2026)
+
+- Politique de réutilisation : publiée dans le dépôt GitHub de l'organisation **IslamHouse-API**. Le site islamhouse.com renvoie lui-même à cette organisation : la politique est donc officielle. Elle autorise l'usage dans les applications et le stockage hors connexion, sans demande préalable, à condition de ne pas modifier le texte, de citer IslamHouse.com avec l'auteur, le traducteur et l'éditeur, et de garder la version à jour. Une confirmation écrite peut être demandée à admin@islamhouse.com.
+- Le site lui-même n'a pas de page de conditions, et la documentation de l'API (Postman) n'en contient pas.
+- Candidats en français (seules les fiches ont été lues, rien n'a été téléchargé) :
+  - « Les 99 noms magnifiques d'Allah » (article 559431) : liste retenue par Mohammed ibn Othaymine ; source : Bureau de prédication de Rabwah (Riyad) ; PDF de 380 Ko.
+  - « ALLAH Ses Beaux Noms » (livre 2835711) : Naji Ibrahim Arfaj ; PDF de 8,1 Mo.
+- Les deux sont des PDF : un texte fidèle doit être extrait puis vérifié ligne par ligne. Le téléchargement demande aussi d'autoriser l'hôte d1.islamhouse.com.
+- À noter : l'API d'IslamHouse a une section « Quran » avec des récitations. C'est une piste pour l'audio, à vérifier.
