@@ -896,7 +896,7 @@
     "intro": "The alphabet, its letters and their forms, at your own pace.",
     "alphabet": "The 28 letters",
     "special": "Special signs",
-    "next": "Reading vowels, then reading words, will come next. Quranic vocabulary will only be added with an authorised source.",
+    "next": "Reading simple words will come next. Quranic vocabulary will only be added with an authorised source.",
     "notFound": "Letter not found",
     "nameAr": "Name:",
     "translit": "Transliteration:",
@@ -913,6 +913,31 @@
       "initial": "Start",
       "medial": "Middle",
       "final": "End"
+    },
+    "vowels": {
+      "eyebrow": "Step 2",
+      "title": "Vowels and reading signs",
+      "teaser": "Fatḥa, kasra, ḍamma, sukūn, shadda, tanwīn and long vowels, with a reading exercise.",
+      "intro": "The small signs that show how to pronounce each letter.",
+      "signs": "The signs, on the letter bā’",
+      "table": "All the syllables of a letter",
+      "chooseLetter": "Letter",
+      "practice": "Exercise: read the syllable",
+      "reveal": "Show the reading",
+      "nextOne": "Another one",
+      "explain": {
+        "fatha": "small stroke above: “a” sound",
+        "kasra": "small stroke below: “i” sound",
+        "damma": "small wāw above: “u” sound",
+        "sukun": "small circle: the letter has no vowel",
+        "shadda": "the letter is doubled (here with fatḥa)",
+        "fathatan": "two fatḥas: “an”, written with a supporting alif",
+        "kasratan": "two kasras: “in”",
+        "dammatan": "two ḍammas: “un”",
+        "longA": "fatḥa followed by alif: long “a”",
+        "longI": "kasra followed by yā’: long “i”",
+        "longU": "ḍamma followed by wāw: long “u”"
+      }
     }
   },
   "deploy": {

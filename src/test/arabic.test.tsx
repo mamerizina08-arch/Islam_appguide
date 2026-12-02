@@ -40,3 +40,33 @@ describe('Arabic alphabet', () => {
     expect(screen.queryByRole('button', { name: 'Écouter son nom' })).not.toBeInTheDocument();
   });
 });
+
+describe('Arabic vowels', () => {
+  it('builds syllables from the data, never typed by hand', async () => {
+    const { SIGNS, syllable, CONSONANTS } = await import('../features/arabic/vowels');
+    const ba = CONSONANTS.find((l) => l.id === 'ba')!;
+    const by = (id: string) => SIGNS.find((s) => s.id === id)!;
+    expect(syllable(ba, by('fatha'))).toEqual({ text: 'بَ', translit: 'ba' });
+    expect(syllable(ba, by('kasra'))).toEqual({ text: 'بِ', translit: 'bi' });
+    expect(syllable(ba, by('damma'))).toEqual({ text: 'بُ', translit: 'bu' });
+    expect(syllable(ba, by('sukun'))).toEqual({ text: 'بْ', translit: 'b' });
+    expect(syllable(ba, by('shadda'))).toEqual({ text: 'ب\u0651\u064E', translit: 'bba' });
+    expect(syllable(ba, by('fathatan'))).toEqual({ text: 'بًا', translit: 'ban' });
+    expect(syllable(ba, by('longA'))).toEqual({ text: 'بَا', translit: 'bā' });
+    expect(syllable(ba, by('longI'))).toEqual({ text: 'بِي', translit: 'bī' });
+    expect(syllable(ba, by('longU'))).toEqual({ text: 'بُو', translit: 'bū' });
+    expect(CONSONANTS.some((l) => l.id === 'alif')).toBe(false);
+  });
+
+  it('shows the syllable table for the chosen letter and a reading exercise', async () => {
+    const user = userEvent.setup();
+    renderApp('/arabe/voyelles');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Les voyelles et les signes de lecture' })).toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText('Lettre'), 'mim');
+    expect(screen.getByText('mā')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Voir la lecture' }));
+    expect(screen.getByRole('button', { name: 'Voir la lecture' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Une autre' }));
+    expect(screen.getByRole('button', { name: 'Voir la lecture' })).toBeEnabled();
+  });
+});

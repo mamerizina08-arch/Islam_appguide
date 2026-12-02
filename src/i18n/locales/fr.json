@@ -896,7 +896,7 @@
     "intro": "L’alphabet, ses lettres et leurs formes, à ton rythme.",
     "alphabet": "Les 28 lettres",
     "special": "Signes particuliers",
-    "next": "La lecture des voyelles, puis la lecture de mots, viendront ensuite. Le vocabulaire du Coran ne sera ajouté qu’avec une source autorisée.",
+    "next": "La lecture de mots simples viendra ensuite. Le vocabulaire du Coran ne sera ajouté qu’avec une source autorisée.",
     "notFound": "Lettre introuvable",
     "nameAr": "Nom :",
     "translit": "Transcription :",
@@ -913,6 +913,31 @@
       "initial": "Début",
       "medial": "Milieu",
       "final": "Fin"
+    },
+    "vowels": {
+      "eyebrow": "Étape 2",
+      "title": "Les voyelles et les signes de lecture",
+      "teaser": "Fatḥa, kasra, ḍamma, sukūn, shadda, tanwīn et voyelles longues, avec un exercice de lecture.",
+      "intro": "Les petits signes qui indiquent comment prononcer chaque lettre.",
+      "signs": "Les signes, sur la lettre bā’",
+      "table": "Toutes les syllabes d’une lettre",
+      "chooseLetter": "Lettre",
+      "practice": "Exercice : lis la syllabe",
+      "reveal": "Voir la lecture",
+      "nextOne": "Une autre",
+      "explain": {
+        "fatha": "petit trait au-dessus : son « a »",
+        "kasra": "petit trait au-dessous : son « i »",
+        "damma": "petit wāw au-dessus : son « ou »",
+        "sukun": "petit rond : la lettre se prononce sans voyelle",
+        "shadda": "la lettre est doublée (ici avec fatḥa)",
+        "fathatan": "deux fatḥa : « an », écrit avec un alif de support",
+        "kasratan": "deux kasra : « in »",
+        "dammatan": "deux ḍamma : « oun »",
+        "longA": "fatḥa suivie d’un alif : « a » long",
+        "longI": "kasra suivie d’un yā’ : « i » long",
+        "longU": "ḍamma suivie d’un wāw : « ou » long"
+      }
     }
   },
   "deploy": {

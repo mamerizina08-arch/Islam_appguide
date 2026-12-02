@@ -24,7 +24,7 @@ import { VersePage } from '../features/quran/VersePage';
 import { SourcesPage } from '../features/quran/SourcesPage';
 import { CategoryPage, InvocationsPage } from '../features/invocations/InvocationsPage';
 import { HadithPage } from '../features/invocations/HadithPage';
-import { ArabicPage, LetterPage } from '../features/arabic/ArabicPages';
+import { ArabicPage, LetterPage, VowelsPage } from '../features/arabic/ArabicPages';
 import { LearnPage, PrayPage, ProphetsPage, TopicPage } from '../features/learn/LearnPages';
 import { LEARN_TOPICS, PRAYER_TOPICS } from '../features/learn/topics';
 import { DhikrDouasPage, NotFoundPage, SectionPage } from '../pages/SectionPage';
@@ -52,6 +52,7 @@ export const routes: RouteObject[] = [
       { path: 'prophetes', element: <ProphetsPage /> },
       { path: 'arabe', element: <ArabicPage /> },
       { path: 'arabe/lettre/:id', element: <LetterPage /> },
+      { path: 'arabe/voyelles', element: <VowelsPage /> },
       { path: 'coran', element: <QuranPage /> },
       { path: 'coran/:sura', element: <SurahPage /> },
       { path: 'coran/:sura/:aya', element: <VersePage /> },
