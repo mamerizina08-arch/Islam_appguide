@@ -914,5 +914,9 @@
       "medial": "Milieu",
       "final": "Fin"
     }
+  },
+  "deploy": {
+    "expired": "Ta session a expiré : Zina fonctionne, mais les mises à jour attendent que tu te reconnectes.",
+    "signIn": "Me reconnecter"
   }
 }

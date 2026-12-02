@@ -41,7 +41,9 @@ export default defineConfig({
           }
         ],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
-        navigateFallback: '/index.html'
+        navigateFallback: '/index.html',
+        // Sign-in pages of the personal deployment must always come from the server.
+        navigateFallbackDenylist: [/^\/__zina\//]
       }
     })
   ],

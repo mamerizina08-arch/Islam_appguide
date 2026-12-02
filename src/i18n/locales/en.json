@@ -914,5 +914,9 @@
       "medial": "Middle",
       "final": "End"
     }
+  },
+  "deploy": {
+    "expired": "Your session has expired: Zina still works, but updates wait until you sign in again.",
+    "signIn": "Sign in again"
   }
 }

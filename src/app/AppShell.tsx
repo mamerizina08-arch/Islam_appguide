@@ -5,6 +5,7 @@ import { Icon } from '../components/Icon';
 import { Eyebrow, cx } from '../components/ui';
 import { isPathActive, rail, sidebar, tabBar, type Section } from './navigation';
 import { readConfig } from '../features/account/config';
+import { SessionNotice } from '../features/deploy/SessionNotice';
 import styles from './AppShell.module.css';
 
 function navClass(base: string | undefined, active: string | undefined) {
@@ -115,6 +116,7 @@ export function AppShell() {
       <Sidebar />
       <Rail />
       <main id="contenu" ref={mainRef} tabIndex={-1} className={styles.main} style={{ outline: 'none' }}>
+        <SessionNotice />
         <div key={pathname} className="page-enter">
           <Outlet />
         </div>

@@ -7,3 +7,6 @@ coverage
 .env.*
 !.env.example
 screenshots/
+
+# Local Cloudflare engine (wrangler pages dev)
+.wrangler/
