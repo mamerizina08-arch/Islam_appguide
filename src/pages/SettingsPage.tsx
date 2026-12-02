@@ -163,6 +163,16 @@ export function SettingsPage() {
           </Link>
         </Card>
 
+        <Card as="section" className={styles.settingsCard} labelledBy="settings-account">
+          <Eyebrow as="h2" id="settings-account">
+            {t('account.settingsOpen')}
+          </Eyebrow>
+          <Note>{t('account.intro')}</Note>
+          <Link to="/compte" className={styles.back}>
+            {t('account.settingsOpen')}
+          </Link>
+        </Card>
+
         <DataSection />
       </div>
     </div>

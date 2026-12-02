@@ -1,5 +1,6 @@
 import { db, PRAYER_IDS, SYNCED_TABLES, syncedTable, type SyncedTableName } from './db';
 import { nowIso } from './repository';
+import { resetPushCursor } from '../features/account/syncCursor';
 import { validateOptionalSettings } from './settings';
 import { validatePrayerSettings } from '../features/prayers/prayerSettings';
 import { validateChallengeLogRecord, validateChallengeRecord } from '../features/challenges/model';
@@ -123,6 +124,12 @@ const tableValidators: Partial<Record<SyncedTableName, Validator>> = {
   }
 };
 
+/** Checks one record of a user table (used for backups and for records received from the server). */
+export function validateRecord(name: SyncedTableName, record: unknown): string | null {
+  if (!isPlainObject(record)) return 'record';
+  return baseValidator(record) ?? tableValidators[name]?.(record) ?? null;
+}
+
 function validateTables(raw: unknown): BackupTables {
   if (!isPlainObject(raw)) throw new BackupError('invalidStructure', 'tables');
   const tables = {} as BackupTables;
@@ -225,6 +232,7 @@ const allTables = () => [...SYNCED_TABLES.map(syncedTable), db.importSnapshots];
  * The current state is saved first, so this import can be undone.
  */
 export async function importBackup(backup: Backup, mode: ImportMode): Promise<ImportResult> {
+  resetPushCursor();
   return db.transaction('rw', allTables(), async () => {
     const current = await readTables();
     await db.importSnapshots.put({ id: 'last', takenAt: nowIso(), tables: current });
@@ -265,6 +273,7 @@ export async function getLastImportSnapshot() {
 
 /** Undoes the last import by restoring the state saved just before it. */
 export async function undoLastImport(): Promise<boolean> {
+  resetPushCursor();
   return db.transaction('rw', allTables(), async () => {
     const snapshot = await db.importSnapshots.get('last');
     if (!snapshot) return false;

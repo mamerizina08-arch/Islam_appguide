@@ -42,6 +42,8 @@ export const routes: RouteObject[] = [
       { path: sections.prayers.path.slice(1), element: <PrayersPage /> },
       { path: `${sections.prayers.path.slice(1)}/reglages`, element: <PrayerSettingsPage /> },
       { path: 'objectifs', element: <GoalsPage /> },
+      // Loaded on demand: the Supabase library is only downloaded when this screen is opened.
+      { path: 'compte', lazy: () => import('../features/account/AccountPage').then((m) => ({ Component: m.AccountPage })) },
       { path: 'rappels', element: <RemindersPage /> },
       { path: 'bilan', element: <ReviewPage /> },
       { path: 'calendrier', element: <CalendarPage /> },

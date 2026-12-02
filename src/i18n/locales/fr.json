@@ -201,7 +201,7 @@
   },
   "data": {
     "title": "Mes données",
-    "localOnly": "Tes données sont enregistrées uniquement sur cet appareil. Rien n’est envoyé ailleurs.",
+    "localOnly": "Tes données sont enregistrées sur cet appareil. Elles ne sont envoyées nulle part, sauf si tu actives toi-même la synchronisation avec ton compte.",
     "count_one": "{{count}} élément enregistré",
     "count_other": "{{count}} éléments enregistrés",
     "lastExport": "Dernière sauvegarde exportée : {{date}}",
@@ -674,5 +674,79 @@
       "5": "Vendredi",
       "6": "Samedi"
     }
+  },
+  "account": {
+    "title": "Compte et synchronisation",
+    "intro": "Facultatif. Sans compte, tout reste sur cet appareil. Avec ton compte, tes données sont synchronisées entre tes appareils, uniquement après les vérifications de sécurité.",
+    "step1": "1. Ton projet Supabase",
+    "projectHelp": "Saisis l’adresse de ton projet et sa clé publique (Supabase › Project Settings › API). Elles restent sur cet appareil.",
+    "url": "Adresse du projet",
+    "urlHint": "De la forme https://xxxxxxxx.supabase.co",
+    "key": "Clé publique (publishable / anon)",
+    "keyHint": "Commence par « sb_publishable_ » ou « eyJ ».",
+    "neverSecret": "Ne saisis jamais la clé secrète (« secret » ou « service_role ») : Zina la refuse automatiquement.",
+    "projectSaved": "Projet enregistré sur cet appareil : {{ref}}",
+    "removeProject": "Retirer ce projet",
+    "removeTitle": "Retirer ce projet de cet appareil ?",
+    "removeText": "Zina se déconnectera et arrêtera la synchronisation. Tes données restent sur cet appareil et sur ton projet Supabase.",
+    "step2": "2. Connexion",
+    "signInHelp": "Utilise le compte créé dans ton projet Supabase.",
+    "email": "E-mail",
+    "password": "Mot de passe",
+    "signIn": "Se connecter",
+    "signOut": "Se déconnecter",
+    "signedIn": "Compte connecté : {{email}}",
+    "step3": "3. Vérifications de sécurité",
+    "safetyHelp": "La synchronisation ne peut être activée que si les deux vérifications ci-dessous sont réussies.",
+    "sqlConfirm": "Dans Supabase, le script « 02_test_confidentialite » affiche « TOUT EST RÉUSSI » (14 / 14).",
+    "runChecks": "Lancer la vérification de Zina",
+    "checking": "Vérification en cours…",
+    "verifiedOn": "Vérifications réussies le {{date}}.",
+    "anon": {
+      "blocked": "Visiteur non connecté : lecture et écriture refusées par la base.",
+      "readable": "ÉCHEC : un visiteur non connecté peut lire des données.",
+      "writable": "ÉCHEC : un visiteur non connecté peut écrire des données.",
+      "unreachable": "Le projet n’a pas pu être joint : vérification impossible. Réessaie avec une connexion."
+    },
+    "foreign": {
+      "none": "Données d’autres comptes visibles : aucune.",
+      "some_one": "ÉCHEC : {{count}} ligne d’un autre compte est visible.",
+      "some_other": "ÉCHEC : {{count}} lignes d’autres comptes sont visibles.",
+      "error": "Le contrôle des données d’autres comptes n’a pas pu être fait."
+    },
+    "checksFailed": "La synchronisation reste désactivée. Rien n’a été envoyé.",
+    "step4": "4. Synchronisation",
+    "syncSwitch": "Synchroniser mes données",
+    "syncHint": "Envoie et récupère tes données automatiquement quand la connexion est disponible.",
+    "syncNow": "Synchroniser maintenant",
+    "status": {
+      "off": "Synchronisation désactivée.",
+      "never": "Pas encore synchronisé.",
+      "syncing": "Synchronisation en cours…",
+      "offline": "En attente de connexion.",
+      "last": "Dernière synchronisation : {{date}}"
+    },
+    "syncErrors": {
+      "notSignedIn": "Connexion nécessaire.",
+      "otherAccount": "Les données de cet appareil appartiennent à un autre compte : synchronisation arrêtée par sécurité.",
+      "foreignRowsVisible": "Alerte : des données d’un autre compte sont visibles. Synchronisation arrêtée par sécurité.",
+      "network": "Le projet n’a pas pu être joint."
+    },
+    "localFirst": "Zina fonctionne toujours hors connexion : la synchronisation se fait dès que la connexion revient. Pour un même élément, la version la plus récente l’emporte.",
+    "deleteServer": "Supprimer mes données du serveur",
+    "deleteServerTitle": "Supprimer tes données du serveur ?",
+    "deleteServerText": "Tes données seront supprimées de ton projet Supabase. Elles restent sur cet appareil. La synchronisation sera désactivée.",
+    "deletedServer": "Tes données ont été supprimées du serveur.",
+    "errors": {
+      "urlInvalid": "Cette adresse n’est pas valide.",
+      "urlNotSupabase": "Saisis l’adresse de ton projet Supabase (https://xxxxxxxx.supabase.co).",
+      "keyEmpty": "Saisis la clé publique.",
+      "keySecret": "C’est une clé secrète : elle ne doit jamais être saisie dans Zina. Utilise la clé publique.",
+      "keyInvalid": "Cette clé ne ressemble pas à une clé publique Supabase.",
+      "keyOtherProject": "Cette clé appartient à un autre projet.",
+      "signIn": "Connexion impossible : vérifie l’e-mail et le mot de passe.",
+      "network": "Le projet n’a pas pu être joint. Vérifie ta connexion."
+    },
+    "settingsOpen": "Compte et synchronisation"
   }
 }

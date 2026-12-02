@@ -201,7 +201,7 @@
   },
   "data": {
     "title": "My data",
-    "localOnly": "Your data is stored on this device only. Nothing is sent anywhere else.",
+    "localOnly": "Your data is stored on this device. It is sent nowhere, unless you turn on sync with your account yourself.",
     "count_one": "{{count}} item saved",
     "count_other": "{{count}} items saved",
     "lastExport": "Last backup exported: {{date}}",
@@ -674,5 +674,79 @@
       "5": "Friday",
       "6": "Saturday"
     }
+  },
+  "account": {
+    "title": "Account and sync",
+    "intro": "Optional. Without an account, everything stays on this device. With your account, your data is synced between your devices, only after the security checks.",
+    "step1": "1. Your Supabase project",
+    "projectHelp": "Enter your project address and its public key (Supabase › Project Settings › API). They stay on this device.",
+    "url": "Project address",
+    "urlHint": "Like https://xxxxxxxx.supabase.co",
+    "key": "Public key (publishable / anon)",
+    "keyHint": "Starts with “sb_publishable_” or “eyJ”.",
+    "neverSecret": "Never enter the secret key (“secret” or “service_role”): Zina refuses it automatically.",
+    "projectSaved": "Project saved on this device: {{ref}}",
+    "removeProject": "Remove this project",
+    "removeTitle": "Remove this project from this device?",
+    "removeText": "Zina will sign out and stop syncing. Your data stays on this device and in your Supabase project.",
+    "step2": "2. Sign in",
+    "signInHelp": "Use the account created in your Supabase project.",
+    "email": "Email",
+    "password": "Password",
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signedIn": "Signed-in account: {{email}}",
+    "step3": "3. Security checks",
+    "safetyHelp": "Sync can only be turned on if both checks below pass.",
+    "sqlConfirm": "In Supabase, the “02_test_confidentialite” script shows “TOUT EST RÉUSSI” (14 / 14).",
+    "runChecks": "Run Zina’s check",
+    "checking": "Checking…",
+    "verifiedOn": "Checks passed on {{date}}.",
+    "anon": {
+      "blocked": "Visitor not signed in: reading and writing refused by the database.",
+      "readable": "FAILED: a visitor who is not signed in can read data.",
+      "writable": "FAILED: a visitor who is not signed in can write data.",
+      "unreachable": "The project could not be reached: check impossible. Try again with a connection."
+    },
+    "foreign": {
+      "none": "Data from other accounts visible: none.",
+      "some_one": "FAILED: {{count}} row from another account is visible.",
+      "some_other": "FAILED: {{count}} rows from other accounts are visible.",
+      "error": "The check for other accounts’ data could not be done."
+    },
+    "checksFailed": "Sync stays off. Nothing was sent.",
+    "step4": "4. Sync",
+    "syncSwitch": "Sync my data",
+    "syncHint": "Sends and receives your data automatically when a connection is available.",
+    "syncNow": "Sync now",
+    "status": {
+      "off": "Sync is off.",
+      "never": "Not synced yet.",
+      "syncing": "Syncing…",
+      "offline": "Waiting for a connection.",
+      "last": "Last sync: {{date}}"
+    },
+    "syncErrors": {
+      "notSignedIn": "Sign-in required.",
+      "otherAccount": "This device’s data belongs to another account: sync stopped for safety.",
+      "foreignRowsVisible": "Alert: data from another account is visible. Sync stopped for safety.",
+      "network": "The project could not be reached."
+    },
+    "localFirst": "Zina always works offline: syncing happens as soon as the connection is back. For the same item, the most recent version wins.",
+    "deleteServer": "Delete my data from the server",
+    "deleteServerTitle": "Delete your data from the server?",
+    "deleteServerText": "Your data will be deleted from your Supabase project. It stays on this device. Sync will be turned off.",
+    "deletedServer": "Your data was deleted from the server.",
+    "errors": {
+      "urlInvalid": "This address is not valid.",
+      "urlNotSupabase": "Enter your Supabase project address (https://xxxxxxxx.supabase.co).",
+      "keyEmpty": "Enter the public key.",
+      "keySecret": "This is a secret key: it must never be entered in Zina. Use the public key.",
+      "keyInvalid": "This does not look like a Supabase public key.",
+      "keyOtherProject": "This key belongs to another project.",
+      "signIn": "Sign-in failed: check the email and password.",
+      "network": "The project could not be reached. Check your connection."
+    },
+    "settingsOpen": "Account and sync"
   }
 }

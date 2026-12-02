@@ -1,6 +1,6 @@
 # Étape 3.10 — Plan : comptes et synchronisation (Supabase)
 
-_Proposition à valider. Rien n'a été créé ni configuré._
+_Plan validé le 2 décembre 2026. Code de Zina et scripts prêts et testés. Rien n'a encore été créé chez Supabase._
 
 ## Ce que cela apporte
 - Tes données sont synchronisées entre ton iPhone, ton iPad et ton ordinateur.
@@ -14,20 +14,20 @@ _Proposition à valider. Rien n'a été créé ni configuré._
 - L'app utilise uniquement l'**adresse du projet** et la **clé publique**. Elles sont publiques par conception : seules, elles ne donnent accès à rien sans connexion à un compte, grâce aux règles RLS.
 - **Limite honnête :** sans phrase secrète (ton choix), les données sont chiffrées sur les serveurs de Supabase, mais pas avec une clé que toi seule connais. Un administrateur de Supabase pourrait techniquement y accéder, comme pour la plupart des services en ligne.
 
-## Les étapes, pour toi (je te guiderai écran par écran)
-1. **Créer un compte Supabase** (offre gratuite) sur supabase.com, avec ton e-mail. Je te recommande d'activer la double authentification de ce compte.
-2. **Créer un projet** nommé « zina » :
-   - choisir une **région en Europe** ;
-   - choisir un **mot de passe de base de données** solide, à garder pour toi : je n'en ai jamais besoin.
-3. **Coller deux scripts SQL** que je prépare dans l'éditeur SQL de Supabase :
-   - le script de création de la table et des règles de sécurité ;
-   - un **script de test de confidentialité** qui simule deux utilisatrices et affiche « RÉUSSI » ou « ÉCHEC » pour chaque vérification (l'une ne peut ni lire, ni modifier, ni supprimer les données de l'autre). Il s'exécute entièrement dans Supabase, sans aucune clé à me transmettre.
-4. **Régler la connexion** : e-mail et mot de passe, confirmation de l'e-mail obligatoire.
-5. **Créer ton compte dans Zina**, puis **fermer les inscriptions** dans Supabase (option « autoriser les nouvelles inscriptions » désactivée). Personne d'autre ne pourra alors créer de compte. Tu pourras les rouvrir plus tard pour tes proches.
-6. **Indiquer à Zina l'adresse du projet et la clé publique.**
+## Les étapes, pour toi (je t'accompagne une par une, et tu me confirmes chaque étape)
+| Étape | Où | Ce que tu fais |
+|---|---|---|
+| A | supabase.com | Créer ton compte Supabase (gratuit) et activer la double authentification du compte. |
+| B | Supabase | Créer un projet « zina », région Europe, offre gratuite. Le mot de passe de la base reste chez toi. |
+| C | Supabase › Authentication | **Fermer les inscriptions** (aucune nouvelle personne ne pourra créer de compte). |
+| D | Supabase › Authentication › Users | **Créer ton propre compte Zina** (e-mail et mot de passe), confirmé directement. Aucun e-mail de confirmation à gérer. |
+| E | Supabase › SQL Editor | Exécuter le script 1, puis le script 2 de test. **Le test doit afficher « TOUT EST RÉUSSI » (14/14)**, sinon on s'arrête. |
+| F | Zina › Paramètres › Compte et synchronisation | Saisir l'adresse du projet et la clé publique, te connecter, lancer la vérification de Zina, puis activer la synchronisation. |
+
+> **Préalable de l'étape F :** Zina doit être ouverte sur un appareil à toi, soit sur ton ordinateur (installation locale), soit en ligne. C'est une décision à prendre (voir le bilan).
 
 ## Ce que je développe
-- Écran de connexion et de création de compte (e-mail et mot de passe), déconnexion, mot de passe oublié.
+- Écran de connexion (e-mail et mot de passe) et de déconnexion. Pas d'inscription dans Zina : ton compte est créé dans Supabase (étape D).
 - Synchronisation « local d'abord » :
   - envoi des éléments modifiés, puis récupération des changements des autres appareils ;
   - pour un même élément, la version la plus récente l'emporte ;

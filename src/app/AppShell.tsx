@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Icon } from '../components/Icon';
 import { Eyebrow, cx } from '../components/ui';
 import { isPathActive, rail, sidebar, tabBar, type Section } from './navigation';
+import { readConfig } from '../features/account/config';
 import styles from './AppShell.module.css';
 
 function navClass(base: string | undefined, active: string | undefined) {
@@ -89,6 +90,12 @@ export function AppShell() {
   const { pathname } = useLocation();
   const mainRef = useRef<HTMLElement>(null);
   const firstRender = useRef(true);
+
+  // Synchronisation runs only if a project is configured (and, inside, only once enabled after the safety checks).
+  useEffect(() => {
+    if (!readConfig()) return;
+    void import('../features/account/syncManager').then(({ startSyncManager }) => startSyncManager());
+  }, []);
 
   // On navigation: back to the top, and move focus to the new page for screen readers.
   useEffect(() => {

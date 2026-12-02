@@ -116,3 +116,16 @@
 
 ## Reste de l'étape 3
 - **3.10 Comptes et synchronisation (Supabase)** : en attente de ton accord. Voir `docs/ETAPE-3-10-SUPABASE-PLAN.md`.
+
+## 3.10 Comptes et synchronisation — prêt côté Zina, en attente des étapes Supabase
+
+### Ce qui est prêt et vérifié
+- **Scripts Supabase** (`supabase/`) : table unique protégée par RLS (activée et imposée), aucun accès anonyme, envoi groupé où la version la plus récente l'emporte, date serveur non falsifiable.
+- **Test de confidentialité en 14 points**, à exécuter dans Supabase. Vérifié sur un PostgreSQL local qui imite Supabase : 14/14 sur la version correcte. Toutes les **failles réelles** introduites volontairement sont détectées (lecture, modification, suppression ou écriture ouvertes, RLS désactivée, accès anonyme, table oubliée).
+- **Écran Compte et synchronisation** : adresse et clé publique saisies par toi et gardées sur l'appareil ; **clé secrète refusée automatiquement** ; connexion et déconnexion ; vérification automatique par Zina (visiteur non connecté bloqué, aucune donnée d'un autre compte visible : une coupure réseau n'est jamais prise pour un succès) ; synchronisation **impossible à activer** tant que le test Supabase et la vérification de Zina ne sont pas réussis.
+- **Synchronisation** : envoi des changements, récupération page par page, la version la plus récente l'emporte, suppressions propagées, chaque donnée reçue vérifiée comme un import ; arrêt automatique si une donnée d'un autre compte devenait visible ou si l'appareil appartient à un autre compte ; suppression de tes données du serveur sur demande.
+- La bibliothèque Supabase n'est chargée que si tu ouvres l'écran Compte ou si un projet est configuré.
+- **139 tests automatiques réussis.**
+
+### Ce qui n'est pas encore vérifié
+- La synchronisation avec ton vrai projet (après les étapes A à F).
